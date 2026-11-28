@@ -7,7 +7,7 @@
 <meta name="description" content="{{ site.description }}">
 <link rel="stylesheet" href="{{ racine }}statique/style.css">
 <link rel="alternate" type="application/rss+xml" title="{{ site.nom }}, numéros" href="{{ racine }}flux.xml">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230f5c5c'/><text x='16' y='22' font-size='17' text-anchor='middle' fill='white' font-family='Georgia'>B</text></svg>">
+<link rel="icon" type="image/svg+xml" href="{{ racine }}statique/logo.svg">
 {% block tete %}{% endblock %}
 </head>
 <body>
@@ -16,8 +16,8 @@
 {% endif %}
 <header class="entete">
   <a class="marque" href="{{ racine }}index.html">
+    <img class="logo" src="{{ racine }}statique/logo.svg" alt="" width="30" height="30">
     <span class="marque-nom">{{ site.nom }}</span>
-    <span class="marque-sous">{{ site.sous_titre }}</span>
   </a>
   <nav class="nav" aria-label="Navigation principale">
     <a href="{{ racine }}index.html" {% if chemin == 'index.html' %}aria-current="page"{% endif %}>Semaine</a>

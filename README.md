@@ -104,9 +104,10 @@ s'il contient au moins un article signé.
 ## Ce que voit le lecteur
 
 - **Semaine** : le dernier numéro, « La semaine en bref », une carte par article.
-- **Fiche article**, en entonnoir : verdict et take-home (15 s) → fiche
-  résultat avec NNT et indice de fragilité (1 min) → critique complète
-  (3 min) → relecture signée.
+- **Fiche article** : verdict et take-home (15 s) → résumé critique
+  (3 min) → NNT et indice de fragilité (repliés) → relecture signée.
+  La fiche structurée (en-tête du fichier) **ne s'affiche pas** : elle sert
+  uniquement à la recherche et aux filtres de la bibliothèque.
 - **Bibliothèque** : recherche plein texte et filtres (domaine, type, résultat,
   biais, revue, année). L'adresse de la page garde les filtres : un lien
   `bibliotheque.html#domaine=sepsis&type=rct` se partage tel quel.

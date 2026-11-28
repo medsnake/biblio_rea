@@ -32,35 +32,17 @@
     <p class="take-home"><strong>Take-home.</strong> {{ f.take_home }}</p>
   </section>
 
-  {# 2. Fiche résultat : 1 minute #}
-  <section class="bloc" aria-labelledby="t-fiche">
-    <h2 id="t-fiche">Fiche résultat</h2>
-    <dl class="grille">
-      {% if f.population %}<dt>Population</dt><dd>{{ f.population }}</dd>{% endif %}
-      {% if f.intervention %}<dt>{{ 'Exposition' if f.type_etude in ['cohorte-prospective','cohorte-retrospective','cas-temoin','transversale'] else 'Intervention' }}</dt><dd>{{ f.intervention }}</dd>{% endif %}
-      {% if f.comparateur %}<dt>Comparateur</dt><dd>{{ f.comparateur }}</dd>{% endif %}
-      {% if f.critere_principal %}<dt>Critère principal</dt><dd>{{ f.critere_principal }}</dd>{% endif %}
-      {% if f.effet %}
-      <dt>Effet</dt>
-      <dd class="effet">
-        <span class="effet-valeur">{{ f.effet.mesure if f.effet.mesure not in ['diff-jours','autre'] else '' }} {{ f.effet.valeur|nombre }}{% if f.effet.mesure == 'diff-jours' %} jour(s){% endif %}</span>
-        {% if f.effet.get('ic_bas') is not none %}<span class="effet-ic">IC95 % {{ f.effet.ic_bas|nombre }} à {{ f.effet.ic_haut|nombre }}</span>{% endif %}
-        {% if f.effet.get('p') is not none %}<span class="effet-p">{{ f.effet.p|p }}</span>{% endif %}
-        {% if f.effet.libelle %}<span class="discret">{{ f.effet.libelle }}</span>{% endif %}
-      </dd>
-      {% endif %}
-      {% if f.n_inclus %}<dt>Effectif analysé</dt><dd>{{ f.n_inclus }}{% if f.multicentrique is not none %} · {{ 'multicentrique' if f.multicentrique else 'monocentrique' }}{% endif %}</dd>{% endif %}
-      <dt>Domaines</dt><dd>{% for d in f.domaines %}<a class="tag" href="{{ racine }}bibliotheque.html#domaine={{ d }}">{{ vocab.domaines[d] }}</a>{% endfor %}</dd>
-      {% if f.niveau_preuve %}<dt>Niveau de preuve</dt><dd>{{ vocab.niveau_preuve[f.niveau_preuve|string] }}</dd>{% endif %}
-      <dt>Risque de biais</dt><dd>{{ vocab.risque_biais[f.risque_biais or 'non-evalue'] }}</dd>
-      <dt>Source du résumé</dt><dd>{{ vocab.acces[f.acces] }}</dd>
-      {% if f.position_recommandations %}<dt>Recommandations</dt><dd>{{ vocab.position_recommandations[f.position_recommandations] }}</dd>{% endif %}
-    </dl>
+  {# 2. Critique complète. La fiche structurée (en-tête du fichier) ne s'affiche pas :
+       elle sert uniquement à la recherche et aux filtres de la bibliothèque. #}
+  <section class="corps" aria-labelledby="t-critique">
+    <h2 id="t-critique">Résumé critique</h2>
+    {{ e.corps|safe }}
+  </section>
 
     {% if e.calc %}
     {% set d = e.calc.diff %}{% set fr = e.calc.fragilite %}{% set eff = e.calc.effectifs %}
-    <div class="calculs">
-      <h3>Calculs à partir des effectifs</h3>
+    <details class="calculs">
+      <summary>NNT et indice de fragilité</summary>
       <p class="discret">Événements : {{ eff[0] }}/{{ eff[1] }} ({{ d.risque_i|pourcent }}) dans le bras intervention, {{ eff[2] }}/{{ eff[3] }} ({{ d.risque_c|pourcent }}) dans le bras contrôle. Calculs bruts, non ajustés : ils complètent l'analyse des auteurs sans la remplacer.</p>
       <dl class="grille">
         <dt>Différence absolue</dt>
@@ -72,17 +54,10 @@
         <dd>{% if fr.valeur is not none %}<strong>{{ fr.valeur }}</strong> · {{ fr.explication }}{% else %}{{ fr.explication }}{% endif %}
           <br><span class="discret">Test exact de Fisher sur les effectifs bruts : {{ fr.p_initial|p }}.</span></dd>
       </dl>
-    </div>
+    </details>
     {% endif %}
-  </section>
 
-  {# 3. Critique complète : 3 minutes #}
-  <section class="bloc corps" aria-labelledby="t-critique">
-    <h2 id="t-critique">Critique complète</h2>
-    {{ e.corps|safe }}
-  </section>
-
-  {# 4. Avis du relecteur et signature #}
+  {# 3. Avis du relecteur et signature #}
   <section class="bloc signature" aria-labelledby="t-relecture">
     <h2 id="t-relecture">Relecture</h2>
     {% if f.avis_relecteur %}<div class="avis"><h3>Avis du relecteur</h3><p>{{ f.avis_relecteur }}</p></div>{% endif %}

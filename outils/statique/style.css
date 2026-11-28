@@ -48,11 +48,17 @@ p { margin: .6rem 0; }
   background: var(--alerte-fond); color: var(--alerte); text-align: center;
   font-size: .8rem; padding: .4rem 1rem;
 }
-.entete { border-bottom: 1px solid var(--marine-08); padding: 1rem 1.1rem 0; }
-.marque { display: block; max-width: var(--largeur); margin: 0 auto; text-decoration: none; }
-.marque-nom { font-weight: 700; font-size: 1.1rem; color: var(--marine); letter-spacing: -.01em; }
-.marque-sous { margin-left: .5rem; font-size: .82rem; color: var(--encre-douce); }
-.nav { display: flex; gap: 1.2rem; max-width: var(--largeur); margin: .6rem auto 0; overflow-x: auto; scrollbar-width: none; }
+.entete {
+  background: linear-gradient(180deg, var(--marine-08), var(--marine-04));
+  border-bottom: 1px solid var(--marine-08); padding: 1rem 1.1rem 0;
+}
+.marque {
+  display: flex; align-items: center; gap: .6rem; max-width: var(--largeur);
+  margin: 0 auto; text-decoration: none;
+}
+.logo { width: 30px; height: 30px; flex: none; }
+.marque-nom { font-weight: 700; font-size: 1.2rem; color: var(--marine); letter-spacing: -.015em; }
+.nav { display: flex; gap: 1.2rem; max-width: var(--largeur); margin: .8rem auto 0; overflow-x: auto; scrollbar-width: none; }
 .nav a {
   white-space: nowrap; text-decoration: none; color: var(--encre-douce);
   padding: .4rem 0 .55rem; border-bottom: 2px solid transparent; font-size: .92rem;
@@ -110,8 +116,8 @@ p { margin: .6rem 0; }
 .effet span { margin-right: .6rem; }
 .effet .discret { display: block; }
 .tag { margin-right: .6rem; font-size: .92rem; }
-.calculs { margin-top: 1.6rem; padding-top: .2rem; border-top: 1px solid var(--marine-08); }
-.calculs h3 { margin-top: 1rem; }
+.calculs { margin-top: 2rem; padding: .7rem 0; border-top: 1px solid var(--marine-08); border-bottom: 1px solid var(--marine-08); font-size: .95rem; }
+.calculs summary { cursor: pointer; color: var(--marine); font-weight: 600; }
 .corps h3 { color: var(--marine); }
 .corps ul, .corps ol { padding-left: 1.2rem; }
 .corps li { margin: .25rem 0; }
@@ -119,7 +125,7 @@ p { margin: .6rem 0; }
   font-size: .72rem; font-weight: 600; color: var(--marine); background: var(--marine-08);
   border-radius: 3px; padding: 0 .3rem; vertical-align: .1em; white-space: nowrap;
 }
-.signature { color: var(--encre-douce); font-size: .92rem; }
+.signature { color: var(--encre-douce); font-size: .92rem; margin-top: 2rem; }
 .signature h2 { color: var(--encre); }
 .avis { border-left: 2px solid var(--marine-30); padding-left: 1rem; color: var(--encre); }
 

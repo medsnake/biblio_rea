@@ -42,10 +42,10 @@ take_home: >-
   délétère avec choc, reste exploratoire.
 
 # ── Relecture ────────────────────────────────────────────────────
-statut: brouillon
-relecteur:
-date_relecture:
-avis_relecteur:
+statut: publie
+relecteur: LRC
+date_relecture: 28/11/2026
+avis_relecteur: RAS
 genere_par: "Claude, consignes du projet V0"
 ---
 

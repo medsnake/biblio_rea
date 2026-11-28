@@ -89,26 +89,28 @@
     document.body.appendChild(a); a.click(); a.remove();
   }
 
-  var LIB_RES = { positif: "Positif", negatif: "Négatif", "non-conclusif": "Non conclusif", descriptif: "Descriptif" };
+  var LIB_RES = { positif: "positif", negatif: "négatif", "non-conclusif": "non conclusif", descriptif: "descriptif" };
 
+  // Même rendu que le gabarit _macros.html (item)
   function carte(a, racine, vocab) {
-    var pastilles = el("ul", { classe: "pastilles" }, [
-      el("li", { classe: "pastille type", texte: vocab ? vocab.type_etude[a.type] : a.type }),
-      el("li", { classe: "pastille res-" + a.resultat, texte: vocab ? vocab.resultat[a.resultat] : LIB_RES[a.resultat] }),
-      a.biais && a.biais !== "non-evalue" && vocab
-        ? el("li", { classe: "pastille biais-" + a.biais, texte: "Biais " + vocab.risque_biais[a.biais].toLowerCase() }) : null,
-      a.statut !== "publie" ? el("li", { classe: "pastille brouillon", texte: "Brouillon non relu" }) : null
-    ]);
-    var ref = a.revue + " · " + a.annee + (a.n ? " · N = " + a.n : "");
-    var bouton = el("button", { classe: "bouton secondaire js-liste", type: "button", "data-id": a.id, texte: "☆ À lire" });
-    return el("article", { classe: "carte" }, [
-      pastilles,
-      el("h3", { classe: "carte-titre" }, [el("a", { href: racine + a.url, texte: a.titre })]),
-      el("p", { classe: "carte-ref", texte: ref }),
-      el("p", { classe: "verdict", texte: a.verdict }),
-      el("div", { classe: "carte-actions" }, [
-        el("a", { classe: "bouton", href: racine + a.url, texte: "Lire le résumé" }), bouton
-      ])
+    var meta = el("p", { classe: "item-meta" });
+    var morceaux = [
+      vocab ? vocab.type_etude[a.type] : a.type,
+      (vocab ? vocab.resultat[a.resultat] : LIB_RES[a.resultat]).toLowerCase()
+    ];
+    if (vocab && a.biais && a.biais !== "non-evalue") morceaux.push("biais " + vocab.risque_biais[a.biais].toLowerCase());
+    morceaux.push(a.revue + " " + a.annee);
+    if (a.n) morceaux.push("N = " + a.n);
+    meta.textContent = morceaux.join(" · ");
+    if (a.statut !== "publie") {
+      meta.appendChild(document.createTextNode(" · "));
+      meta.appendChild(el("span", { classe: "marque-brouillon", texte: "brouillon" }));
+    }
+    return el("li", { classe: "item" }, [
+      meta,
+      el("h3", { classe: "item-titre" }, [el("a", { href: racine + a.url, texte: a.titre })]),
+      el("p", { classe: "item-verdict", texte: a.verdict }),
+      el("button", { classe: "etoile js-liste", type: "button", "data-id": a.id, texte: "☆ À lire" })
     ]);
   }
 
@@ -224,7 +226,7 @@
 
       var zone = document.getElementById("resultats");
       zone.textContent = "";
-      if (!res.length) zone.appendChild(el("p", { classe: "vide", texte: "Aucun article ne correspond. Essayez d'enlever un filtre." }));
+      if (!res.length) zone.appendChild(el("li", { classe: "vide", texte: "Aucun article ne correspond. Essayez d'enlever un filtre." }));
       res.forEach(function (r) { zone.appendChild(carte(r.a, racine, vocab)); });
       brancherBoutons(zone);
 
@@ -263,7 +265,7 @@
       var zl = document.getElementById("ma-liste");
       zl.textContent = "";
       document.getElementById("nb-liste").textContent = "(" + liste.length + ")";
-      if (!liste.length) zl.appendChild(el("p", { classe: "vide", texte: "Votre liste est vide. Ajoutez des articles avec le bouton « ☆ À lire »." }));
+      if (!liste.length) zl.appendChild(el("li", { classe: "vide", texte: "Votre liste est vide. Ajoutez des articles avec le bouton « ☆ À lire »." }));
       liste.forEach(function (id) { zl.appendChild(carte(parId[id], racine)); });
       brancherBoutons(zl);
       zl.querySelectorAll(".js-liste").forEach(function (b) { b.addEventListener("click", rendre); });

@@ -9,7 +9,7 @@
     <input type="search" id="q" placeholder="Ex. vasopressine, extubation, NEJM, CEMVIS…" autocomplete="off">
   </label>
 
-  <details class="filtres" open>
+  <details class="filtres">
     <summary>Filtres <span id="nb-filtres" class="discret"></span></summary>
     <fieldset>
       <legend>Domaine</legend>
@@ -37,13 +37,13 @@
     </div>
     <div class="ligne-filtres">
       <label class="case"><input type="checkbox" id="f-liste"> Seulement ma liste de lecture</label>
-      <button type="button" class="bouton secondaire petit" id="raz">Tout effacer</button>
+      <button type="button" class="bouton petit" id="raz">Tout effacer</button>
     </div>
   </details>
 </form>
 
-<p class="compteur" id="compteur" aria-live="polite"></p>
-<div id="resultats"></div>
+<p class="item-meta" id="compteur" aria-live="polite"></p>
+<ol class="liste-articles" id="resultats"></ol>
 
 <script type="application/json" id="donnees">{{ donnees|safe }}</script>
 <script type="application/json" id="vocabulaire">{{ vocab|tojson }}</script>

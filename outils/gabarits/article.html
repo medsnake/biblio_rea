@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import pastilles, reference %}
+{% from "_macros.html" import meta %}
 {% set f = e.f %}
 {% block tete %}
 {# Métadonnées lues par le connecteur Zotero du navigateur #}
@@ -17,10 +17,10 @@
   <p class="surtitre">
     {% if e.numero %}<a href="{{ racine }}numeros/{{ e.numero.slug }}.html">{{ e.numero.titre }}</a>{% else %}Hors numéro{% endif %}
   </p>
-  {{ pastilles(f) }}
+  <p class="fiche-meta">{{ meta(f) }}</p>
   <h1>{{ f.titre_fr }}</h1>
   {% if f.titre_original %}<p class="titre-original" lang="en">{{ f.titre_original }}</p>{% endif %}
-  <p class="fiche-ref">{{ reference(f) }}{% if f.doi %} · <a href="https://doi.org/{{ f.doi }}" rel="noopener">doi:{{ f.doi }}</a>{% endif %}</p>
+  <p class="fiche-ref"><cite>{{ f.revue }}</cite> · {{ f.annee }}{% if f.reference %} ({{ f.reference }}){% endif %}{% if f.date_publication %} · en ligne le {{ f.date_publication|date_courte }}{% endif %}{% if f.doi %} · <a href="https://doi.org/{{ f.doi }}" rel="noopener">doi:{{ f.doi }}</a>{% endif %}</p>
 
   {% if not e.a.publie %}
   <p class="alerte">Brouillon généré par IA, <strong>non relu</strong>. Les chiffres doivent être vérifiés contre le PDF avant publication.</p>
@@ -28,7 +28,7 @@
 
   {# 1. Verdict et take-home : 15 secondes #}
   <section class="bloc-verdict" aria-label="Verdict">
-    <p class="verdict grand">{{ f.verdict }}</p>
+    <p class="verdict">{{ f.verdict }}</p>
     <p class="take-home"><strong>Take-home.</strong> {{ f.take_home }}</p>
   </section>
 
@@ -96,13 +96,13 @@
   {# Outils du lecteur #}
   <section class="bloc outils" aria-labelledby="t-outils">
     <h2 id="t-outils">Mes outils</h2>
-    <div class="carte-actions">
+    <div class="actions">
       <button class="bouton js-liste" type="button" data-id="{{ e.a.id }}" aria-pressed="false">☆ À lire</button>
-      <button class="bouton secondaire js-lu" type="button" data-id="{{ e.a.id }}" aria-pressed="false">Marquer comme lu</button>
-      <a class="bouton secondaire" href="{{ racine }}exports/{{ e.a.id }}.ris" download>Ajouter à Zotero</a>
-      <a class="bouton secondaire" href="{{ racine }}exports/{{ e.a.id }}.bib" download>BibTeX</a>
-      {% if e.lien_editeur %}<a class="bouton secondaire" href="{{ e.lien_editeur }}" rel="noopener">Article chez l'éditeur</a>{% endif %}
-      {% if mode_brouillon and site.proxy_doi and f.doi %}<a class="bouton secondaire" href="{{ site.proxy_doi|replace('{doi}', f.doi) }}" rel="noopener">PDF via le proxy</a>{% endif %}
+      <button class="bouton js-lu" type="button" data-id="{{ e.a.id }}" aria-pressed="false">Marquer comme lu</button>
+      <a class="bouton" href="{{ racine }}exports/{{ e.a.id }}.ris" download>Ajouter à Zotero</a>
+      <a class="bouton" href="{{ racine }}exports/{{ e.a.id }}.bib" download>BibTeX</a>
+      {% if e.lien_editeur %}<a class="bouton" href="{{ e.lien_editeur }}" rel="noopener">Article chez l'éditeur</a>{% endif %}
+      {% if mode_brouillon and site.proxy_doi and f.doi %}<a class="bouton" href="{{ site.proxy_doi|replace('{doi}', f.doi) }}" rel="noopener">PDF via le proxy</a>{% endif %}
     </div>
     <p class="discret">« Ajouter à Zotero » télécharge une notice qui s'ouvre dans Zotero, avec ce résumé enregistré en note de l'article.</p>
     <label class="note-perso">

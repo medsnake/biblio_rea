@@ -121,12 +121,12 @@ s'il contient au moins un article signé.
 
 ## Mise en ligne (une seule fois)
 
-1. Sur github.com, crée un dépôt nommé `biblio-rea`.
+1. Sur github.com, crée un dépôt public (ici `medsnake/biblio_rea`).
 2. Le code y est poussé (par Claude, une fois GitHub relié à claude.ai).
 3. Dans le dépôt : **Settings → Pages → Build and deployment → Source :
    GitHub Actions**.
 4. Dans `config/site.yml`, remplace l'adresse `url:` par
-   `https://<ton-identifiant>.github.io/biblio-rea`.
+   `https://medsnake.github.io/biblio_rea`.
 5. Onglet **Actions** : le premier passage doit être vert. Le site est à
    l'adresse ci-dessus.
 

@@ -1,30 +1,18 @@
-{% from "_macros.html" import carte %}
+{% from "_macros.html" import item %}
 {% if n.edito %}<p class="edito">{{ n.edito }}</p>{% endif %}
 
-<section class="bref" aria-labelledby="bref-titre">
-  <h2 id="bref-titre">La semaine en bref</h2>
-  <ol class="bref-liste">
-  {% for e in items %}
-    <li>
-      <a href="{{ racine }}{{ e.url }}"><strong>{{ e.f.acronyme or e.f.titre_fr|truncate(70) }}</strong></a>
-      <span class="bref-meta">{{ e.f.revue }} · {{ vocab.type_etude[e.f.type_etude] }}{% if e.f.n_inclus %} · N = {{ e.f.n_inclus }}{% endif %}</span>
-      <span class="bref-res">{{ e.f.verdict }}</span>
-    </li>
-  {% endfor %}
-  </ol>
-</section>
-
-<section aria-label="Articles du numéro">
+<h2>La semaine en bref</h2>
+<ol class="liste-articles">
 {% for e in items %}
-  {{ carte(e, racine, loop.index) }}
+  {{ item(e, racine, loop.index) }}
 {% endfor %}
-</section>
+</ol>
 
 {% if n.note %}<p class="note">{{ n.note }}</p>{% endif %}
 
 {% if n.non_retenus %}
 <details class="non-retenus">
-  <summary>Repérés mais non retenus cette semaine ({{ n.non_retenus|length }})</summary>
+  <summary>Repérés mais non retenus ({{ n.non_retenus|length }})</summary>
   <ol>
   {% for r in n.non_retenus %}
     <li>{% if r.lien %}<a href="{{ r.lien }}" rel="noopener">{{ r.titre }}</a>{% else %}{{ r.titre }}{% endif %}</li>

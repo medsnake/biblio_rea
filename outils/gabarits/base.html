@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if titre_page %}{{ titre_page }} · {% endif %}{{ site.nom }}</title>
+<meta name="description" content="{{ site.description }}">
+<link rel="stylesheet" href="{{ racine }}statique/style.css">
+<link rel="alternate" type="application/rss+xml" title="{{ site.nom }}, numéros" href="{{ racine }}flux.xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230f5c5c'/><text x='16' y='22' font-size='17' text-anchor='middle' fill='white' font-family='Georgia'>B</text></svg>">
+{% block tete %}{% endblock %}
+</head>
+<body>
+{% if mode_brouillon %}
+<div class="bandeau-brouillon">Prévisualisation éditeur : les brouillons non relus sont visibles. Ne pas diffuser ce lien.</div>
+{% endif %}
+<header class="entete">
+  <a class="marque" href="{{ racine }}index.html">
+    <span class="marque-nom">{{ site.nom }}</span>
+    <span class="marque-sous">{{ site.sous_titre }}</span>
+  </a>
+  <nav class="nav" aria-label="Navigation principale">
+    <a href="{{ racine }}index.html" {% if chemin == 'index.html' %}aria-current="page"{% endif %}>Semaine</a>
+    <a href="{{ racine }}numeros/index.html" {% if chemin.startswith('numeros/') %}aria-current="page"{% endif %}>Numéros</a>
+    <a href="{{ racine }}bibliotheque.html" {% if chemin == 'bibliotheque.html' %}aria-current="page"{% endif %}>Bibliothèque</a>
+    <a href="{{ racine }}mon-espace.html" {% if chemin == 'mon-espace.html' %}aria-current="page"{% endif %}>Mon espace</a>
+  </nav>
+</header>
+<main class="contenu">
+{% block contenu %}{% endblock %}
+</main>
+<footer class="pied">
+  <p>{{ site.avertissement }}</p>
+  <p><a href="{{ racine }}a-propos.html">À propos et transparence</a> · <a href="{{ racine }}flux.xml">Flux RSS</a></p>
+</footer>
+<script src="{{ racine }}statique/app.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,316 @@
+/* Biblio réa — code du navigateur.
+ * Aucune IA, aucun serveur : recherche, filtres, liste de lecture et notes
+ * fonctionnent entièrement dans le navigateur du lecteur.
+ */
+(function () {
+  "use strict";
+
+  // ── Stockage local (peut être indisponible : navigation privée, etc.) ──
+  var CLE = { liste: "biblio:liste", lus: "biblio:lus", notes: "biblio:notes" };
+  function lire(cle, defaut) {
+    try {
+      var v = window.localStorage.getItem(cle);
+      return v ? JSON.parse(v) : defaut;
+    } catch (e) { return defaut; }
+  }
+  function ecrire(cle, valeur) {
+    try { window.localStorage.setItem(cle, JSON.stringify(valeur)); return true; }
+    catch (e) { return false; }
+  }
+  function basculer(cle, id) {
+    var l = lire(cle, []);
+    var i = l.indexOf(id);
+    if (i >= 0) l.splice(i, 1); else l.unshift(id);
+    ecrire(cle, l);
+    return i < 0;
+  }
+
+  // ── Boutons « À lire », « Lu » et notes, présents sur plusieurs pages ──
+  function majBoutons() {
+    var liste = lire(CLE.liste, []), lus = lire(CLE.lus, []);
+    document.querySelectorAll(".js-liste").forEach(function (b) {
+      var dedans = liste.indexOf(b.dataset.id) >= 0;
+      b.setAttribute("aria-pressed", dedans);
+      b.textContent = dedans ? "★ Dans ma liste" : "☆ À lire";
+    });
+    document.querySelectorAll(".js-lu").forEach(function (b) {
+      var lu = lus.indexOf(b.dataset.id) >= 0;
+      b.setAttribute("aria-pressed", lu);
+      b.textContent = lu ? "✓ Lu" : "Marquer comme lu";
+    });
+  }
+  function brancherBoutons(racine) {
+    racine = racine || document;
+    racine.querySelectorAll(".js-liste, .js-lu").forEach(function (b) {
+      if (b.dataset.branche) return;      // éviter un double branchement
+      b.dataset.branche = "1";
+      var cle = b.classList.contains("js-liste") ? CLE.liste : CLE.lus;
+      b.addEventListener("click", function () { basculer(cle, b.dataset.id); majBoutons(); });
+    });
+    majBoutons();
+  }
+  function brancherNotes() {
+    var notes = lire(CLE.notes, {});
+    document.querySelectorAll(".js-note").forEach(function (t) {
+      t.value = notes[t.dataset.id] || "";
+      var minuterie;
+      t.addEventListener("input", function () {
+        clearTimeout(minuterie);
+        minuterie = setTimeout(function () {
+          var n = lire(CLE.notes, {});
+          if (t.value.trim()) n[t.dataset.id] = t.value; else delete n[t.dataset.id];
+          ecrire(CLE.notes, n);
+        }, 300);
+      });
+    });
+  }
+
+  // ── Outils ──
+  function normaliser(s) {
+    return (s || "").toString().normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  }
+  function el(balise, attrs, enfants) {
+    var n = document.createElement(balise);
+    Object.keys(attrs || {}).forEach(function (k) {
+      if (k === "texte") n.textContent = attrs[k];
+      else if (k === "classe") n.className = attrs[k];
+      else n.setAttribute(k, attrs[k]);
+    });
+    (enfants || []).forEach(function (c) { if (c) n.appendChild(c); });
+    return n;
+  }
+  function donnees(id) {
+    var n = document.getElementById(id);
+    return n ? JSON.parse(n.textContent) : null;
+  }
+  function telecharger(nom, contenu, type) {
+    var blob = new Blob([contenu], { type: type });
+    var a = el("a", { href: URL.createObjectURL(blob), download: nom });
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  var LIB_RES = { positif: "Positif", negatif: "Négatif", "non-conclusif": "Non conclusif", descriptif: "Descriptif" };
+
+  function carte(a, racine, vocab) {
+    var pastilles = el("ul", { classe: "pastilles" }, [
+      el("li", { classe: "pastille type", texte: vocab ? vocab.type_etude[a.type] : a.type }),
+      el("li", { classe: "pastille res-" + a.resultat, texte: vocab ? vocab.resultat[a.resultat] : LIB_RES[a.resultat] }),
+      a.biais && a.biais !== "non-evalue" && vocab
+        ? el("li", { classe: "pastille biais-" + a.biais, texte: "Biais " + vocab.risque_biais[a.biais].toLowerCase() }) : null,
+      a.statut !== "publie" ? el("li", { classe: "pastille brouillon", texte: "Brouillon non relu" }) : null
+    ]);
+    var ref = a.revue + " · " + a.annee + (a.n ? " · N = " + a.n : "");
+    var bouton = el("button", { classe: "bouton secondaire js-liste", type: "button", "data-id": a.id, texte: "☆ À lire" });
+    return el("article", { classe: "carte" }, [
+      pastilles,
+      el("h3", { classe: "carte-titre" }, [el("a", { href: racine + a.url, texte: a.titre })]),
+      el("p", { classe: "carte-ref", texte: ref }),
+      el("p", { classe: "verdict", texte: a.verdict }),
+      el("div", { classe: "carte-actions" }, [
+        el("a", { classe: "bouton", href: racine + a.url, texte: "Lire le résumé" }), bouton
+      ])
+    ]);
+  }
+
+  // ── Bibliothèque : recherche plein texte + filtres structurés ──
+  function bibliotheque(racine) {
+    var articles = donnees("donnees") || [];
+    var vocab = donnees("vocabulaire") || {};
+    articles.forEach(function (a) {
+      a._titre = normaliser([a.titre, a.acronyme].join(" "));
+      a._court = normaliser([a.verdict, a.take_home, a.revue, a.doi].join(" "));
+      a._long = normaliser(a.texte);
+    });
+
+    var etat = { q: "", domaine: [], type: [], resultat: [], biais: [], revue: "", annee: "", tri: "date", liste: false };
+    var champs = { domaine: "domaines", type: "type_etude", resultat: "resultat", biais: "risque_biais" };
+
+    // Puces de filtres : seulement les valeurs présentes dans la bibliothèque
+    Object.keys(champs).forEach(function (f) {
+      var conteneur = document.getElementById("f-" + f);
+      var presents = {};
+      articles.forEach(function (a) {
+        var v = f === "domaine" ? a.domaines : [f === "type" ? a.type : a[f]];
+        v.forEach(function (x) { presents[x] = (presents[x] || 0) + 1; });
+      });
+      Object.keys(vocab[champs[f]] || {}).forEach(function (cle) {
+        if (!presents[cle]) return;
+        var b = el("button", { type: "button", classe: "puce", "data-f": f, "data-v": cle, "aria-pressed": "false" },
+          [document.createTextNode(vocab[champs[f]][cle] + " "), el("span", { classe: "discret", texte: presents[cle] })]);
+        b.addEventListener("click", function () {
+          var l = etat[f], i = l.indexOf(cle);
+          if (i >= 0) l.splice(i, 1); else l.push(cle);
+          rendre();
+        });
+        conteneur.appendChild(b);
+      });
+      if (!conteneur.children.length) conteneur.closest("fieldset").hidden = true;
+    });
+    var revues = Array.from(new Set(articles.map(function (a) { return a.revue; }))).sort();
+    revues.forEach(function (r) { document.getElementById("f-revue").appendChild(el("option", { value: r, texte: r })); });
+    var annees = Array.from(new Set(articles.map(function (a) { return a.annee; }))).sort().reverse();
+    annees.forEach(function (y) { document.getElementById("f-annee").appendChild(el("option", { value: y, texte: "≥ " + y })); });
+
+    // État initial depuis l'adresse (#domaine=sepsis&q=...), pour les liens partageables
+    new URLSearchParams(location.hash.slice(1)).forEach(function (v, k) {
+      if (Array.isArray(etat[k])) etat[k] = v.split(",").filter(Boolean);
+      else if (k === "liste") etat.liste = v === "1";
+      else if (k in etat) etat[k] = v;
+    });
+    var q = document.getElementById("q");
+    q.value = etat.q;
+    ["revue", "annee", "tri"].forEach(function (k) {
+      var s = document.getElementById("f-" + k);
+      s.value = etat[k];
+      s.addEventListener("change", function () { etat[k] = s.value; rendre(); });
+    });
+    var cbListe = document.getElementById("f-liste");
+    cbListe.checked = etat.liste;
+    cbListe.addEventListener("change", function () { etat.liste = cbListe.checked; rendre(); });
+    var minuterie;
+    q.addEventListener("input", function () {
+      clearTimeout(minuterie);
+      minuterie = setTimeout(function () { etat.q = q.value; rendre(); }, 120);
+    });
+    document.getElementById("raz").addEventListener("click", function () {
+      etat = { q: "", domaine: [], type: [], resultat: [], biais: [], revue: "", annee: "", tri: "date", liste: false };
+      q.value = ""; cbListe.checked = false;
+      ["revue", "annee"].forEach(function (k) { document.getElementById("f-" + k).value = ""; });
+      document.getElementById("f-tri").value = "date";
+      rendre();
+    });
+
+    function score(a, mots) {
+      var s = 0;
+      for (var i = 0; i < mots.length; i++) {
+        var m = mots[i], t = 0;
+        if (a._titre.indexOf(m) >= 0) t += 5;
+        if (a._court.indexOf(m) >= 0) t += 3;
+        if (a._long.indexOf(m) >= 0) t += 1;
+        if (!t) return 0;   // tous les mots doivent être présents
+        s += t;
+      }
+      return s;
+    }
+
+    function rendre() {
+      var mots = normaliser(etat.q).split(/\s+/).filter(Boolean);
+      var liste = lire(CLE.liste, []);
+      var res = [];
+      articles.forEach(function (a) {
+        if (etat.domaine.length && !etat.domaine.some(function (d) { return a.domaines.indexOf(d) >= 0; })) return;
+        if (etat.type.length && etat.type.indexOf(a.type) < 0) return;
+        if (etat.resultat.length && etat.resultat.indexOf(a.resultat) < 0) return;
+        if (etat.biais.length && etat.biais.indexOf(a.biais) < 0) return;
+        if (etat.revue && a.revue !== etat.revue) return;
+        if (etat.annee && String(a.annee) < etat.annee) return;
+        if (etat.liste && liste.indexOf(a.id) < 0) return;
+        var s = mots.length ? score(a, mots) : 1;
+        if (s) res.push({ a: a, s: s });
+      });
+      res.sort(function (x, y) {
+        if (etat.tri === "pertinence" && mots.length && y.s !== x.s) return y.s - x.s;
+        return (y.a.date || "").localeCompare(x.a.date || "");
+      });
+
+      document.querySelectorAll(".puce").forEach(function (b) {
+        b.setAttribute("aria-pressed", etat[b.dataset.f].indexOf(b.dataset.v) >= 0);
+      });
+      var nbF = etat.domaine.length + etat.type.length + etat.resultat.length + etat.biais.length +
+        (etat.revue ? 1 : 0) + (etat.annee ? 1 : 0) + (etat.liste ? 1 : 0);
+      document.getElementById("nb-filtres").textContent = nbF ? "(" + nbF + " actif" + (nbF > 1 ? "s" : "") + ")" : "";
+      document.getElementById("compteur").textContent =
+        res.length + " article" + (res.length > 1 ? "s" : "") + " sur " + articles.length;
+
+      var zone = document.getElementById("resultats");
+      zone.textContent = "";
+      if (!res.length) zone.appendChild(el("p", { classe: "vide", texte: "Aucun article ne correspond. Essayez d'enlever un filtre." }));
+      res.forEach(function (r) { zone.appendChild(carte(r.a, racine, vocab)); });
+      brancherBoutons(zone);
+
+      // Adresse partageable
+      var p = new URLSearchParams();
+      Object.keys(etat).forEach(function (k) {
+        var v = etat[k];
+        if (Array.isArray(v) ? v.length : (v && !(k === "tri" && v === "date"))) p.set(k, Array.isArray(v) ? v.join(",") : (v === true ? "1" : v));
+      });
+      history.replaceState(null, "", p.toString() ? "#" + p.toString() : location.pathname);
+    }
+    rendre();
+  }
+
+  // ── Mon espace ──
+  function ris(a, note) {
+    var l = ["TY  - JOUR", "TI  - " + a.titre, "T2  - " + a.revue, "JO  - " + a.revue, "PY  - " + a.annee];
+    if (a.doi) l.push("DO  - " + a.doi);
+    l.push("UR  - " + new URL(a.url, document.baseURI).href);
+    l.push("KW  - Biblio réa");
+    var n = "<p><b>Verdict.</b> " + a.verdict + "</p><p><b>Take-home.</b> " + a.take_home + "</p>";
+    if (note) n += "<p><b>Ma note.</b> " + note.replace(/\n/g, "<br/>") + "</p>";
+    l.push("N1  - " + n);
+    l.push("ER  - ");
+    return l.join("\r\n") + "\r\n";
+  }
+
+  function monEspace(racine) {
+    var articles = donnees("donnees") || [];
+    var parId = {};
+    articles.forEach(function (a) { parId[a.id] = a; });
+
+    function rendre() {
+      var liste = lire(CLE.liste, []).filter(function (id) { return parId[id]; });
+      var notes = lire(CLE.notes, {});
+      var zl = document.getElementById("ma-liste");
+      zl.textContent = "";
+      document.getElementById("nb-liste").textContent = "(" + liste.length + ")";
+      if (!liste.length) zl.appendChild(el("p", { classe: "vide", texte: "Votre liste est vide. Ajoutez des articles avec le bouton « ☆ À lire »." }));
+      liste.forEach(function (id) { zl.appendChild(carte(parId[id], racine)); });
+      brancherBoutons(zl);
+      zl.querySelectorAll(".js-liste").forEach(function (b) { b.addEventListener("click", rendre); });
+
+      var zn = document.getElementById("mes-notes");
+      zn.textContent = "";
+      var ids = Object.keys(notes).filter(function (id) { return parId[id]; });
+      document.getElementById("nb-notes").textContent = "(" + ids.length + ")";
+      if (!ids.length) zn.appendChild(el("p", { classe: "vide", texte: "Aucune note. Vous pouvez en écrire une en bas de chaque fiche article." }));
+      ids.forEach(function (id) {
+        zn.appendChild(el("div", { classe: "note-carte" }, [
+          el("a", { href: racine + parId[id].url, texte: parId[id].titre }),
+          el("p", { texte: notes[id] })
+        ]));
+      });
+    }
+
+    document.getElementById("export-ris").addEventListener("click", function () {
+      var liste = lire(CLE.liste, []).filter(function (id) { return parId[id]; });
+      if (!liste.length) { alert("Votre liste de lecture est vide."); return; }
+      var notes = lire(CLE.notes, {});
+      telecharger("biblio-rea-ma-liste.ris", liste.map(function (id) { return ris(parId[id], notes[id]); }).join(""), "application/x-research-info-systems");
+    });
+    document.getElementById("sauver").addEventListener("click", function () {
+      var s = { version: 1, date: new Date().toISOString(), liste: lire(CLE.liste, []), lus: lire(CLE.lus, []), notes: lire(CLE.notes, {}) };
+      telecharger("biblio-rea-mon-espace.json", JSON.stringify(s, null, 2), "application/json");
+    });
+    document.getElementById("restaurer").addEventListener("change", function (ev) {
+      var f = ev.target.files[0];
+      if (!f) return;
+      f.text().then(function (t) {
+        var s = JSON.parse(t);
+        var union = function (a, b) { return Array.from(new Set((a || []).concat(b || []))); };
+        ecrire(CLE.liste, union(lire(CLE.liste, []), s.liste));
+        ecrire(CLE.lus, union(lire(CLE.lus, []), s.lus));
+        ecrire(CLE.notes, Object.assign({}, s.notes || {}, lire(CLE.notes, {})));
+        rendre();
+      }).catch(function () { alert("Fichier illisible."); });
+    });
+    rendre();
+  }
+
+  // Branchement par défaut sur toutes les pages
+  document.addEventListener("DOMContentLoaded", function () {
+    brancherBoutons();
+    brancherNotes();
+  });
+
+  window.BiblioRea = { bibliotheque: bibliotheque, monEspace: monEspace };
+})();

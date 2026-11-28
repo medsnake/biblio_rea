@@ -1,0 +1,102 @@
+"""Tests du générateur : calculs, validation et construction."""
+import shutil
+import sys
+from pathlib import Path
+
+import pytest
+
+RACINE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(RACINE / "outils"))
+
+from biblio import calculs  # noqa: E402
+from biblio.chargement import ErreurContenu, charger_contenu, charger_yaml, lire_article, valider_article  # noqa: E402
+from biblio.rendu import Constructeur  # noqa: E402
+
+VOCAB = charger_yaml(RACINE / "config" / "vocabulaire.yml")
+
+
+def test_fisher_valeurs_de_reference():
+    # Valeurs vérifiées avec scipy.stats.fisher_exact
+    assert calculs.fisher_bilateral(10, 90, 25, 75) == pytest.approx(0.0085035714786, rel=1e-9)
+    assert calculs.fisher_bilateral(35, 79, 36, 80) == pytest.approx(1.0)
+
+
+def test_indice_de_fragilite():
+    fr = calculs.indice_fragilite(10, 100, 25, 100)
+    assert fr.valeur == 4 and not fr.inverse
+    inv = calculs.indice_fragilite(35, 114, 36, 116)
+    assert inv.inverse and inv.valeur is not None
+
+
+def test_nnt():
+    d = calculs.difference_risque(10, 100, 25, 100)
+    assert d.sens == "NNT" and d.significatif
+    assert round(d.nnt, 2) == pytest.approx(6.67, abs=0.01)
+
+
+def test_contenu_du_depot_valide():
+    articles, numeros, _ = charger_contenu(RACINE, VOCAB)
+    assert articles and numeros
+
+
+def _article(tmp_path, entete, nom="essai.md"):
+    p = tmp_path / nom
+    p.write_text(f"---\n{entete}\n---\n\nCorps.\n", encoding="utf-8")
+    return lire_article(p)
+
+
+ENTETE_OK = """id: essai
+titre_fr: Titre
+revue: NEJM
+annee: 2026
+type_etude: rct
+domaines: [sepsis]
+resultat: negatif
+acces: texte-integral
+verdict: Verdict.
+take_home: Take-home.
+statut: brouillon
+doi: 10.1/x"""
+
+
+def test_article_valide(tmp_path):
+    erreurs, _ = valider_article(_article(tmp_path, ENTETE_OK), VOCAB)
+    assert erreurs == []
+
+
+def test_vocabulaire_ferme(tmp_path):
+    a = _article(tmp_path, ENTETE_OK.replace("[sepsis]", "[sepsis-grave]"))
+    erreurs, _ = valider_article(a, VOCAB)
+    assert any("sepsis-grave" in e for e in erreurs)
+
+
+def test_publication_exige_une_signature(tmp_path):
+    a = _article(tmp_path, ENTETE_OK.replace("statut: brouillon", "statut: publie"))
+    erreurs, _ = valider_article(a, VOCAB)
+    assert any("relecteur" in e for e in erreurs)
+
+
+def test_effet_hors_ic(tmp_path):
+    a = _article(tmp_path, ENTETE_OK + "\neffet: {mesure: OR, valeur: 2.5, ic_bas: 0.5, ic_haut: 1.7}")
+    erreurs, _ = valider_article(a, VOCAB)
+    assert any("IC" in e for e in erreurs)
+
+
+def test_site_public_exclut_les_brouillons(tmp_path):
+    site = charger_yaml(RACINE / "config" / "site.yml")
+    articles, numeros, _ = charger_contenu(RACINE, VOCAB)
+    sortie = tmp_path / "site"
+    Constructeur(RACINE, sortie, site, VOCAB, articles, numeros, brouillons=False).construire()
+    publies = {a.id for a in articles if a.publie}
+    pages = {p.stem for p in (sortie / "articles").glob("*.html")} if (sortie / "articles").exists() else set()
+    assert pages == publies
+
+
+def test_apercu_inclut_les_brouillons(tmp_path):
+    site = charger_yaml(RACINE / "config" / "site.yml")
+    articles, numeros, _ = charger_contenu(RACINE, VOCAB)
+    sortie = tmp_path / "apercu"
+    Constructeur(RACINE, sortie, site, VOCAB, articles, numeros, brouillons=True).construire()
+    assert len(list((sortie / "articles").glob("*.html"))) == len(articles)
+    ris = (sortie / "exports" / f"{articles[0].id}.ris").read_text(encoding="utf-8")
+    assert ris.startswith("TY  - JOUR") and "N1  - " in ris

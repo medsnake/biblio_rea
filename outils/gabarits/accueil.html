@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block contenu %}
+{% if n %}
+<p class="surtitre">Numéro du {{ n.date|date_fr }}</p>
+<h1>{{ n.titre }}</h1>
+{% include "_numero_corps.html" %}
+
+{% if autres %}
+<section class="numeros-precedents">
+  <h2>Numéros précédents</h2>
+  <ul class="liste-simple">
+  {% for m in autres %}
+    <li><a href="{{ racine }}numeros/{{ m.slug }}.html">{{ m.titre }}</a> · {{ m.articles|length }} article(s)</li>
+  {% endfor %}
+  </ul>
+  <p><a href="{{ racine }}numeros/index.html">Tous les numéros →</a></p>
+</section>
+{% endif %}
+{% else %}
+<h1>{{ site.nom }}</h1>
+<p class="edito">{{ site.description }}</p>
+<p class="vide">Aucun numéro n'est encore publié. Les premiers résumés apparaîtront ici une fois relus et signés.</p>
+{% endif %}
+<p class="compteur">{{ nb_articles }} article(s) dans la <a href="{{ racine }}bibliotheque.html">bibliothèque</a>.</p>
+{% endblock %}

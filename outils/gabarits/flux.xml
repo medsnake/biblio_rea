@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+  <title>{{ site.nom }}</title>
+  <link>{{ url_absolue('index.html') }}</link>
+  <description>{{ site.description }}</description>
+  <language>fr</language>
+{% for n in numeros %}
+  <item>
+    <title>{{ n.titre }}</title>
+    <link>{{ url_absolue('numeros/' ~ n.slug ~ '.html') }}</link>
+    <guid isPermaLink="true">{{ url_absolue('numeros/' ~ n.slug ~ '.html') }}</guid>
+    <pubDate>{{ date_rss(n.date) }}</pubDate>
+    <description>{% filter escape %}{% if n.edito %}<p>{{ n.edito }}</p>{% endif %}<ol>{% for i in n.articles %}{% set e = par_id[i] %}<li><a href="{{ url_absolue(e.url) }}"><b>{{ e.f.titre_fr }}</b></a> ({{ e.f.revue }}) — {{ e.f.verdict }}<br>{{ e.f.take_home }}</li>{% endfor %}</ol>{% endfilter %}</description>
+  </item>
+{% endfor %}
+</channel>
+</rss>

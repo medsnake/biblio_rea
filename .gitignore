@@ -1,0 +1,8 @@
+_site/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Les PDF ne doivent jamais être versionnés ni redistribués
+*.pdf
+pdf/
+_apercu/

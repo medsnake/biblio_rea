@@ -1,0 +1,34 @@
+{% macro pastilles(f, avec_statut=true) %}
+<ul class="pastilles">
+  <li class="pastille type">{{ vocab.type_etude[f.type_etude] }}</li>
+  <li class="pastille res-{{ f.resultat }}">{{ vocab.resultat[f.resultat] }}</li>
+  {% if f.risque_biais and f.risque_biais != 'non-evalue' %}
+  <li class="pastille biais-{{ f.risque_biais }}">Biais {{ vocab.risque_biais[f.risque_biais]|lower }}</li>
+  {% endif %}
+  {% if avec_statut and f.statut != 'publie' %}
+  <li class="pastille brouillon">Brouillon non relu</li>
+  {% endif %}
+</ul>
+{% endmacro %}
+
+{% macro reference(f) %}
+<span class="ref"><cite>{{ f.revue }}</cite> · {{ f.annee }}{% if f.reference %} ({{ f.reference }}){% endif %}{% if f.date_publication %} · en ligne le {{ f.date_publication|date_courte }}{% endif %}{% if f.n_inclus %} · N = {{ f.n_inclus }}{% endif %}</span>
+{% endmacro %}
+
+{% macro carte(e, racine, rang=none) %}
+{% set f = e.f %}
+<article class="carte" data-id="{{ e.a.id }}">
+  {{ pastilles(f) }}
+  <h3 class="carte-titre"><a href="{{ racine }}{{ e.url }}">{% if rang %}<span class="rang">{{ rang }}.</span> {% endif %}{{ f.titre_fr }}</a></h3>
+  <p class="carte-ref">{{ reference(f) }}</p>
+  <p class="verdict">{{ f.verdict }}</p>
+  <details class="take-home-repli">
+    <summary>Take-home</summary>
+    <p>{{ f.take_home }}</p>
+  </details>
+  <div class="carte-actions">
+    <a class="bouton" href="{{ racine }}{{ e.url }}">Lire le résumé</a>
+    <button class="bouton secondaire js-liste" type="button" data-id="{{ e.a.id }}" aria-pressed="false">☆ À lire</button>
+  </div>
+</article>
+{% endmacro %}

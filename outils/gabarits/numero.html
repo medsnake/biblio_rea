@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block contenu %}
+<p class="surtitre"><a href="{{ racine }}numeros/index.html">Numéros</a> · {{ n.date|date_fr }}</p>
+<h1>{{ n.titre }}</h1>
+{% include "_numero_corps.html" %}
+{% endblock %}

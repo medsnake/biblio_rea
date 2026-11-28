@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h1>Tous les numéros</h1>
+{% if not numeros %}<p class="vide">Aucun numéro publié pour l'instant.</p>{% endif %}
+<ul class="liste-numeros">
+{% for n in numeros %}
+  <li>
+    <a href="{{ racine }}numeros/{{ n.slug }}.html"><strong>{{ n.titre }}</strong></a>
+    <ul>
+    {% for i in n.articles %}
+      <li>{{ par_id[i].f.titre_fr }} <span class="discret">({{ par_id[i].f.revue }})</span></li>
+    {% endfor %}
+    </ul>
+  </li>
+{% endfor %}
+</ul>
+{% endblock %}

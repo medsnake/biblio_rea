@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h1>Mon espace</h1>
+<p class="edito">Votre liste de lecture, vos articles lus et vos notes. Tout est enregistré dans ce navigateur, sur cet appareil : aucun compte, aucune donnée envoyée.</p>
+
+<section class="bloc">
+  <h2>Ma liste de lecture <span class="discret" id="nb-liste"></span></h2>
+  <div id="ma-liste"></div>
+  <div class="carte-actions">
+    <button class="bouton secondaire" type="button" id="export-ris">Exporter ma liste vers Zotero</button>
+  </div>
+</section>
+
+<section class="bloc">
+  <h2>Mes notes <span class="discret" id="nb-notes"></span></h2>
+  <div id="mes-notes"></div>
+</section>
+
+<section class="bloc">
+  <h2>Sauvegarde</h2>
+  <p class="discret">Pour retrouver votre espace sur un autre appareil ou navigateur : exportez-le ici, puis importez le fichier là-bas.</p>
+  <div class="carte-actions">
+    <button class="bouton secondaire" type="button" id="sauver">Exporter mon espace</button>
+    <label class="bouton secondaire">Importer un fichier<input type="file" id="restaurer" accept="application/json" hidden></label>
+  </div>
+</section>
+
+<script type="application/json" id="donnees">{{ donnees|safe }}</script>
+{% endblock %}
+{% block scripts %}<script>BiblioRea.monEspace("{{ racine }}");</script>{% endblock %}

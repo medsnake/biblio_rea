@@ -1,0 +1,24 @@
+# Réglages généraux du site. Modifiable sans toucher au code.
+
+nom: Biblio réa
+sous_titre: Bibliothèque critique de réanimation
+description: >-
+  Chaque semaine, cinq articles de réanimation adulte lus sur le texte intégral,
+  résumés de façon critique en français, puis relus et signés par un clinicien.
+
+# Adresse publique du site, sans barre finale.
+# Exemple GitHub Pages : https://<ton-identifiant>.github.io/biblio-rea
+url: https://exemple.github.io/biblio-rea
+
+editeur: Loïc Ragot-Cosnefroy
+
+# Lien proxy universitaire pour l'accès aux PDF (affiché dans la fiche,
+# uniquement en mode prévisualisation éditeur). {doi} est remplacé par le DOI.
+# Exemple à adapter : https://doi-org.proxy.scd.sorbonne-universite.fr/{doi}
+proxy_doi: ""
+
+avertissement: >-
+  Les résumés sont une aide à la lecture critique, pas une recommandation de
+  pratique. Ils sont rédigés par une IA à partir du texte intégral, puis relus
+  et signés par un clinicien nommé. Aucun PDF n'est redistribué : référez-vous
+  toujours à l'article original.

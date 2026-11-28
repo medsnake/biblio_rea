@@ -1,0 +1,96 @@
+# ─────────────────────────────────────────────────────────────────────
+# Vocabulaire contrôlé de la fiche structurée
+# ─────────────────────────────────────────────────────────────────────
+# Chaque champ catégoriel d'un article DOIT utiliser une des clés ci-dessous
+# (la partie avant les deux-points). Le générateur refuse un article qui
+# utilise une valeur absente de cette liste : c'est ce qui garantit que
+# « choc septique » et « sepsis grave » ne deviennent pas deux mondes séparés.
+#
+# Pour ajouter une valeur : ajoute une ligne « cle: Libellé affiché ».
+# Pour renommer un libellé : change seulement le texte après les deux-points.
+# Ne supprime pas une clé déjà utilisée par un article (le site refuserait
+# de se construire et te dirait lequel corriger).
+# ─────────────────────────────────────────────────────────────────────
+
+type_etude:
+  rct: Essai randomisé
+  essai-emule: Émulation d'essai cible
+  meta-analyse: Méta-analyse
+  revue-systematique: Revue systématique sans méta-analyse
+  analyse-secondaire: Analyse secondaire d'essai
+  cohorte-prospective: Cohorte prospective
+  cohorte-retrospective: Cohorte rétrospective
+  cas-temoin: Cas-témoin
+  transversale: Étude transversale
+  revue-narrative: Revue narrative
+  recommandations: Recommandations
+  fondamentale: Science fondamentale
+  autre: Autre
+
+# Domaines de réanimation adulte (un article peut en avoir plusieurs).
+# Liste provisoire, à affiner par Loïc.
+domaines:
+  sepsis: Sepsis et choc septique
+  infectiologie: Infectiologie et antibiothérapie
+  respiratoire: Respiratoire, SDRA, ventilation
+  hemodynamique: Hémodynamique et états de choc
+  cardio: Réanimation cardiaque
+  arret-cardiaque: Arrêt cardiaque
+  neuro: Neuro-réanimation
+  rein: Rein, EER, hydro-électrolytique
+  sedation: Sédation, analgésie, délirium
+  nutrition: Nutrition et métabolisme
+  hemostase: Transfusion, hémostase, thrombose
+  trauma: Traumatologie grave
+  perioperatoire: Périopératoire et réa chirurgicale
+  hepato-digestif: Hépato-digestif
+  biomarqueurs: Biomarqueurs et phénotypage
+  ethique: Éthique et fin de vie
+  devenir: Devenir, réhabilitation, PICS
+  organisation: Organisation et qualité des soins
+  methodologie: Méthodologie
+
+resultat:
+  positif: Positif
+  negatif: Négatif
+  non-conclusif: Non conclusif
+  descriptif: Descriptif (pas de test principal)
+
+risque_biais:
+  faible: Faible
+  modere: Modéré
+  eleve: Élevé
+  non-evalue: Non évalué
+
+niveau_preuve:
+  1: "1 · RCT de grande taille, méta-analyse d'essais"
+  2: "2 · RCT de faible effectif"
+  3: "3 · Observationnel comparatif"
+  4: "4 · Petite cohorte, cas-témoin"
+  5: "5 · Avis d'experts, revue narrative"
+
+acces:
+  texte-integral: Lu sur le texte intégral
+  abstract-seul: Lu sur l'abstract seul
+
+# Position par rapport aux recommandations (posée par le relecteur, optionnelle)
+position_recommandations:
+  conforte: Conforte la recommandation
+  nuance: Nuance la recommandation
+  contredit: Contredit la recommandation
+  non-couvert: Sujet non couvert par les recommandations
+
+mesure_effet:
+  OR: Odds ratio
+  RR: Risque relatif
+  HR: Hazard ratio
+  sHR: Subdistribution hazard ratio
+  DR: Différence de risque
+  DM: Différence de moyennes
+  DMS: Différence de moyennes standardisée
+  diff-jours: Différence en jours
+  autre: Autre
+
+statut:
+  brouillon: Brouillon IA, non relu
+  publie: Relu et signé

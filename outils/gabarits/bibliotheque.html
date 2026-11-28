@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h1>Bibliothèque</h1>
+<p class="edito">Recherche dans tous les résumés et filtres sur la fiche structurée. Tout se fait dans votre navigateur, sans IA ni serveur.</p>
+
+<form class="recherche" id="recherche" role="search" onsubmit="return false">
+  <label class="champ-recherche">
+    <span class="sr">Rechercher</span>
+    <input type="search" id="q" placeholder="Ex. vasopressine, extubation, NEJM, CEMVIS…" autocomplete="off">
+  </label>
+
+  <details class="filtres" open>
+    <summary>Filtres <span id="nb-filtres" class="discret"></span></summary>
+    <fieldset>
+      <legend>Domaine</legend>
+      <div class="puces" id="f-domaine"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Type d'étude</legend>
+      <div class="puces" id="f-type"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Résultat</legend>
+      <div class="puces" id="f-resultat"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Risque de biais</legend>
+      <div class="puces" id="f-biais"></div>
+    </fieldset>
+    <div class="ligne-filtres">
+      <label>Revue <select id="f-revue"><option value="">Toutes</option></select></label>
+      <label>Depuis <select id="f-annee"><option value="">Toutes années</option></select></label>
+      <label>Tri <select id="f-tri">
+        <option value="date">Plus récents</option>
+        <option value="pertinence">Pertinence</option>
+      </select></label>
+    </div>
+    <div class="ligne-filtres">
+      <label class="case"><input type="checkbox" id="f-liste"> Seulement ma liste de lecture</label>
+      <button type="button" class="bouton secondaire petit" id="raz">Tout effacer</button>
+    </div>
+  </details>
+</form>
+
+<p class="compteur" id="compteur" aria-live="polite"></p>
+<div id="resultats"></div>
+
+<script type="application/json" id="donnees">{{ donnees|safe }}</script>
+<script type="application/json" id="vocabulaire">{{ vocab|tojson }}</script>
+{% endblock %}
+{% block scripts %}<script>BiblioRea.bibliotheque("{{ racine }}");</script>{% endblock %}

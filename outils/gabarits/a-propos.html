@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h1>À propos</h1>
+<div class="corps">
+<p>{{ site.description }}</p>
+
+<h3>Comment un résumé est produit</h3>
+<ol>
+  <li>Les articles candidats sont repérés dans PubMed, les sommaires des revues et les newsletters spécialisées.</li>
+  <li>Un clinicien choisit chaque semaine les articles retenus.</li>
+  <li>Une IA rédige le résumé critique et la fiche structurée à partir du texte intégral.</li>
+  <li>Le relecteur vérifie les chiffres contre le PDF, corrige, puis signe. Rien n'est publié sans signature.</li>
+</ol>
+
+<h3>Ce que le site fait et ne fait pas</h3>
+<ul>
+  <li>Il publie des résumés originaux en français et renvoie toujours vers l'article chez l'éditeur.</li>
+  <li>Il ne redistribue jamais de PDF, de figure ni de tableau.</li>
+  <li>Il n'utilise aucune IA au moment de la consultation : la recherche et les calculs (NNT, indice de fragilité) sont déterministes.</li>
+  <li>Il ne crée aucun compte et ne collecte aucune donnée : liste de lecture et notes restent dans votre navigateur.</li>
+</ul>
+
+<h3>Responsabilité</h3>
+<p>{{ site.avertissement }}</p>
+
+<h3>Lecture des pastilles</h3>
+<dl class="grille">
+  <dt>Résultat</dt><dd>Positif, négatif ou non conclusif par rapport à l'hypothèse principale des auteurs ; « descriptif » pour les revues.</dd>
+  <dt>Risque de biais</dt><dd>Jugement global du relecteur, appuyé sur RoB 2 pour les essais et AMSTAR 2 pour les méta-analyses.</dd>
+  <dt>Niveau de preuve</dt><dd>{% for k, v in vocab.niveau_preuve.items() %}{{ v }}{% if not loop.last %} ; {% endif %}{% endfor %}.</dd>
+</dl>
+
+<p class="discret">Éditeur : {{ site.editeur }}.</p>
+</div>
+{% endblock %}

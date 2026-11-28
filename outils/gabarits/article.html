@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% from "_macros.html" import pastilles, reference %}
+{% set f = e.f %}
+{% block tete %}
+{# Métadonnées lues par le connecteur Zotero du navigateur #}
+<meta name="citation_title" content="{{ f.titre_original or f.titre_fr }}">
+<meta name="citation_journal_title" content="{{ f.revue }}">
+<meta name="citation_publication_date" content="{{ f.date_publication or f.annee }}">
+{% for au in f.auteurs or [] %}<meta name="citation_author" content="{{ au }}">
+{% endfor %}
+{% if f.doi %}<meta name="citation_doi" content="{{ f.doi }}">{% endif %}
+{% if f.pmid %}<meta name="citation_pmid" content="{{ f.pmid }}">{% endif %}
+{% endblock %}
+
+{% block contenu %}
+<article class="fiche" data-id="{{ e.a.id }}">
+  <p class="surtitre">
+    {% if e.numero %}<a href="{{ racine }}numeros/{{ e.numero.slug }}.html">{{ e.numero.titre }}</a>{% else %}Hors numéro{% endif %}
+  </p>
+  {{ pastilles(f) }}
+  <h1>{{ f.titre_fr }}</h1>
+  {% if f.titre_original %}<p class="titre-original" lang="en">{{ f.titre_original }}</p>{% endif %}
+  <p class="fiche-ref">{{ reference(f) }}{% if f.doi %} · <a href="https://doi.org/{{ f.doi }}" rel="noopener">doi:{{ f.doi }}</a>{% endif %}</p>
+
+  {% if not e.a.publie %}
+  <p class="alerte">Brouillon généré par IA, <strong>non relu</strong>. Les chiffres doivent être vérifiés contre le PDF avant publication.</p>
+  {% endif %}
+
+  {# 1. Verdict et take-home : 15 secondes #}
+  <section class="bloc-verdict" aria-label="Verdict">
+    <p class="verdict grand">{{ f.verdict }}</p>
+    <p class="take-home"><strong>Take-home.</strong> {{ f.take_home }}</p>
+  </section>
+
+  {# 2. Fiche résultat : 1 minute #}
+  <section class="bloc" aria-labelledby="t-fiche">
+    <h2 id="t-fiche">Fiche résultat</h2>
+    <dl class="grille">
+      {% if f.population %}<dt>Population</dt><dd>{{ f.population }}</dd>{% endif %}
+      {% if f.intervention %}<dt>{{ 'Exposition' if f.type_etude in ['cohorte-prospective','cohorte-retrospective','cas-temoin','transversale'] else 'Intervention' }}</dt><dd>{{ f.intervention }}</dd>{% endif %}
+      {% if f.comparateur %}<dt>Comparateur</dt><dd>{{ f.comparateur }}</dd>{% endif %}
+      {% if f.critere_principal %}<dt>Critère principal</dt><dd>{{ f.critere_principal }}</dd>{% endif %}
+      {% if f.effet %}
+      <dt>Effet</dt>
+      <dd class="effet">
+        <span class="effet-valeur">{{ f.effet.mesure if f.effet.mesure not in ['diff-jours','autre'] else '' }} {{ f.effet.valeur|nombre }}{% if f.effet.mesure == 'diff-jours' %} jour(s){% endif %}</span>
+        {% if f.effet.get('ic_bas') is not none %}<span class="effet-ic">IC95 % {{ f.effet.ic_bas|nombre }} à {{ f.effet.ic_haut|nombre }}</span>{% endif %}
+        {% if f.effet.get('p') is not none %}<span class="effet-p">{{ f.effet.p|p }}</span>{% endif %}
+        {% if f.effet.libelle %}<span class="discret">{{ f.effet.libelle }}</span>{% endif %}
+      </dd>
+      {% endif %}
+      {% if f.n_inclus %}<dt>Effectif analysé</dt><dd>{{ f.n_inclus }}{% if f.multicentrique is not none %} · {{ 'multicentrique' if f.multicentrique else 'monocentrique' }}{% endif %}</dd>{% endif %}
+      <dt>Domaines</dt><dd>{% for d in f.domaines %}<a class="tag" href="{{ racine }}bibliotheque.html#domaine={{ d }}">{{ vocab.domaines[d] }}</a>{% endfor %}</dd>
+      {% if f.niveau_preuve %}<dt>Niveau de preuve</dt><dd>{{ vocab.niveau_preuve[f.niveau_preuve|string] }}</dd>{% endif %}
+      <dt>Risque de biais</dt><dd>{{ vocab.risque_biais[f.risque_biais or 'non-evalue'] }}</dd>
+      <dt>Source du résumé</dt><dd>{{ vocab.acces[f.acces] }}</dd>
+      {% if f.position_recommandations %}<dt>Recommandations</dt><dd>{{ vocab.position_recommandations[f.position_recommandations] }}</dd>{% endif %}
+    </dl>
+
+    {% if e.calc %}
+    {% set d = e.calc.diff %}{% set fr = e.calc.fragilite %}{% set eff = e.calc.effectifs %}
+    <div class="calculs">
+      <h3>Calculs à partir des effectifs</h3>
+      <p class="discret">Événements : {{ eff[0] }}/{{ eff[1] }} ({{ d.risque_i|pourcent }}) dans le bras intervention, {{ eff[2] }}/{{ eff[3] }} ({{ d.risque_c|pourcent }}) dans le bras contrôle. Calculs bruts, non ajustés : ils complètent l'analyse des auteurs sans la remplacer.</p>
+      <dl class="grille">
+        <dt>Différence absolue</dt>
+        <dd>{{ (d.diff * 100)|round(1)|nombre }} points (IC95 % {{ (d.ic_bas * 100)|round(1)|nombre }} à {{ (d.ic_haut * 100)|round(1)|nombre }})</dd>
+        <dt>{{ d.sens }}</dt>
+        <dd>{% if d.nnt %}{{ d.nnt|round(0)|int }} · {{ d.altman }}{% else %}non calculable (différence nulle){% endif %}
+          {% if not d.significatif %}<br><span class="discret">L'intervalle de la différence contient 0 : le NNT n'a pas de borne finie.</span>{% endif %}</dd>
+        <dt>{{ 'Fragilité inverse' if fr.inverse else 'Indice de fragilité' }}</dt>
+        <dd>{% if fr.valeur is not none %}<strong>{{ fr.valeur }}</strong> · {{ fr.explication }}{% else %}{{ fr.explication }}{% endif %}
+          <br><span class="discret">Test exact de Fisher sur les effectifs bruts : {{ fr.p_initial|p }}.</span></dd>
+      </dl>
+    </div>
+    {% endif %}
+  </section>
+
+  {# 3. Critique complète : 3 minutes #}
+  <section class="bloc corps" aria-labelledby="t-critique">
+    <h2 id="t-critique">Critique complète</h2>
+    {{ e.corps|safe }}
+  </section>
+
+  {# 4. Avis du relecteur et signature #}
+  <section class="bloc signature" aria-labelledby="t-relecture">
+    <h2 id="t-relecture">Relecture</h2>
+    {% if f.avis_relecteur %}<div class="avis"><h3>Avis du relecteur</h3><p>{{ f.avis_relecteur }}</p></div>{% endif %}
+    {% if e.a.publie %}
+    <p>Résumé généré par IA ({{ f.genere_par or 'modèle non précisé' }}), <strong>relu et signé par {{ f.relecteur }}</strong> le {{ f.date_relecture|date_fr }}.</p>
+    {% else %}
+    <p>Résumé généré par IA ({{ f.genere_par or 'modèle non précisé' }}). <strong>Pas encore relu.</strong></p>
+    {% endif %}
+  </section>
+
+  {# Outils du lecteur #}
+  <section class="bloc outils" aria-labelledby="t-outils">
+    <h2 id="t-outils">Mes outils</h2>
+    <div class="carte-actions">
+      <button class="bouton js-liste" type="button" data-id="{{ e.a.id }}" aria-pressed="false">☆ À lire</button>
+      <button class="bouton secondaire js-lu" type="button" data-id="{{ e.a.id }}" aria-pressed="false">Marquer comme lu</button>
+      <a class="bouton secondaire" href="{{ racine }}exports/{{ e.a.id }}.ris" download>Ajouter à Zotero</a>
+      <a class="bouton secondaire" href="{{ racine }}exports/{{ e.a.id }}.bib" download>BibTeX</a>
+      {% if e.lien_editeur %}<a class="bouton secondaire" href="{{ e.lien_editeur }}" rel="noopener">Article chez l'éditeur</a>{% endif %}
+      {% if mode_brouillon and site.proxy_doi and f.doi %}<a class="bouton secondaire" href="{{ site.proxy_doi|replace('{doi}', f.doi) }}" rel="noopener">PDF via le proxy</a>{% endif %}
+    </div>
+    <p class="discret">« Ajouter à Zotero » télécharge une notice qui s'ouvre dans Zotero, avec ce résumé enregistré en note de l'article.</p>
+    <label class="note-perso">
+      <span>Ma note personnelle <span class="discret">(enregistrée dans ce navigateur uniquement)</span></span>
+      <textarea class="js-note" data-id="{{ e.a.id }}" rows="3" placeholder="Ce que je retiens, à discuter en staff…"></textarea>
+    </label>
+  </section>
+</article>
+{% endblock %}

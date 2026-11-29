@@ -23,7 +23,6 @@ CHAMPS_VOCABULAIRE_SIMPLES = {
     "type_etude": "type_etude",
     "resultat": "resultat",
     "risque_biais": "risque_biais",
-    "niveau_preuve": "niveau_preuve",
     "acces": "acces",
     "statut": "statut",
     "position_recommandations": "position_recommandations",

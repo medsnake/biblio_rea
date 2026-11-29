@@ -1,1 +1,1 @@
-"""Biblio réa : générateur de la bibliothèque critique de réanimation."""
+"""Réathèque : générateur de la bibliothèque critique de réanimation."""

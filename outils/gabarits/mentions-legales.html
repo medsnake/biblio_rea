@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h1>Mentions légales</h1>
+<div class="corps">
+<h3>Éditeur</h3>
+<p>{{ site.nom }} est un site personnel et non commercial, édité par {{ site.editeur }}, également directeur de la publication.<br>
+Contact : <a href="mailto:{{ site.contact }}">{{ site.contact }}</a></p>
+
+<h3>Hébergeur</h3>
+<p>{{ site.hebergeur.nom }}<br>{{ site.hebergeur.adresse }}<br>
+<a href="{{ site.hebergeur.site }}" rel="noopener">{{ site.hebergeur.site }}</a></p>
+
+<h3>Contenus</h3>
+<p>Les résumés publiés sont des textes originaux. Les articles résumés restent la propriété de leurs auteurs et éditeurs ; aucun texte intégral, figure ou tableau n'est reproduit, et chaque fiche renvoie vers la publication originale.</p>
+<p>{{ site.avertissement }}</p>
+
+<h3>Données personnelles</h3>
+<p>Le site ne crée aucun compte, ne dépose aucun cookie de mesure d'audience et ne collecte aucune donnée. La liste de lecture et les notes sont enregistrées uniquement dans le navigateur de l'utilisateur.</p>
+</div>
+{% endblock %}

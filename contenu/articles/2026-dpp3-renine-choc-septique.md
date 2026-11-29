@@ -8,7 +8,6 @@ reference: "30:603"
 doi: 10.1186/s13054-026-06262-9
 
 type_etude: cohorte-prospective
-niveau_preuve: 4
 domaines: [sepsis, biomarqueurs]
 multicentrique: true
 n_inclus: 50

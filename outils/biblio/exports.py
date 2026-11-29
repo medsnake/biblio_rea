@@ -38,7 +38,7 @@ def ris(article, url_article: str, note_texte: str) -> str:
         lignes.append(f"AN  - PMID:{f['pmid']}")
     lignes.append(f"UR  - {url_article}")
     lignes.append("LA  - en")
-    lignes.append("KW  - Biblio réa")
+    lignes.append("KW  - Réathèque")
     # Une seule note, sans saut de ligne RIS parasite : Zotero accepte le HTML.
     lignes.append("N1  - " + note_texte.replace("\r", "").replace("\n", "<br/>"))
     lignes.append("ER  - ")

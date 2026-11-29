@@ -9,7 +9,6 @@ doi: 10.1056/NEJMra2601172
 auteurs: [Calfee, McAuley]
 
 type_etude: revue-narrative
-niveau_preuve: 5
 domaines: [respiratoire, biomarqueurs]
 population: "SDRA de l'adulte, essentiellement intubé"
 resultat: descriptif

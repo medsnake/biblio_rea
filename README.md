@@ -1,4 +1,4 @@
-# Biblio réa — bibliothèque critique de réanimation
+# Réathèque — bibliothèque critique de réanimation
 
 Chaque semaine, cinq articles de réanimation adulte lus sur le texte intégral,
 résumés de façon critique en français, relus et signés par un clinicien, puis
@@ -67,9 +67,8 @@ avec `-`).
 | `titre_fr`, `titre_original` | `titre_fr` oui | titre traduit ; titre anglais (utilisé pour Zotero) |
 | `revue`, `annee`, `reference`, `date_publication` | revue, année | `Critical Care`, `2026`, `"30:599"`, `2026-08-24` |
 | `doi`, `pmid`, `auteurs` | DOI ou PMID conseillé | `10.1186/…`, `[Calfee, McAuley]` |
-| `type_etude` | oui | liste fermée : `rct`, `meta-analyse`, `essai-emule`, `cohorte-prospective`… |
+| `type_etude` | oui | liste fermée : `rct-grand`, `rct-petit`, `meta-analyse`, `essai-emule`, `cohorte-prospective`… (étiquette descriptive, pas un niveau de preuve) |
 | `domaines` | oui | liste fermée, plusieurs possibles : `[sepsis, rein]` |
-| `niveau_preuve` | non | 1 à 5 |
 | `population`, `intervention`, `comparateur`, `critere_principal` | non | texte libre court |
 | `n_inclus`, `multicentrique` | non | `231`, `true` |
 | `effet` | non | `{mesure: OR, libelle: "...", valeur: 0.99, ic_bas: 0.56, ic_haut: 1.74, p: 0.97}` |

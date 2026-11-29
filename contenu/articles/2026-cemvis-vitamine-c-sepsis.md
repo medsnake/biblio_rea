@@ -10,8 +10,7 @@ reference: "30:599"
 doi: 10.1186/s13054-026-06280-7
 
 # ── Fiche structurée (listes fermées : voir config/vocabulaire.yml) ──
-type_etude: rct
-niveau_preuve: 2
+type_etude: rct-petit
 domaines: [sepsis]
 multicentrique: true
 n_inclus: 231

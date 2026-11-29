@@ -8,7 +8,6 @@ reference: "30:594"
 doi: 10.1186/s13054-026-06275-4
 
 type_etude: essai-emule
-niveau_preuve: 3
 domaines: [respiratoire]
 multicentrique: false
 n_inclus: 1635

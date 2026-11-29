@@ -1,4 +1,4 @@
-/* Biblio réa — feuille de style.
+/* Réathèque — feuille de style.
  * Sobre : fond blanc, un seul bleu marine décliné en opacités faibles,
  * une seule famille de caractères, peu de cadres. Pensée d'abord pour le téléphone.
  */
@@ -49,21 +49,29 @@ p { margin: .6rem 0; }
   font-size: .8rem; padding: .4rem 1rem;
 }
 .entete {
-  background: linear-gradient(180deg, var(--marine-08), var(--marine-04));
-  border-bottom: 1px solid var(--marine-08); padding: 1rem 1.1rem 0;
+  background: linear-gradient(180deg, rgba(31, 58, 95, .24), rgba(31, 58, 95, .15));
+  border-bottom: 1px solid var(--marine-14);
 }
-.marque {
-  display: flex; align-items: center; gap: .6rem; max-width: var(--largeur);
-  margin: 0 auto; text-decoration: none;
+.entete-int {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: .4rem 2rem; padding: .9rem clamp(1rem, 3vw, 2rem) 0;
 }
-.logo { width: 30px; height: 30px; flex: none; }
-.marque-nom { font-weight: 700; font-size: 1.2rem; color: var(--marine); letter-spacing: -.015em; }
-.nav { display: flex; gap: 1.2rem; max-width: var(--largeur); margin: .8rem auto 0; overflow-x: auto; scrollbar-width: none; }
+.marque { display: flex; align-items: center; gap: .6rem; text-decoration: none; padding-bottom: .5rem; }
+.logo { width: 32px; height: 32px; flex: none; }
+.marque-nom { font-weight: 700; font-size: 1.25rem; color: var(--marine); letter-spacing: -.015em; }
+.nav { display: flex; gap: 1.3rem; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
 .nav a {
-  white-space: nowrap; text-decoration: none; color: var(--encre-douce);
-  padding: .4rem 0 .55rem; border-bottom: 2px solid transparent; font-size: .92rem;
+  white-space: nowrap; text-decoration: none; color: var(--encre);
+  padding: .4rem 0 .6rem; border-bottom: 2px solid transparent; font-size: .92rem; opacity: .75;
 }
-.nav a[aria-current="page"] { color: var(--marine); border-bottom-color: var(--marine); }
+.nav a:hover { opacity: 1; }
+.nav a[aria-current="page"] { color: var(--marine); border-bottom-color: var(--marine); opacity: 1; font-weight: 600; }
+@media (max-width: 40rem) {
+  .entete-int { flex-direction: column; align-items: flex-start; }
+  .nav { gap: 1rem; }
+  .nav a { font-size: .88rem; }
+  .nav .nav-large { display: none; }   /* « À propos » reste dans le pied de page */
+}
 
 .contenu { max-width: var(--largeur); margin: 0 auto; padding: 1.2rem 1.1rem 4rem; }
 .surtitre { font-size: .85rem; color: var(--encre-douce); margin: .8rem 0 0; }
@@ -182,6 +190,10 @@ legend { font-size: .8rem; color: var(--encre-douce); margin-bottom: .35rem; }
   padding: 1.4rem 1.1rem 2.5rem; max-width: var(--largeur); margin: 0 auto; line-height: 1.55;
 }
 .pied a { color: inherit; }
+
+@media (prefers-color-scheme: dark) {
+  .entete { background: linear-gradient(180deg, rgba(157, 184, 220, .16), rgba(157, 184, 220, .08)); }
+}
 
 @media print {
   .entete, .actions, .outils, .filtres, .bandeau-brouillon, .etoile { display: none !important; }

@@ -15,6 +15,7 @@
 <div class="bandeau-brouillon">Prévisualisation éditeur : les brouillons non relus sont visibles. Ne pas diffuser ce lien.</div>
 {% endif %}
 <header class="entete">
+ <div class="entete-int">
   <a class="marque" href="{{ racine }}index.html">
     <img class="logo" src="{{ racine }}statique/logo.svg" alt="" width="30" height="30">
     <span class="marque-nom">{{ site.nom }}</span>
@@ -24,14 +25,17 @@
     <a href="{{ racine }}numeros/index.html" {% if chemin.startswith('numeros/') %}aria-current="page"{% endif %}>Numéros</a>
     <a href="{{ racine }}bibliotheque.html" {% if chemin == 'bibliotheque.html' %}aria-current="page"{% endif %}>Bibliothèque</a>
     <a href="{{ racine }}mon-espace.html" {% if chemin == 'mon-espace.html' %}aria-current="page"{% endif %}>Mon espace</a>
+    <a class="nav-large" href="{{ racine }}a-propos.html" {% if chemin == 'a-propos.html' %}aria-current="page"{% endif %}>À propos</a>
   </nav>
+ </div>
 </header>
 <main class="contenu">
 {% block contenu %}{% endblock %}
 </main>
 <footer class="pied">
+  <p>© {{ annee_courante }} {{ site.nom }} · {{ site.editeur }}</p>
   <p>{{ site.avertissement }}</p>
-  <p><a href="{{ racine }}a-propos.html">À propos et transparence</a> · <a href="{{ racine }}flux.xml">Flux RSS</a></p>
+  <p><a href="{{ racine }}a-propos.html">À propos</a> · <a href="{{ racine }}mentions-legales.html">Mentions légales</a></p>
 </footer>
 <script src="{{ racine }}statique/app.js"></script>
 {% block scripts %}{% endblock %}

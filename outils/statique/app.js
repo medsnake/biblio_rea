@@ -1,4 +1,4 @@
-/* Biblio réa — code du navigateur.
+/* Réathèque — code du navigateur.
  * Aucune IA, aucun serveur : recherche, filtres, liste de lecture et notes
  * fonctionnent entièrement dans le navigateur du lecteur.
  */
@@ -246,7 +246,7 @@
     var l = ["TY  - JOUR", "TI  - " + a.titre, "T2  - " + a.revue, "JO  - " + a.revue, "PY  - " + a.annee];
     if (a.doi) l.push("DO  - " + a.doi);
     l.push("UR  - " + new URL(a.url, document.baseURI).href);
-    l.push("KW  - Biblio réa");
+    l.push("KW  - Réathèque");
     var n = "<p><b>Verdict.</b> " + a.verdict + "</p><p><b>Take-home.</b> " + a.take_home + "</p>";
     if (note) n += "<p><b>Ma note.</b> " + note.replace(/\n/g, "<br/>") + "</p>";
     l.push("N1  - " + n);

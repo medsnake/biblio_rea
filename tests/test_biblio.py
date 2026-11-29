@@ -49,7 +49,7 @@ ENTETE_OK = """id: essai
 titre_fr: Titre
 revue: NEJM
 annee: 2026
-type_etude: rct
+type_etude: rct-petit
 domaines: [sepsis]
 resultat: negatif
 acces: texte-integral

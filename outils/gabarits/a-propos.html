@@ -8,7 +8,7 @@
 <ol>
   <li>Les articles candidats sont repérés dans PubMed, les sommaires des revues et les newsletters spécialisées.</li>
   <li>Un clinicien choisit chaque semaine les articles retenus.</li>
-  <li>Une IA rédige le résumé critique et la fiche structurée à partir du texte intégral.</li>
+  <li>Une IA rédige le résumé critique à partir du texte intégral.</li>
   <li>Le relecteur vérifie les chiffres contre le PDF, corrige, puis signe. Rien n'est publié sans signature.</li>
 </ol>
 
@@ -18,18 +18,16 @@
   <li>Il ne redistribue jamais de PDF, de figure ni de tableau.</li>
   <li>Il n'utilise aucune IA au moment de la consultation : la recherche et les calculs (NNT, indice de fragilité) sont déterministes.</li>
   <li>Il ne crée aucun compte et ne collecte aucune donnée : liste de lecture et notes restent dans votre navigateur.</li>
+  <li>Il n'attribue pas de niveau de preuve : une gradation au sens GRADE suppose une évaluation collégiale par des experts. Les étiquettes affichées (essai randomisé de grande ou de petite taille, cohorte, méta-analyse…) décrivent seulement le type d'étude.</li>
 </ul>
 
+<h3>Signaler une erreur</h3>
+<p>Malgré la relecture, une erreur peut se glisser dans un résumé : un chiffre, une interprétation, une référence. Merci de la signaler à <a href="mailto:{{ site.contact }}">{{ site.contact }}</a>, en précisant l'article concerné. Les corrections sont faites rapidement et la fiche est mise à jour.</p>
+
 <h3>Responsabilité</h3>
-<p>{{ site.avertissement }}</p>
+<p>{{ site.avertissement }} Référez-vous toujours à l'article original.</p>
 
-<h3>Lecture des étiquettes</h3>
-<dl class="grille">
-  <dt>Résultat</dt><dd>Positif, négatif ou non conclusif par rapport à l'hypothèse principale des auteurs ; « descriptif » pour les revues.</dd>
-  <dt>Risque de biais</dt><dd>Jugement global du relecteur, appuyé sur RoB 2 pour les essais et AMSTAR 2 pour les méta-analyses.</dd>
-  <dt>Niveau de preuve</dt><dd>{% for k, v in vocab.niveau_preuve.items() %}{{ v }}{% if not loop.last %} ; {% endif %}{% endfor %}.</dd>
-</dl>
-
-<p class="discret">Éditeur : {{ site.editeur }}.</p>
+<h3>Suivre les numéros</h3>
+<p>Un <a href="{{ racine }}flux.xml">flux RSS</a> annonce chaque nouveau numéro. Il suffit de copier son adresse dans un lecteur de flux (Feedly, Inoreader, Thunderbird, NetNewsWire…) pour être prévenu sans avoir à revenir sur le site.</p>
 </div>
 {% endblock %}

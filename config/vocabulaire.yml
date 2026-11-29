@@ -12,8 +12,12 @@
 # de se construire et te dirait lequel corriger).
 # ─────────────────────────────────────────────────────────────────────
 
+# Type d'étude, affiché comme étiquette. Ce n'est PAS un niveau de preuve (pas de
+# gradation GRADE, qui suppose une évaluation collégiale par des experts).
+# Grande ou petite taille : appréciation du relecteur (effectif, nombre d'événements).
 type_etude:
-  rct: Essai randomisé
+  rct-grand: Essai randomisé de grande taille
+  rct-petit: Essai randomisé de petite taille
   essai-emule: Émulation d'essai cible
   meta-analyse: Méta-analyse
   revue-systematique: Revue systématique sans méta-analyse
@@ -61,13 +65,6 @@ risque_biais:
   modere: Modéré
   eleve: Élevé
   non-evalue: Non évalué
-
-niveau_preuve:
-  1: "1 · RCT de grande taille, méta-analyse d'essais"
-  2: "2 · RCT de faible effectif"
-  3: "3 · Observationnel comparatif"
-  4: "4 · Petite cohorte, cas-témoin"
-  5: "5 · Avis d'experts, revue narrative"
 
 acces:
   texte-integral: Lu sur le texte intégral

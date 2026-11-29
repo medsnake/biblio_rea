@@ -152,7 +152,7 @@ class Constructeur:
         f = e["f"]
         signature = (f"Relu et signé par {f['relecteur']} le {date_courte(f['date_relecture'])}."
                      if e["a"].publie else "BROUILLON IA, NON RELU.")
-        morceaux = [f"<h1>Biblio réa — {html.escape(f['titre_fr'])}</h1>",
+        morceaux = [f"<h1>Réathèque — {html.escape(f['titre_fr'])}</h1>",
                     f"<p><b>Verdict.</b> {html.escape(f['verdict'])}</p>",
                     f"<p><b>Take-home.</b> {html.escape(f['take_home'])}</p>",
                     e["corps"]]
@@ -173,7 +173,7 @@ class Constructeur:
                 "annee": f["annee"], "date": d.isoformat() if isinstance(d, dt.date) else "",
                 "type": f["type_etude"], "domaines": f["domaines"], "resultat": f["resultat"],
                 "biais": f.get("risque_biais") or "non-evalue",
-                "niveau": str(f.get("niveau_preuve") or ""), "statut": f["statut"],
+                "statut": f["statut"],
                 "verdict": f["verdict"], "take_home": f["take_home"], "n": f.get("n_inclus"),
                 "numero": e["numero"].slug if e["numero"] else "", "doi": f.get("doi") or "",
             }
@@ -222,6 +222,7 @@ class Constructeur:
         self.page("mon-espace.html", "mon-espace.html", titre_page="Mon espace",
                   donnees=self.json_sur(self.index_bibliotheque(enrichis, False)))
         self.page("a-propos.html", "a-propos.html", titre_page="À propos")
+        self.page("mentions-legales.html", "mentions-legales.html", titre_page="Mentions légales")
 
         # Flux RSS des numéros (permet aussi un envoi par mail automatique)
         self.ecrire("flux.xml", self.env.get_template("flux.xml").render(

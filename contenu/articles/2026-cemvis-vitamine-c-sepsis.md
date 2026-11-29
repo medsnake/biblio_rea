@@ -43,9 +43,9 @@ take_home: >-
 
 # ── Relecture ────────────────────────────────────────────────────
 statut: brouillon
-relecteur: LRC
-date_relecture: 28/11/2026
-avis_relecteur: RAS
+relecteur: 
+date_relecture: 
+avis_relecteur: 
 genere_par: "Claude, consignes du projet V0"
 ---
 

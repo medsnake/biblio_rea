@@ -42,7 +42,7 @@ take_home: >-
   délétère avec choc, reste exploratoire.
 
 # ── Relecture ────────────────────────────────────────────────────
-statut: publie
+statut: brouillon
 relecteur: LRC
 date_relecture: 28/11/2026
 avis_relecteur: RAS

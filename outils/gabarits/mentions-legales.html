@@ -15,6 +15,8 @@ Contact : <a href="mailto:{{ site.contact }}">{{ site.contact }}</a></p>
 <p>{{ site.avertissement }}</p>
 
 <h3>Données personnelles</h3>
-<p>Le site ne crée aucun compte, ne dépose aucun cookie de mesure d'audience et ne collecte aucune donnée. La liste de lecture et les notes sont enregistrées uniquement dans le navigateur de l'utilisateur.</p>
+<p>Le site ne crée aucun compte et ne dépose aucun cookie. La liste de lecture et les notes sont enregistrées uniquement dans le navigateur de l'utilisateur.</p>
+{% if site.abonnement_url %}<p><strong>Abonnement par mail.</strong> L'adresse mail fournie lors de l'inscription sert uniquement à envoyer les numéros. Elle est conservée par le prestataire d'envoi Brevo (Sendinblue SAS, France) tant que l'abonnement est actif. Chaque mail contient un lien de désinscription ; vous pouvez aussi demander la suppression de vos données à <a href="mailto:{{ site.contact }}">{{ site.contact }}</a>.</p>{% endif %}
+{% if site.goatcounter %}<p><strong>Mesure d'audience.</strong> La fréquentation est mesurée avec GoatCounter, sans cookie et sans identifiant personnel : seuls des comptages agrégés (pages vues, provenance, type d'appareil) sont conservés.</p>{% endif %}
 </div>
 {% endblock %}

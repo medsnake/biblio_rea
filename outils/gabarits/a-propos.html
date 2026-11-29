@@ -28,6 +28,7 @@
 <p>{{ site.avertissement }} Référez-vous toujours à l'article original.</p>
 
 <h3>Suivre les numéros</h3>
-<p>Un <a href="{{ racine }}flux.xml">flux RSS</a> annonce chaque nouveau numéro. Il suffit de copier son adresse dans un lecteur de flux (Feedly, Inoreader, Thunderbird, NetNewsWire…) pour être prévenu sans avoir à revenir sur le site.</p>
+{% if site.abonnement_url %}<p>Par mail : <a href="{{ site.abonnement_url }}" rel="noopener">inscrivez-vous ici</a> pour recevoir chaque numéro le jour de sa parution. Chaque mail contient un lien de désinscription.</p>{% endif %}
+<p>Par flux RSS : un <a href="{{ racine }}flux.xml">flux RSS</a> annonce chaque nouveau numéro. Il suffit de copier son adresse dans un lecteur de flux (Feedly, Inoreader, Thunderbird, NetNewsWire…) pour être prévenu sans avoir à revenir sur le site.</p>
 </div>
 {% endblock %}

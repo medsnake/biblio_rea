@@ -4,6 +4,7 @@
 <p class="surtitre">Numéro du {{ n.date|date_fr }}</p>
 <h1>{{ n.titre }}</h1>
 {% include "_numero_corps.html" %}
+{% include "_abonnement.html" %}
 
 {% if autres %}
 <section class="numeros-precedents">
@@ -20,6 +21,7 @@
 <h1>{{ site.nom }}</h1>
 <p class="edito">{{ site.description }}</p>
 <p class="vide">Aucun numéro n'est encore publié. Les premiers résumés apparaîtront ici une fois relus et signés.</p>
+{% include "_abonnement.html" %}
 {% endif %}
 <p class="compteur">{{ nb_articles }} article(s) dans la <a href="{{ racine }}bibliotheque.html">bibliothèque</a>.</p>
 {% endblock %}

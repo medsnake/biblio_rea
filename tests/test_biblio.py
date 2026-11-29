@@ -115,3 +115,14 @@ def test_date_impossible_refusee(tmp_path):
     entete = ENTETE_OK.replace("statut: brouillon", "statut: publie\nrelecteur: LRC\ndate_relecture: 31/02/2026")
     erreurs, _ = valider_article(_article(tmp_path, entete), VOCAB)
     assert any("date_relecture" in e for e in erreurs)
+
+
+def test_compteur_seulement_sur_le_site_public(tmp_path):
+    site = charger_yaml(RACINE / "config" / "site.yml")
+    articles, numeros, _ = charger_contenu(RACINE, VOCAB)
+    pub, apercu = tmp_path / "pub", tmp_path / "apercu"
+    Constructeur(RACINE, pub, site, VOCAB, articles, numeros, brouillons=False).construire()
+    Constructeur(RACINE, apercu, site, VOCAB, articles, numeros, brouillons=True).construire()
+    if site.get("goatcounter"):
+        assert "goatcounter" in (pub / "index.html").read_text(encoding="utf-8")
+    assert "goatcounter.com/count" not in (apercu / "index.html").read_text(encoding="utf-8")

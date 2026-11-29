@@ -41,7 +41,7 @@ take_home: >-
   délétère avec choc, reste exploratoire.
 
 # ── Relecture ────────────────────────────────────────────────────
-statut: 
+statut: brouillon
 relecteur: 
 date_relecture: 
 avis_relecteur: 

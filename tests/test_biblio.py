@@ -100,3 +100,18 @@ def test_apercu_inclut_les_brouillons(tmp_path):
     assert len(list((sortie / "articles").glob("*.html"))) == len(articles)
     ris = (sortie / "exports" / f"{articles[0].id}.ris").read_text(encoding="utf-8")
     assert ris.startswith("TY  - JOUR") and "N1  - " in ris
+
+
+def test_dates_a_la_francaise(tmp_path):
+    entete = ENTETE_OK.replace("statut: brouillon", "statut: publie\nrelecteur: LRC\ndate_relecture: 28/11/2026")
+    a = _article(tmp_path, entete)
+    erreurs, _ = valider_article(a, VOCAB)
+    assert erreurs == []
+    import datetime as dt
+    assert a.fiche["date_relecture"] == dt.date(2026, 11, 28)
+
+
+def test_date_impossible_refusee(tmp_path):
+    entete = ENTETE_OK.replace("statut: brouillon", "statut: publie\nrelecteur: LRC\ndate_relecture: 31/02/2026")
+    erreurs, _ = valider_article(_article(tmp_path, entete), VOCAB)
+    assert any("date_relecture" in e for e in erreurs)

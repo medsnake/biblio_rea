@@ -72,6 +72,29 @@ class Numero:
         return self.date.isoformat()
 
 
+DATE_FR = re.compile(r"^\s*(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})\s*$")
+CHAMPS_DATE = ("date_publication", "date_relecture", "date")
+
+
+def normaliser_dates(d: dict) -> dict:
+    """Accepte aussi les dates à la française (JJ/MM/AAAA) en plus de AAAA-MM-JJ."""
+    for champ in CHAMPS_DATE:
+        v = d.get(champ)
+        if isinstance(v, str):
+            m = DATE_FR.match(v)
+            if m:
+                try:
+                    d[champ] = dt.date(int(m.group(3)), int(m.group(2)), int(m.group(1)))
+                except ValueError:
+                    pass  # date impossible (ex. 31/02) : la validation la signalera
+            else:
+                try:
+                    d[champ] = dt.date.fromisoformat(v.strip())
+                except ValueError:
+                    pass
+    return d
+
+
 def charger_yaml(chemin: Path) -> dict:
     with chemin.open(encoding="utf-8") as f:
         return yaml.safe_load(f) or {}
@@ -86,7 +109,7 @@ def lire_article(chemin: Path) -> Article:
             f"et se terminer par une seconde ligne « --- »."
         ])
     try:
-        fiche = yaml.safe_load(morceaux[1]) or {}
+        fiche = normaliser_dates(yaml.safe_load(morceaux[1]) or {})
     except yaml.YAMLError as e:
         raise ErreurContenu([f"{chemin.name} : en-tête YAML illisible ({e})."]) from e
     return Article(fiche=fiche, corps=morceaux[2].strip(), chemin=chemin)
@@ -166,13 +189,13 @@ def valider_article(article: Article, vocabulaire: dict) -> tuple[list[str], lis
         if not isinstance(f.get("date_relecture"), dt.date):
             erreurs.append(
                 f"{nom} : un article publié doit avoir une « date_relecture » "
-                f"au format AAAA-MM-JJ."
+                f"valide (JJ/MM/AAAA ou AAAA-MM-JJ)."
             )
 
     if not f.get("doi") and not f.get("pmid"):
         avert.append(f"{nom} : ni DOI ni PMID — le dédoublonnage et le lien éditeur seront impossibles.")
     if f.get("date_publication") and not isinstance(f["date_publication"], dt.date):
-        erreurs.append(f"{nom} : « date_publication » doit être au format AAAA-MM-JJ.")
+        erreurs.append(f"{nom} : « date_publication » doit être une date valide (JJ/MM/AAAA ou AAAA-MM-JJ).")
 
     return erreurs, avert
 
@@ -205,7 +228,7 @@ def charger_contenu(racine: Path, vocabulaire: dict) -> tuple[list[Article], lis
 
     numeros: list[Numero] = []
     for chemin in sorted((racine / "contenu" / "numeros").glob("*.yml")):
-        d = charger_yaml(chemin)
+        d = normaliser_dates(charger_yaml(chemin))
         if not isinstance(d.get("date"), dt.date):
             erreurs.append(f"{chemin.name} : « date » manquante ou pas au format AAAA-MM-JJ.")
             continue

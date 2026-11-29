@@ -41,7 +41,7 @@ puis modifie le bas de l'en-tête :
 risque_biais: modere          # faible / modere / eleve
 statut: publie                # au lieu de brouillon
 relecteur: Loïc Ragot-Cosnefroy
-date_relecture: 2026-11-30
+date_relecture: 30/11/2026      # ou 2026-11-30
 avis_relecteur: >-
   Facultatif. Place de l'essai par rapport aux précédents et aux
   recommandations, applicabilité en France…

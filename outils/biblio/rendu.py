@@ -219,10 +219,11 @@ class Constructeur:
                   autres=self.numeros[1:6], nb_articles=len(enrichis), titre_page=None)
         self.page("bibliotheque.html", "bibliotheque.html", titre_page="Bibliothèque",
                   donnees=self.json_sur(self.index_bibliotheque(enrichis, True)))
-        self.page("mon-espace.html", "mon-espace.html", titre_page="Mon espace",
+        self.page("ma-liste.html", "ma-liste.html", titre_page="Ma liste",
                   donnees=self.json_sur(self.index_bibliotheque(enrichis, False)))
         self.page("a-propos.html", "a-propos.html", titre_page="À propos")
         self.page("mentions-legales.html", "mentions-legales.html", titre_page="Mentions légales")
+        self.page("abonnement.html", "abonnement.html", titre_page="Recevoir les résumés par mail")
 
         # Flux RSS des numéros (permet aussi un envoi par mail automatique)
         self.ecrire("flux.xml", self.env.get_template("flux.xml").render(

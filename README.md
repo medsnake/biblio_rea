@@ -110,12 +110,15 @@ s'il contient au moins un article signé.
 - **Bibliothèque** : recherche plein texte et filtres (domaine, type, résultat,
   biais, revue, année). L'adresse de la page garde les filtres : un lien
   `bibliotheque.html#domaine=sepsis&type=rct` se partage tel quel.
-- **Mon espace** : liste de lecture, articles lus, notes personnelles, stockés
+- **Ma liste** : articles « à lire », articles lus, notes personnelles, stockés
   dans le navigateur du lecteur ; sauvegarde et restauration par fichier.
 - **Zotero** : le bouton « Ajouter à Zotero » télécharge une notice RIS ;
   ouverte, elle crée l'article dans Zotero **avec le résumé en note**.
-- **Flux RSS** (`flux.xml`) : un élément par numéro, utilisable plus tard pour
-  l'envoi par mail.
+- **Flux RSS** (`flux.xml`) : un élément par numéro. Il alimente aussi la
+  newsletter : Brevo lit ce flux et envoie chaque nouveau numéro aux abonnés.
+- **Abonnement** (`abonnement.html`) : formulaire Brevo intégré.
+- **Mesure d'audience** : GoatCounter, sans cookie, uniquement sur le site public
+  (tableau de bord : https://reatheque.goatcounter.com).
 
 ---
 

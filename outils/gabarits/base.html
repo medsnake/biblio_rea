@@ -24,7 +24,7 @@
     <a href="{{ racine }}index.html" {% if chemin == 'index.html' %}aria-current="page"{% endif %}>Semaine</a>
     <a href="{{ racine }}numeros/index.html" {% if chemin.startswith('numeros/') %}aria-current="page"{% endif %}>Numéros</a>
     <a href="{{ racine }}bibliotheque.html" {% if chemin == 'bibliotheque.html' %}aria-current="page"{% endif %}>Bibliothèque</a>
-    <a href="{{ racine }}mon-espace.html" {% if chemin == 'mon-espace.html' %}aria-current="page"{% endif %}>Mon espace</a>
+    <a href="{{ racine }}ma-liste.html" {% if chemin == 'ma-liste.html' %}aria-current="page"{% endif %}>Ma liste</a>
     <a class="nav-large" href="{{ racine }}a-propos.html" {% if chemin == 'a-propos.html' %}aria-current="page"{% endif %}>À propos</a>
   </nav>
  </div>
@@ -42,5 +42,9 @@
 <script data-goatcounter="https://{{ site.goatcounter }}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 {% endif %}
 {% block scripts %}{% endblock %}
+{% if site.goatcounter and not mode_brouillon %}
+{# Mesure d'audience sans cookie ni identifiant (GoatCounter) #}
+<script data-goatcounter="https://{{ site.goatcounter }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+{% endif %}
 </body>
 </html>

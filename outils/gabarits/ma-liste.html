@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 {% block contenu %}
-<h1>Mon espace</h1>
-<p class="edito">Votre liste de lecture, vos articles lus et vos notes. Tout est enregistré dans ce navigateur, sur cet appareil : aucun compte, aucune donnée envoyée.</p>
+<h1>Ma liste</h1>
+<p class="edito">Les articles marqués « ☆ À lire » et vos notes personnelles. Ils sont enregistrés <strong>sur cet appareil, dans ce navigateur</strong> : aucun compte n'est nécessaire et rien n'est envoyé. Pour les retrouver ailleurs, exportez-les vers Zotero ou utilisez la sauvegarde en bas de page.</p>
 
 <section>
-  <h2>Ma liste de lecture <span class="discret" id="nb-liste"></span></h2>
+  <h2>À lire <span class="discret" id="nb-liste"></span></h2>
   <ol class="liste-articles" id="ma-liste"></ol>
   <div class="actions">
     <button class="bouton" type="button" id="export-ris">Exporter ma liste vers Zotero</button>
@@ -18,9 +18,9 @@
 
 <section>
   <h2>Sauvegarde</h2>
-  <p class="discret">Pour retrouver votre espace sur un autre appareil ou navigateur : exportez-le ici, puis importez le fichier là-bas.</p>
+  <p class="discret">Pour passer d'un appareil à l'autre : exportez votre liste ici, puis importez le fichier sur l'autre appareil.</p>
   <div class="actions">
-    <button class="bouton" type="button" id="sauver">Exporter mon espace</button>
+    <button class="bouton" type="button" id="sauver">Exporter ma liste</button>
     <label class="bouton">Importer un fichier<input type="file" id="restaurer" accept="application/json" hidden></label>
   </div>
 </section>

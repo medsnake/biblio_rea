@@ -241,7 +241,7 @@
     rendre();
   }
 
-  // ── Mon espace ──
+  // ── Ma liste ──
   function ris(a, note) {
     var l = ["TY  - JOUR", "TI  - " + a.titre, "T2  - " + a.revue, "JO  - " + a.revue, "PY  - " + a.annee];
     if (a.doi) l.push("DO  - " + a.doi);
@@ -287,11 +287,11 @@
       var liste = lire(CLE.liste, []).filter(function (id) { return parId[id]; });
       if (!liste.length) { alert("Votre liste de lecture est vide."); return; }
       var notes = lire(CLE.notes, {});
-      telecharger("biblio-rea-ma-liste.ris", liste.map(function (id) { return ris(parId[id], notes[id]); }).join(""), "application/x-research-info-systems");
+      telecharger("reatheque-ma-liste.ris", liste.map(function (id) { return ris(parId[id], notes[id]); }).join(""), "application/x-research-info-systems");
     });
     document.getElementById("sauver").addEventListener("click", function () {
       var s = { version: 1, date: new Date().toISOString(), liste: lire(CLE.liste, []), lus: lire(CLE.lus, []), notes: lire(CLE.notes, {}) };
-      telecharger("biblio-rea-mon-espace.json", JSON.stringify(s, null, 2), "application/json");
+      telecharger("reatheque-ma-liste.json", JSON.stringify(s, null, 2), "application/json");
     });
     document.getElementById("restaurer").addEventListener("change", function (ev) {
       var f = ev.target.files[0];

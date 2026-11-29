@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h1>Recevoir les résumés par mail</h1>
+<p class="edito">Chaque semaine, le numéro arrive dans votre boîte mail : les articles retenus, leur verdict en une ligne et le take-home, avec un lien vers le résumé critique complet.</p>
+
+{% if site.formulaire_abonnement %}
+<div class="formulaire-abonnement">
+  <iframe src="{{ site.formulaire_abonnement }}" title="Formulaire d'inscription à la newsletter {{ site.nom }}"
+          loading="lazy" referrerpolicy="no-referrer"></iframe>
+</div>
+<p class="discret">Le formulaire ne s'affiche pas ? <a href="{{ site.formulaire_abonnement }}" rel="noopener">Ouvrir le formulaire d'inscription</a>.</p>
+{% endif %}
+
+<div class="corps">
+<h3>Ce qu'il faut savoir</h3>
+<ul>
+  <li>Un mail par semaine au plus, uniquement pour les résumés.</li>
+  <li>Un lien de désinscription figure en bas de chaque mail.</li>
+  <li>Votre adresse est gérée par Brevo et n'est jamais cédée ni utilisée à d'autres fins (voir les <a href="{{ racine }}mentions-legales.html">mentions légales</a>).</li>
+  <li>Vous préférez un lecteur de flux ? Le <a href="{{ racine }}flux.xml">flux RSS</a> annonce les mêmes numéros.</li>
+</ul>
+</div>
+{% endblock %}

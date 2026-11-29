@@ -21,6 +21,13 @@ abonnement_url: https://9d56a042.sibforms.com/serve/MUIFAFrIO6lzQBHJtn8HU97vj0EA
 # Le compteur n'est jamais inclus dans la prévisualisation éditeur.
 goatcounter: reatheque
 
+# Formulaire d'inscription Brevo (newsletter hebdomadaire envoyée à partir du flux RSS)
+formulaire_abonnement: "https://9d56a042.sibforms.com/serve/MUIFAFrIO6lzQBHJtn8HU97vj0EArLpO3FzPQWqnInw-obv6_Lnfh9gdMA1UmSNv-5R-NS1kFhe85DYQxc7Gw0-pg0HjHksa6Cje4vhl-g12XNy88I2EtEMAhLJ7_t5MXTrSp2QrAQpV_dcUHch3yX3n757hklh3uiav91hW2S7grH1qL-cOS_QM1jfM8Aivvyq5DYiu-7XzRpQicQ=="
+
+# Mesure d'audience sans cookie : code du site sur goatcounter.com.
+# Le script n'est ajouté qu'au site public (pas à la prévisualisation éditeur).
+goatcounter: reatheque
+
 # Hébergeur (mention légale obligatoire)
 hebergeur:
   nom: GitHub, Inc. (service GitHub Pages)

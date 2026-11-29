@@ -175,12 +175,6 @@ legend { font-size: .8rem; color: var(--encre-douce); margin-bottom: .35rem; }
 .case { display: inline-flex; gap: .4rem; align-items: center; }
 
 /* Encadré d'abonnement */
-.abonnement {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem;
-  background: var(--marine-04); border: 1px solid var(--marine-08); border-radius: 8px;
-  padding: .8rem 1rem; margin: 2rem 0; font-size: .92rem;
-}
-.abonnement p { margin: 0; }
 
 /* ── Divers ──────────────────────────────────────────────── */
 .liste-simple { padding-left: 1.1rem; }

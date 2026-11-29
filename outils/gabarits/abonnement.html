@@ -3,12 +3,12 @@
 <h1>Recevoir les résumés par mail</h1>
 <p class="edito">Chaque semaine, le numéro arrive dans votre boîte mail : les articles retenus, leur verdict en une ligne et le take-home, avec un lien vers le résumé critique complet.</p>
 
-{% if site.formulaire_abonnement %}
+{% if site.abonnement_url %}
 <div class="formulaire-abonnement">
-  <iframe src="{{ site.formulaire_abonnement }}" title="Formulaire d'inscription à la newsletter {{ site.nom }}"
+  <iframe src="{{ site.abonnement_url }}" title="Formulaire d'inscription à la newsletter {{ site.nom }}"
           loading="lazy" referrerpolicy="no-referrer"></iframe>
 </div>
-<p class="discret">Le formulaire ne s'affiche pas ? <a href="{{ site.formulaire_abonnement }}" rel="noopener">Ouvrir le formulaire d'inscription</a>.</p>
+<p class="discret">Le formulaire ne s'affiche pas ? <a href="{{ site.abonnement_url }}" rel="noopener">Ouvrir le formulaire d'inscription</a>.</p>
 {% endif %}
 
 <div class="corps">

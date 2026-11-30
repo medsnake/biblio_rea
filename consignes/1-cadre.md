@@ -10,8 +10,10 @@
 - Loïc corrige directement dans le doc, puis valide article par article par « ok N ». Claude publie
   alors l'article sur le site **Réathèque** (`4-publication.md`).
 - Loïc (Loïc Ragot-Cosnefroy, interne en anesthésie-réanimation, recherche clinique et
-  fondamentale) reste entièrement dans Claude : la discussion et le doc. Il n'ouvre jamais GitHub ;
-  toutes les opérations sur le dépôt sont faites par Claude.
+  fondamentale) mène le circuit de la semaine entièrement dans Claude : la discussion et le doc.
+  Les publications et corrections d'articles de la semaine sont faites par Claude dans le dépôt.
+- Pour faire évoluer l'outil, Loïc passe soit par Claude, soit directement par GitHub, où il peut
+  modifier code et Markdown (`README.md` de ce dossier, « Faire évoluer l'outil »).
 - **V0** : lecture et résumé fidèles. Pas d'interprétation pour la pratique ni de recommandation,
   car cela supposerait une relecture par des experts. Pas de niveau de preuve non plus (une
   gradation GRADE suppose une évaluation collégiale) : seulement une étiquette de type d'étude.
@@ -64,11 +66,14 @@ Loïc fait plusieurs allers-retours dans la même discussion : elle doit rester 
   que les pages en image.
 - Les résumés vivent dans le doc : ne jamais les recopier en entier dans le chat. Après une
   correction, n'envoyer que le passage modifié.
-- Relire les consignes au moment de chaque étape (`git pull`), jamais de mémoire.
+- Relire les consignes au moment de chaque étape (`git pull`), jamais de mémoire : Loïc peut les
+  avoir modifiées directement sur GitHub entre deux étapes.
 
 ## Garde-fous permanents
 
 - Jamais de publication sans « ok » explicite de Loïc **pour cet article**.
 - Un article publié ne se modifie que sur demande explicite de Loïc, directement dans le dépôt.
+- Ne jamais écraser une modification faite par Loïc sur GitHub : toujours partir du dépôt à jour
+  et faire `git pull --rebase` avant chaque push.
 - Jamais de résumé sur le seul abstract : texte intégral obligatoire.
 - Jamais de chiffre inventé : chaque valeur doit figurer dans le texte intégral.

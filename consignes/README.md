@@ -2,8 +2,11 @@
 
 Ce dossier est la **source unique** de toutes les règles de l'outil : sélection des articles,
 rédaction des résumés, publication, reprise d'une semaine. Il fait foi sur tout autre texte
-(instructions du projet Claude, consigne de la tâche programmée, copie locale de Loïc, ancienne
-discussion). En cas de doute ou de contradiction, ce dossier l'emporte.
+(instructions du projet Claude, consigne de la tâche programmée, ancienne discussion, fichier
+hors du dépôt). En cas de doute ou de contradiction, ce dossier l'emporte.
+
+**GitHub est la seule référence.** Les consignes et le code ne sont recopiés nulle part ailleurs,
+ni dans un projet Claude ni dans un dossier local, pour qu'il n'existe jamais deux versions.
 
 **Règle d'or : une règle n'est écrite qu'à un seul endroit.** Les autres textes y renvoient.
 
@@ -33,34 +36,44 @@ Le format technique des fichiers d'article (champs de la fiche, listes fermées)
 
 ## Faire évoluer l'outil
 
-Loïc ne code pas et n'ouvre pas GitHub. Une évolution se demande dans une discussion du projet
-« Bibliographie hebdomadaire ». Claude :
+Une évolution (consigne, site, réglage, liste fermée) se fait **directement dans le dépôt**, de
+l'une de ces deux façons.
+
+### A. Loïc la demande à Claude
+
+Dans une discussion du projet « Bibliographie hebdomadaire ». Claude :
 
 1. Rattache le dépôt en écriture (add_repo : owner medsnake, repo biblio_rea, access push) et le
-   clone.
+   clone, ou fait `git pull` : il part toujours de la version à jour, qui peut contenir des
+   modifications faites par Loïc sur GitHub.
 2. Modifie le seul fichier où vit la règle (ce dossier pour une consigne, `config/` pour un réglage
    ou une liste fermée, `outils/` pour le site). Pour une consigne, vérifie qu'elle n'est pas déjà
    écrite ailleurs dans ce dossier et qu'elle ne contredit aucun autre fichier.
 3. Si le code ou le contenu est touché : `python -m pytest -q` puis `python construire.py --verifier`.
 4. Commit sur `main` (jamais de branche), message préfixé : « Consignes : … », « Site : … »,
-   « Config : … » ; push.
+   « Config : … » ; `git pull --rebase`, puis push.
 5. Si `lanceurs.md` a changé : met à jour la tâche programmée « Biblio hebdo réa » avec le nouveau
    texte, et donne à Loïc le texte des instructions du projet à recoller (Claude ne peut pas les
    modifier lui-même).
-6. Met à jour la copie locale de Loïc (voir ci-dessous) et le lui dit en une ligne.
+6. Répond en une ligne : ce qui a changé et dans quel fichier.
 
-### Copie locale de Loïc
+### B. Loïc modifie lui-même sur GitHub
 
-Loïc garde une copie lisible du projet dans son dossier « Biblio reatheque » (iCloud,
-PROJETS PERSO). Quand la discussion est reliée à son ordinateur, Claude met à jour après chaque
-évolution :
+Loïc peut modifier directement un fichier Markdown, YAML ou de code sur github.com : ouvrir le
+fichier, icône crayon (« Edit this file »), modifier, bouton **Commit changes** sur `main`.
 
-- `3-Consignes/Consignes Biblio réa.md` : un seul fichier de lecture, reconstitué en mettant bout à
-  bout `consignes/README.md`, `1-cadre.md` à `5-reprise.md` puis `lanceurs.md`, avec en tête la date
-  et le commit du dépôt.
-- `4-Code biblio_rea/` : copie du dépôt **sans** `contenu/articles/` ni `contenu/numeros/` (dossiers
-  laissés vides) et sans `.git`.
-- La ligne « Synchronisé avec le dépôt au commit … du … » de `LISEZMOI.md`.
+- Ses modifications font foi dès leur commit. Claude ne les écrase jamais : il relit le dépôt à jour
+  avant chaque action et ne repart jamais d'une copie antérieure.
+- Une modification de `contenu/`, `config/` ou `outils/` republie le site en 1 à 2 minutes ; si un
+  fichier est invalide, la publication est refusée et l'onglet *Actions* affiche l'erreur. Claude
+  peut l'aider à la corriger.
+- S'il modifie `lanceurs.md`, le changement ne s'applique pas tout seul : il demande ensuite à
+  Claude de mettre à jour la tâche programmée et recolle lui-même les instructions du projet.
+- S'il modifie une consigne, il veille à la règle d'or ; au besoin, Claude peut relire le dossier et
+  signaler une contradiction.
 
-La copie locale ne s'exécute jamais et n'est pas reliée à GitHub : une modification faite à la main
-dedans ne part pas en ligne.
+### Dossier local de Loïc
+
+Le dossier « Biblio reatheque » sur l'ordinateur de Loïc ne contient **ni les consignes ni le
+code** : il garde ses PDF, les documents de conception et les archives. Ne rien y recopier depuis
+le dépôt.

@@ -16,7 +16,7 @@ passage modifié, puis attendre l'« ok ».
    les avertissements « renvoi au PDF ». Si les dépendances Python manquent, le dire et laisser la
    vérification à l'action GitHub.
 5. **Commit** « Publication : <id> » (plusieurs id séparés par des virgules pour un « ok » groupé)
-   et push sur `main`.
+   puis `git pull --rebase` et push sur `main`.
 6. **Marquer le doc** : sous le titre de la section N, ajouter la ligne en italique « Publié sur le
    site le JJ/MM/AAAA ».
 7. **Répondre en une ligne** avec le lien `https://medsnake.github.io/biblio_rea/articles/<id>.html`

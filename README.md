@@ -37,6 +37,11 @@ dépôt** : il n'y a pas de brouillon ici.
 Si un fichier est invalide (domaine inconnu, effet hors de son IC, signature manquante), la
 publication est **refusée** et l'onglet *Actions* du dépôt affiche l'erreur en français.
 
+**Ce dépôt est la seule référence** pour le code et les consignes : ils ne sont recopiés nulle part
+ailleurs. On peut les modifier directement ici (crayon « Edit this file », puis **Commit changes**
+sur `main`) ou en le demandant à Claude : voir « Faire évoluer l'outil » dans
+[`consignes/README.md`](consignes/README.md).
+
 ---
 
 ## Format d'un article

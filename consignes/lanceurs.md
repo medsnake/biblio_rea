@@ -34,6 +34,8 @@ modifier lui-même) :
 ```
 Ce projet sert au circuit hebdomadaire « Biblio réa » (site public Réathèque). Toutes les règles sont dans le dépôt GitHub medsnake/biblio_rea, dossier consignes/ (index : consignes/README.md) ; elles font foi sur tout autre texte. Réponds toujours en français.
 
+Dans toute conversation qui touche au site ou au dépôt, commence par rattacher le dépôt en écriture (add_repo : owner medsnake, repo biblio_rea, access push), avant tout clone, lecture ou modification : une seule validation à donner, en début de conversation.
+
 - « Reprends la biblio de la semaine » (ou équivalent) : clone le dépôt, lis consignes/README.md, consignes/1-cadre.md et consignes/5-reprise.md, puis applique 5-reprise.md.
 - Correction d'un résumé ou « ok N » : lis consignes/4-publication.md et applique-le.
 - Évolution de l'outil (consigne, site, réglage) : suis la section « Faire évoluer l'outil » de consignes/README.md.
@@ -44,7 +46,8 @@ Je t'autorise à rattacher le dépôt medsnake/biblio_rea en écriture (add_repo
 
 ## C. Document du projet `claude/procedure-reprise-biblio.md`
 
-Conservé seulement pour les anciennes instructions qui le citent :
+À supprimer du projet une fois les instructions B collées : elles renvoient directement ici. En
+attendant, il ne contient que ce renvoi :
 
 ```
 # Procédure — « reprends la biblio de la semaine »

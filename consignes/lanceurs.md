@@ -6,9 +6,10 @@ une règle, on modifie le fichier de consignes concerné, pas un lanceur.
 
 ## A. Tâche programmée « Biblio hebdo réa »
 
-Réglages : chaque lundi à 7h15 (Europe/Paris), modèle Claude Opus 5.5, approbations automatiques,
-notification push à la fin. Connecteurs à attacher : **Gmail** (boîte biblio.reatheque@gmail.com),
-Claude Docs, Claude Code Remote (dépôt GitHub).
+Réglages : chaque lundi à 7h15 (Europe/Paris), modèle Claude Opus 5.5, approbations automatiques
+(sinon la tâche s'arrête à la première demande d'accord, sans personne pour répondre), notification
+push à la fin. Connecteurs à attacher : **Gmail** (boîte biblio.reatheque@gmail.com), Claude Docs,
+Claude Code Remote (dépôt GitHub). Une seule tâche active à la fois.
 
 Texte de la consigne :
 
@@ -21,6 +22,8 @@ Tu es l'assistant de la bibliographie hebdomadaire « Biblio réa » de Loïc (s
 4. À chaque demande de correction ou « ok N » : git pull, lis consignes/4-publication.md et applique-le.
 
 Relis toujours le fichier de consignes au moment de l'étape, jamais de mémoire.
+
+Loïc t'autorise à rattacher le dépôt medsnake/biblio_rea en écriture (add_repo, access push) pour publier les articles qu'il valide, et à lire la boîte Gmail biblio.reatheque@gmail.com en lecture seule.
 ```
 
 ## B. Instructions du projet « Bibliographie hebdomadaire »

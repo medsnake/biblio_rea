@@ -42,8 +42,7 @@ domaines:
   respiratoire: Respiratoire, SDRA, ventilation
   voies-aeriennes: Intubation et voies aériennes
   hemodynamique: Hémodynamique et états de choc
-  cardio: Réanimation cardiaque
-  arret-cardiaque: Arrêt cardiaque
+  cardio: Réanimation cardiaque, chirurgie cardiaque, arrêt cardiaque, ECMO VA
   neuro: Neuro-réanimation
   rein: Rein, EER, hydro-électrolytique
   sedation: Sédation, analgésie, délirium

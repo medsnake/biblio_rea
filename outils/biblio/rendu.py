@@ -57,6 +57,14 @@ def date_fr(d) -> str:
     return f"{d.day} {MOIS[d.month - 1]} {d.year}"
 
 
+def initiales(nom) -> str:
+    """« Loïc Ragot-Cosnefroy » → « LRC ». Un sigle déjà court est rendu tel quel."""
+    nom = str(nom or "").strip()
+    if not nom or (nom.isupper() and " " not in nom):
+        return nom
+    return "".join(m[0].upper() for m in re.split(r"[\s\-]+", nom) if m)
+
+
 def date_courte(d) -> str:
     return f"{d:%d/%m/%Y}" if isinstance(d, dt.date) else str(d or "")
 
@@ -101,7 +109,7 @@ class Constructeur:
         self.env = Environment(loader=FileSystemLoader(gabarits),
                                autoescape=select_autoescape(["html", "xml"]),
                                trim_blocks=True, lstrip_blocks=True)
-        self.env.filters.update(nombre=nombre_fr, p=p_fr, pourcent=pourcent,
+        self.env.filters.update(initiales=initiales, nombre=nombre_fr, p=p_fr, pourcent=pourcent,
                                 date_fr=date_fr, date_courte=date_courte)
         self.env.globals.update(site=site, vocab=self.vocab, mode_brouillon=brouillons,
                                 annee_courante=dt.date.today().year)
@@ -150,7 +158,7 @@ class Constructeur:
 
     def note_zotero(self, e: dict) -> str:
         f = e["f"]
-        signature = (f"Relu et signé par {f['relecteur']} le {date_courte(f['date_relecture'])}."
+        signature = (f"Relu et validé par {initiales(f['relecteur'])}, le {date_courte(f['date_relecture'])}."
                      if e["a"].publie else "BROUILLON IA, NON RELU.")
         morceaux = [f"<h1>Réathèque — {html.escape(f['titre_fr'])}</h1>",
                     f"<p><b>Verdict.</b> {html.escape(f['verdict'])}</p>",
@@ -202,7 +210,8 @@ class Constructeur:
             ris_tous.append(r)
             self.ecrire(f"exports/{e['a'].id}.ris", r)
             self.ecrire(f"exports/{e['a'].id}.bib", exports.bibtex(e["a"], url_abs))
-            self.page("article.html", e["url"], e=e, titre_page=e["f"]["titre_fr"])
+            self.page("article.html", e["url"], e=e, titre_page=e["f"]["titre_fr"],
+                      ris_json=self.json_sur(r))
         self.ecrire("exports/bibliotheque.ris", "".join(ris_tous))
 
         # Numéros

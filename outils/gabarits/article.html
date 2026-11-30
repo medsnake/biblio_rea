@@ -62,9 +62,9 @@
     <h2 id="t-relecture">Relecture</h2>
     {% if f.avis_relecteur %}<div class="avis"><h3>Avis du relecteur</h3><p>{{ f.avis_relecteur }}</p></div>{% endif %}
     {% if e.a.publie %}
-    <p>Résumé généré par IA ({{ f.genere_par or 'modèle non précisé' }}), <strong>relu et signé par {{ f.relecteur }}</strong> le {{ f.date_relecture|date_fr }}.</p>
+    <p>Relu et validé par {{ f.relecteur|initiales }}, le {{ f.date_relecture|date_courte }}.</p>
     {% else %}
-    <p>Résumé généré par IA ({{ f.genere_par or 'modèle non précisé' }}). <strong>Pas encore relu.</strong></p>
+    <p><strong>Pas encore relu.</strong></p>
     {% endif %}
   </section>
 
@@ -74,12 +74,13 @@
     <div class="actions">
       <button class="bouton js-liste" type="button" data-id="{{ e.a.id }}" aria-pressed="false">☆ À lire</button>
       <button class="bouton js-lu" type="button" data-id="{{ e.a.id }}" aria-pressed="false">Marquer comme lu</button>
-      <a class="bouton" href="{{ racine }}exports/{{ e.a.id }}.ris" download>Ajouter à Zotero</a>
+      <button class="bouton js-zotero" type="button">Copier pour Zotero</button>
       <a class="bouton" href="{{ racine }}exports/{{ e.a.id }}.bib" download>BibTeX</a>
       {% if e.lien_editeur %}<a class="bouton" href="{{ e.lien_editeur }}" rel="noopener">Article chez l'éditeur</a>{% endif %}
       {% if mode_brouillon and site.proxy_doi and f.doi %}<a class="bouton" href="{{ site.proxy_doi|replace('{doi}', f.doi) }}" rel="noopener">PDF via le proxy</a>{% endif %}
     </div>
-    <p class="discret">« Ajouter à Zotero » télécharge une notice qui s'ouvre dans Zotero, avec ce résumé enregistré en note de l'article.</p>
+    <p class="discret js-zotero-aide" aria-live="polite"><strong>Zotero sur ordinateur :</strong> « Copier pour Zotero », puis dans Zotero <em>Fichier → Importer depuis le presse-papiers</em> ; l'article est créé avec ce résumé en note. Le bouton de l'extension Zotero du navigateur enregistre aussi cette page directement.<br><strong>Sur iPhone ou iPad :</strong> bouton Partager de Safari → Zotero (application Zotero requise).</p>
+    <script type="application/json" id="notice-ris">{{ ris_json|safe }}</script>
     <label class="note-perso">
       <span>Ma note personnelle <span class="discret">(enregistrée dans ce navigateur uniquement)</span></span>
       <textarea class="js-note" data-id="{{ e.a.id }}" rows="3" placeholder="Ce que je retiens, à discuter en staff…"></textarea>

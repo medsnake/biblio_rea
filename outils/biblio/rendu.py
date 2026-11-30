@@ -13,7 +13,7 @@ from pathlib import Path
 import markdown
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from . import calculs, exports
+from . import calculs, exports, tableau
 from .chargement import RENVOI_PDF, Article, Numero
 
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet",
@@ -90,8 +90,13 @@ def texte_brut(html_: str) -> str:
 
 class Constructeur:
     def __init__(self, racine: Path, sortie: Path, site: dict, vocab: dict,
-                 articles: list[Article], numeros: list[Numero], brouillons: bool):
+                 articles: list[Article], numeros: list[Numero], brouillons: bool,
+                 colonnes_tableau: dict | None = None):
         self.racine = racine
+        if colonnes_tableau is None:
+            from .chargement import charger_yaml
+            colonnes_tableau = charger_yaml(racine / "config" / "tableau.yml").get("colonnes") or {}
+        self.colonnes_tableau = colonnes_tableau
         self.sortie = sortie
         self.site = site
         self.vocab = {k: {str(c): v for c, v in (d or {}).items()} for k, d in vocab.items()}
@@ -239,6 +244,10 @@ class Constructeur:
             self.page("article.html", e["url"], e=e, titre_page=e["f"]["titre_fr"],
                       zotero_json=self.json_sur(self.item_zotero(e)))
         self.ecrire("exports/bibliotheque.ris", "".join(ris_tous))
+
+        # Tableau des articles publiés (copié dans donnees/ du dépôt par l'action de publication)
+        self.ecrire("donnees/articles.csv",
+                    tableau.tableau_csv(enrichis, self.colonnes_tableau, self.vocab, self.url_absolue))
 
         # Numéros
         for n in self.numeros:

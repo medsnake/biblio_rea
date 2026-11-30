@@ -10,6 +10,10 @@ doi: 10.1097/CCM.0000000000007418
 # ── Fiche structurée (listes fermées : voir config/vocabulaire.yml) ──
 type_etude: analyse-secondaire
 domaines: [sedation, devenir]
+financement_industriel: non-precise
+insu: double-aveugle
+zone_geographique: europe
+nature_critere: composite-mortalite
 multicentrique: true
 n_inclus: 624
 population: "Adultes en délirium en réanimation, suivis à 1 an dans trois réanimations universitaires danoises de l'essai AID-ICU"

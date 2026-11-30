@@ -44,6 +44,9 @@ Elle sert à la recherche et aux filtres ; elle n'est pas affichée au lecteur.
   (ex. `2026-pitstop-ceftriaxone-prehospitaliere`).
 - `type_etude` : pour un RCT, `rct-grand` ou `rct-petit` selon l'effectif et le nombre
   d'événements.
+- `financement_industriel`, `insu`, `zone_geographique`, `nature_critere` : obligatoires, d'après
+  le texte intégral et les rubriques Design, Critère principal et Financement du doc. Les règles
+  d'attribution sont en commentaire au-dessus de chaque liste dans `config/vocabulaire.yml`.
 - `effectifs` (événements / N par bras) quand le critère principal est binaire : le site en
   calcule le NNT et l'indice de fragilité.
 - `risque_biais` : celui de l'encadré Solidité.

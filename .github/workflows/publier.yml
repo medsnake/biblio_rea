@@ -8,10 +8,11 @@ on:
     # Une modification des seules consignes ne change pas le site : pas de republication.
     paths-ignore:
       - "consignes/**"
+      - "donnees/**"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write   # pour enregistrer le tableau donnees/articles.csv dans le dépôt
   pages: write
   id-token: write
 
@@ -36,6 +37,24 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+      # Copie le tableau des articles publiés dans le dépôt (donnees/articles.csv).
+      # Un échec ici n'empêche jamais la publication du site : le tableau sera
+      # rattrapé à la publication suivante.
+      - name: Mettre à jour le tableau donnees/articles.csv
+        continue-on-error: true
+        run: |
+          mkdir -p donnees
+          cp _site/donnees/articles.csv donnees/articles.csv
+          git add donnees/articles.csv
+          if git diff --cached --quiet; then
+            echo "Tableau inchangé."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Tableau : mise à jour automatique de donnees/articles.csv"
+          git pull --rebase origin main
+          git push origin HEAD:main
 
   deployer:
     needs: construire

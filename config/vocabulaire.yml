@@ -66,6 +66,49 @@ risque_biais:
   eleve: Élevé
   non-evalue: Non évalué
 
+# Financement par l'industrie. « oui » : l'industrie finance tout ou partie de l'étude,
+# ou fournit gratuitement le produit testé. Les seuls liens d'intérêts des auteurs ne
+# comptent pas (ils restent décrits dans la critique).
+financement_industriel:
+  oui: Oui (total ou partiel)
+  non: Non
+  non-precise: Non précisé
+
+# Insu de l'étude interventionnelle. Toute étude non interventionnelle (observationnelle,
+# méta-analyse, revue, fondamentale) : sans-objet.
+insu:
+  double-aveugle: Double aveugle
+  simple-aveugle: Simple aveugle
+  ouvert-evaluation-aveugle: Ouvert, évaluation en aveugle (PROBE)
+  ouvert: Ouvert
+  sans-objet: Sans objet
+
+# Lieu de recrutement des patients. France seule → france ; un ou plusieurs pays d'Europe
+# (France comprise) → europe ; plusieurs continents → international.
+zone_geographique:
+  france: France
+  europe: Europe
+  amerique-nord: Amérique du Nord
+  amerique-latine: Amérique latine
+  asie: Asie
+  oceanie: Océanie
+  afrique-moyen-orient: Afrique et Moyen-Orient
+  international: International (plusieurs continents)
+  non-precise: Non précisé
+
+# Nature du critère de jugement principal. Un composite qui contient le décès (« décès ou
+# dialyse », décès coté à la pire valeur d'un score…) → composite-mortalite.
+nature_critere:
+  mortalite: Mortalité
+  composite-mortalite: Composite incluant la mortalité
+  morbidite: Morbidité, défaillances d'organe, complications
+  duree-ressources: Jours vivants sans…, durées, ressources
+  devenir-fonctionnel: Devenir fonctionnel, cognitif, qualité de vie
+  physiologique: Physiologique ou biologique
+  diagnostique-pronostique: Performance diagnostique ou pronostique
+  descriptif: Descriptif (incidence, pratiques)
+  autre: Autre
+
 acces:
   texte-integral: Lu sur le texte intégral
   abstract-seul: Lu sur l'abstract seul

@@ -17,9 +17,12 @@ consignes/            les règles de l'outil (sélection, rédaction, publicatio
 config/
   site.yml            nom du site, adresse, contact, abonnement, mesure d'audience, avertissement
   vocabulaire.yml     listes fermées de la fiche (types d'étude, domaines…)
+  tableau.yml         colonnes du tableau des articles (donnees/articles.csv)
 contenu/
   articles/           un fichier .md par article publié (fiche + critique)
   numeros/            un fichier .yml par numéro hebdomadaire
+donnees/
+  articles.csv        tableau des articles publiés, GÉNÉRÉ à chaque publication (ne pas éditer)
 outils/               le générateur (Python), les gabarits HTML, le CSS et le JS
 tests/                vérifications automatiques
 construire.py         construit le site dans _site/
@@ -58,6 +61,10 @@ aux filtres, elle n'est pas affichée au lecteur. Ce qui suit est la **critique*
 | `doi`, `pmid`, `auteurs` | DOI ou PMID conseillé | `10.1001/…`, `[Calfee, McAuley]` |
 | `type_etude` | oui | liste fermée : `rct-grand`, `rct-petit`, `meta-analyse`, `analyse-secondaire`… (étiquette descriptive, pas un niveau de preuve) |
 | `domaines` | oui | liste fermée, plusieurs possibles : `[sepsis, infectiologie]` |
+| `financement_industriel` | oui | liste fermée : `oui`, `non`, `non-precise` |
+| `insu` | oui | liste fermée : `double-aveugle`, `simple-aveugle`, `ouvert-evaluation-aveugle`, `ouvert`, `sans-objet` |
+| `zone_geographique` | oui | liste fermée : `france`, `europe`, `amerique-nord`, `international`… |
+| `nature_critere` | oui | liste fermée (critère principal) : `mortalite`, `composite-mortalite`, `morbidite`, `devenir-fonctionnel`… |
 | `population`, `intervention`, `comparateur`, `critere_principal` | non | texte libre court |
 | `n_inclus`, `multicentrique` | non | `2048`, `true` |
 | `effet` | non | `{mesure: RR, libelle: "...", valeur: 0.97, ic_bas: 0.81, ic_haut: 1.17, p: 0.77}` |
@@ -79,7 +86,17 @@ semaine et ne doivent pas figurer dans un article publié. Par sécurité, le si
 `construire.py --verifier` les signale.
 
 **Listes fermées.** Tout se passe dans `config/vocabulaire.yml` (ajouter un domaine = ajouter une
-ligne `cle: Libellé`).
+ligne `cle: Libellé`). Les règles d'attribution de chaque liste (ce qui compte comme financement
+industriel, quelle zone choisir…) sont écrites en commentaire au-dessus de la liste.
+
+## Tableau des articles
+
+`donnees/articles.csv` contient une ligne par article publié et une colonne par caractéristique.
+Il est **généré** à chaque publication par l'action GitHub, à partir des fiches : on ne le remplit
+jamais à la main. Les colonnes se règlent dans `config/tableau.yml` (une ligne `champ: En-tête` par
+colonne) ; les cellules reprennent les libellés de `config/vocabulaire.yml`. Une colonne inconnue
+bloque la publication avec un message explicite. Le tableau est aussi téléchargeable en bas de la
+page Bibliothèque.
 
 ## Format d'un numéro
 

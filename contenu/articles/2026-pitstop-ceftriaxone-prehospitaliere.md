@@ -10,6 +10,10 @@ doi: 10.1001/jama.2026.25627
 # ── Fiche structurée (listes fermées : voir config/vocabulaire.yml) ──
 type_etude: rct-grand
 domaines: [sepsis, infectiologie]
+financement_industriel: non
+insu: double-aveugle
+zone_geographique: amerique-nord
+nature_critere: mortalite
 multicentrique: true
 n_inclus: 2048
 population: "Adultes suspects de sepsis, fébriles (≥ 38,0 °C) et hypotendus (PAS < 100 mm Hg), pris en charge par 4 services paramédicaux ontariens"

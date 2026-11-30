@@ -18,6 +18,7 @@ sys.path.insert(0, str(RACINE / "outils"))
 
 from biblio.chargement import ErreurContenu, charger_contenu, charger_yaml  # noqa: E402
 from biblio.rendu import Constructeur  # noqa: E402
+from biblio.tableau import verifier_colonnes  # noqa: E402
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -29,8 +30,11 @@ def main(argv: list[str] | None = None) -> int:
 
     site = charger_yaml(RACINE / "config" / "site.yml")
     vocab = charger_yaml(RACINE / "config" / "vocabulaire.yml")
+    colonnes = charger_yaml(RACINE / "config" / "tableau.yml").get("colonnes")
     try:
         articles, numeros, avertissements = charger_contenu(RACINE, vocab)
+        if erreurs_tableau := verifier_colonnes(colonnes):
+            raise ErreurContenu(erreurs_tableau)
     except ErreurContenu as e:
         print("✗ Le contenu contient des erreurs à corriger :\n", file=sys.stderr)
         for err in e.erreurs:
@@ -46,7 +50,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     bilan = Constructeur(RACINE, Path(args.sortie), site, vocab, articles, numeros,
-                         brouillons=args.brouillons).construire()
+                         brouillons=args.brouillons, colonnes_tableau=colonnes).construire()
     mode = "prévisualisation avec brouillons" if args.brouillons else "site public"
     print(f"✓ Site construit ({mode}) : {bilan['articles']} article(s), "
           f"{bilan['numeros']} numéro(s) → {args.sortie}")

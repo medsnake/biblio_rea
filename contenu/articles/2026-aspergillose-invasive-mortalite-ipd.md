@@ -9,6 +9,10 @@ doi: 10.1016/S1473-3099(26)00525-6
 # ── Fiche structurée (listes fermées : voir config/vocabulaire.yml) ──
 type_etude: meta-analyse
 domaines: [infectiologie]
+financement_industriel: non
+insu: sans-objet
+zone_geographique: international
+nature_critere: mortalite
 multicentrique: true
 n_inclus: 3880
 population: "Patients atteints d'aspergillose invasive, 46 études (2015-2024) ayant fourni leurs données individuelles ; cohorte de réanimation de 1305 patients"

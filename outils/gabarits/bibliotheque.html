@@ -45,6 +45,9 @@
 <p class="item-meta" id="compteur" aria-live="polite"></p>
 <ol class="liste-articles" id="resultats"></ol>
 
+<p class="discret">Tous les articles et leurs caractéristiques dans un tableau :
+  <a href="{{ racine }}donnees/articles.csv" download>télécharger (CSV)</a>.</p>
+
 <script type="application/json" id="donnees">{{ donnees|safe }}</script>
 <script type="application/json" id="vocabulaire">{{ vocab|tojson }}</script>
 {% endblock %}

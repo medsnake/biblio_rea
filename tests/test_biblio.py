@@ -58,6 +58,10 @@ revue: NEJM
 annee: 2026
 type_etude: rct-petit
 domaines: [sepsis]
+financement_industriel: non
+insu: double-aveugle
+zone_geographique: europe
+nature_critere: mortalite
 resultat: negatif
 acces: texte-integral
 verdict: Verdict.
@@ -146,3 +150,46 @@ def test_renvois_pdf_signales_et_masques_si_publie(tmp_path):
     p.write_text(f"---\n{entete}\n---\n\n{corps}\n", encoding="utf-8")
     erreurs, avert = valider_article(lire_article(p), VOCAB)
     assert erreurs == [] and any("renvoi" in a for a in avert)
+
+
+def test_nouveaux_champs_obligatoires_et_fermes(tmp_path):
+    a = _article(tmp_path, ENTETE_OK.replace("insu: double-aveugle\n", ""))
+    erreurs, _ = valider_article(a, VOCAB)
+    assert any("insu" in e for e in erreurs)
+    a = _article(tmp_path, ENTETE_OK.replace("zone_geographique: europe", "zone_geographique: lyon"))
+    erreurs, _ = valider_article(a, VOCAB)
+    assert any("lyon" in e for e in erreurs)
+
+
+def test_colonnes_du_tableau_verifiees():
+    from biblio.tableau import verifier_colonnes
+    colonnes = charger_yaml(RACINE / "config" / "tableau.yml")["colonnes"]
+    assert verifier_colonnes(colonnes) == []
+    assert verifier_colonnes({"revue": "Revue", "champ_invente": "X"})
+
+
+def test_tableau_publies_seulement_et_libelles(tmp_path):
+    import csv
+    entete = ENTETE_OK.replace("statut: brouillon", "statut: publie\nrelecteur: LRC\ndate_relecture: 28/11/2026")
+    entete += "\neffet: {mesure: RR, valeur: 0.97, ic_bas: 0.81, ic_haut: 1.17}"
+    entete += "\neffectifs: {intervention: {evenements: 182, n: 1009}, controle: {evenements: 186, n: 1011}}"
+    (tmp_path / "contenu" / "articles").mkdir(parents=True)
+    (tmp_path / "contenu" / "numeros").mkdir()
+    (tmp_path / "contenu" / "articles" / "essai.md").write_text(f"---\n{entete}\n---\n\nCorps.\n", encoding="utf-8")
+    brouillon = ENTETE_OK.replace("id: essai", "id: brouillon").replace("doi: 10.1/x", "doi: 10.1/y")
+    (tmp_path / "contenu" / "articles" / "brouillon.md").write_text(f"---\n{brouillon}\n---\n\nCorps.\n", encoding="utf-8")
+    shutil.copytree(RACINE / "outils", tmp_path / "outils")
+    articles, numeros, _ = charger_contenu(tmp_path, VOCAB)
+    sortie = tmp_path / "site"
+    colonnes = {"titre_fr": "Titre", "type_etude": "Type", "domaines": "Domaines", "insu": "Insu",
+                "effet.mesure": "Mesure", "effet.valeur": "Effet", "nnt_nnh": "NNT", "lien": "Lien"}
+    site = {**charger_yaml(RACINE / "config" / "site.yml"), "url": "https://exemple.org/"}
+    Constructeur(tmp_path, sortie, site, VOCAB, articles, numeros, brouillons=True,
+                 colonnes_tableau=colonnes).construire()
+    lignes = list(csv.DictReader((sortie / "donnees" / "articles.csv").open(encoding="utf-8")))
+    assert len(lignes) == 1                      # le brouillon n'entre jamais dans le tableau
+    l = lignes[0]
+    assert l["Type"] == VOCAB["type_etude"]["rct-petit"]
+    assert l["Insu"] == "Double aveugle" and l["Mesure"] == "RR" and l["Effet"] == "0.97"
+    assert l["NNT"].startswith("NNT ") and "∞" in l["NNT"]
+    assert l["Lien"] == "https://exemple.org/articles/essai.html"

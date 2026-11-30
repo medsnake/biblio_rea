@@ -25,10 +25,15 @@ RENVOI_PDF = re.compile(
 
 CHAMPS_OBLIGATOIRES = [
     "id", "titre_fr", "revue", "annee", "type_etude", "domaines",
+    "financement_industriel", "insu", "zone_geographique", "nature_critere",
     "resultat", "acces", "verdict", "take_home", "statut",
 ]
 CHAMPS_VOCABULAIRE_SIMPLES = {
     "type_etude": "type_etude",
+    "financement_industriel": "financement_industriel",
+    "insu": "insu",
+    "zone_geographique": "zone_geographique",
+    "nature_critere": "nature_critere",
     "resultat": "resultat",
     "risque_biais": "risque_biais",
     "acces": "acces",

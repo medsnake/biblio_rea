@@ -1,0 +1,57 @@
+# ─────────────────────────────────────────────────────────────────────
+# Colonnes du tableau des articles publiés (donnees/articles.csv)
+# ─────────────────────────────────────────────────────────────────────
+# Le tableau est GÉNÉRÉ à chaque publication, une ligne par article relu et signé.
+# Il ne se remplit jamais à la main : on règle ici quelles colonnes il contient.
+#
+# Une ligne = une colonne, dans l'ordre d'affichage :   champ: En-tête affiché
+#   - Ajouter une colonne : ajouter une ligne.
+#   - Retirer une colonne : supprimer la ligne (ou la commenter avec #).
+#   - Renommer une colonne : changer seulement le texte après les deux-points.
+#
+# Champs utilisables :
+#   - tout champ de la fiche d'un article (voir le tableau « Format d'un article » du
+#     README à la racine) : titre_fr, revue, type_etude, domaines, insu…
+#   - un sous-champ avec un point : effet.valeur, effet.ic_bas, effectifs.intervention.n…
+#   - les colonnes calculées : semaine (date du numéro), lien (adresse de la fiche sur
+#     le site), nnt_nnh et indice_fragilite (calculés à partir de « effectifs »).
+# Un champ inconnu bloque la publication, avec un message qui dit lequel corriger.
+#
+# Mise en forme automatique :
+#   - un champ à liste fermée affiche son libellé de config/vocabulaire.yml (renommer un
+#     libellé là-bas le renomme ici aussi) ; effet.mesure garde son sigle (RR, OR, HR…) ;
+#   - plusieurs valeurs (domaines) sont séparées par « ; » ;
+#   - oui/non → Oui/Non ; dates au format AAAA-MM-JJ ; nombres avec un point (0.97).
+# ─────────────────────────────────────────────────────────────────────
+
+colonnes:
+  semaine: Semaine
+  titre_fr: Titre
+  acronyme: Acronyme
+  revue: Revue
+  annee: Année
+  type_etude: Type d'étude
+  domaines: Domaines
+  zone_geographique: Zone géographique
+  multicentrique: Multicentrique
+  n_inclus: N inclus
+  insu: Insu
+  population: Population
+  intervention: Intervention
+  comparateur: Comparateur
+  critere_principal: Critère principal
+  nature_critere: Nature du critère principal
+  effet.mesure: Mesure d'effet
+  effet.valeur: Effet
+  effet.ic_bas: IC95 bas
+  effet.ic_haut: IC95 haut
+  effet.p: p
+  resultat: Résultat
+  nnt_nnh: NNT / NNH
+  indice_fragilite: Indice de fragilité
+  risque_biais: Risque de biais
+  financement_industriel: Financement industriel
+  verdict: Verdict
+  date_relecture: Date de relecture
+  doi: DOI
+  lien: Lien Réathèque

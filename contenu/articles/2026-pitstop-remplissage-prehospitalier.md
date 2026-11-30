@@ -10,6 +10,10 @@ doi: 10.1001/jama.2026.25614
 # ── Fiche structurée (listes fermées : voir config/vocabulaire.yml) ──
 type_etude: rct-grand
 domaines: [sepsis, hemodynamique]
+financement_industriel: non
+insu: ouvert
+zone_geographique: amerique-nord
+nature_critere: mortalite
 multicentrique: true
 n_inclus: 1646
 population: "Adultes fébriles (≥ 38,0 °C), hypotendus (PAS < 100 mm Hg), suspects d'infection, avec voie veineuse, pris en charge par 4 services paramédicaux ontariens"

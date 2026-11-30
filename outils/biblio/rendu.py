@@ -111,7 +111,7 @@ class Constructeur:
                                trim_blocks=True, lstrip_blocks=True)
         self.env.filters.update(initiales=initiales, nombre=nombre_fr, p=p_fr, pourcent=pourcent,
                                 date_fr=date_fr, date_courte=date_courte)
-        self.env.globals.update(site=site, vocab=self.vocab, mode_brouillon=brouillons,
+        self.env.globals.update(volume_pages=exports.volume_pages, site=site, vocab=self.vocab, mode_brouillon=brouillons,
                                 annee_courante=dt.date.today().year)
 
     @staticmethod
@@ -210,8 +210,7 @@ class Constructeur:
             ris_tous.append(r)
             self.ecrire(f"exports/{e['a'].id}.ris", r)
             self.ecrire(f"exports/{e['a'].id}.bib", exports.bibtex(e["a"], url_abs))
-            self.page("article.html", e["url"], e=e, titre_page=e["f"]["titre_fr"],
-                      ris_json=self.json_sur(r))
+            self.page("article.html", e["url"], e=e, titre_page=e["f"]["titre_fr"])
         self.ecrire("exports/bibliotheque.ris", "".join(ris_tous))
 
         # Numéros

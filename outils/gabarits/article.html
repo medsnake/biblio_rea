@@ -10,6 +10,9 @@
 {% endfor %}
 {% if f.doi %}<meta name="citation_doi" content="{{ f.doi }}">{% endif %}
 {% if f.pmid %}<meta name="citation_pmid" content="{{ f.pmid }}">{% endif %}
+{% set vp = volume_pages(f) %}{% if vp.volume %}<meta name="citation_volume" content="{{ vp.volume }}">
+<meta name="citation_firstpage" content="{{ vp.premiere }}">{% if vp.derniere %}
+<meta name="citation_lastpage" content="{{ vp.derniere }}">{% endif %}{% endif %}
 {% endblock %}
 
 {% block contenu %}
@@ -74,13 +77,11 @@
     <div class="actions">
       <button class="bouton js-liste" type="button" data-id="{{ e.a.id }}" aria-pressed="false">☆ À lire</button>
       <button class="bouton js-lu" type="button" data-id="{{ e.a.id }}" aria-pressed="false">Marquer comme lu</button>
-      <button class="bouton js-zotero" type="button">Copier pour Zotero</button>
       <a class="bouton" href="{{ racine }}exports/{{ e.a.id }}.bib" download>BibTeX</a>
       {% if e.lien_editeur %}<a class="bouton" href="{{ e.lien_editeur }}" rel="noopener">Article chez l'éditeur</a>{% endif %}
       {% if mode_brouillon and site.proxy_doi and f.doi %}<a class="bouton" href="{{ site.proxy_doi|replace('{doi}', f.doi) }}" rel="noopener">PDF via le proxy</a>{% endif %}
     </div>
-    <p class="discret js-zotero-aide" aria-live="polite"><strong>Zotero sur ordinateur :</strong> « Copier pour Zotero », puis dans Zotero <em>Fichier → Importer depuis le presse-papiers</em> ; l'article est créé avec ce résumé en note. Le bouton de l'extension Zotero du navigateur enregistre aussi cette page directement.<br><strong>Sur iPhone ou iPad :</strong> bouton Partager de Safari → Zotero (application Zotero requise).</p>
-    <script type="application/json" id="notice-ris">{{ ris_json|safe }}</script>
+    <p class="discret"><strong>Enregistrer dans Zotero.</strong> Sur ordinateur, cliquez sur le bouton de l'extension Zotero du navigateur ; sur iPhone ou iPad, bouton Partager de Safari puis Zotero (application Zotero requise). L'article est enregistré avec ses références et une capture de cette page, qui contient le résumé.</p>
     <label class="note-perso">
       <span>Ma note personnelle <span class="discret">(enregistrée dans ce navigateur uniquement)</span></span>
       <textarea class="js-note" data-id="{{ e.a.id }}" rows="3" placeholder="Ce que je retiens, à discuter en staff…"></textarea>

@@ -308,43 +308,10 @@
     rendre();
   }
 
-  // ── Copier la notice RIS pour Zotero (Fichier → Importer depuis le presse-papiers) ──
-  function copier(texte) {
-    if (navigator.clipboard && window.isSecureContext) {
-      return navigator.clipboard.writeText(texte).catch(function () { return copierAncien(texte); });
-    }
-    return copierAncien(texte);
-  }
-  function copierAncien(texte) {
-    return new Promise(function (ok, ko) {
-      var z = el("textarea", {});
-      z.value = texte; z.setAttribute("readonly", ""); z.style.position = "fixed"; z.style.opacity = "0";
-      document.body.appendChild(z); z.select();
-      var reussi = false;
-      try { reussi = document.execCommand("copy"); } catch (e) { reussi = false; }
-      z.remove();
-      reussi ? ok() : ko();
-    });
-  }
-  function brancherZotero() {
-    var b = document.querySelector(".js-zotero");
-    var notice = donnees("notice-ris");
-    if (!b || !notice) return;
-    var libelle = b.textContent;
-    b.addEventListener("click", function () {
-      copier(notice).then(function () {
-        b.textContent = "✓ Copié — Zotero : Fichier → Importer depuis le presse-papiers";
-      }, function () {
-        b.textContent = "Copie impossible dans ce navigateur";
-      }).then(function () { setTimeout(function () { b.textContent = libelle; }, 6000); });
-    });
-  }
-
   // Branchement par défaut sur toutes les pages
   document.addEventListener("DOMContentLoaded", function () {
     brancherBoutons();
     brancherNotes();
-    brancherZotero();
   });
 
   window.BiblioRea = { bibliotheque: bibliotheque, monEspace: monEspace };

@@ -9,6 +9,16 @@ def _titre(f: dict) -> str:
     return f.get("titre_original") or f.get("titre_fr") or ""
 
 
+def volume_pages(f: dict) -> dict:
+    """« 30:599 » ou « 335:1201-1210 » → {volume, premiere, derniere}."""
+    m = re.match(r"\s*(\d+)\s*:\s*([\w–-]+)", str(f.get("reference") or ""))
+    if not m:
+        return {}
+    pages = m.group(2).replace("–", "-")
+    premiere, _, derniere = pages.partition("-")
+    return {"volume": m.group(1), "premiere": premiere, "derniere": derniere}
+
+
 def ris(article, url_article: str, note_texte: str) -> str:
     """Notice RIS. Zotero importe le champ N1 comme note attachée à l'article."""
     f = article.fiche

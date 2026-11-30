@@ -32,11 +32,15 @@ type_etude:
   autre: Autre
 
 # Domaines de réanimation adulte (un article peut en avoir plusieurs).
-# Liste provisoire, à affiner par Loïc.
+# Domaines volontairement larges : pas de sous-domaine (remplissage, vasopresseurs…).
+# Assistances : ECMO veino-veineuse → respiratoire ; ECMO veino-artérielle et autres
+# assistances circulatoires → cardio.
 domaines:
   sepsis: Sepsis et choc septique
   infectiologie: Infectiologie et antibiothérapie
+  immunodeprime: Immunodéprimé et onco-hématologie
   respiratoire: Respiratoire, SDRA, ventilation
+  voies-aeriennes: Intubation et voies aériennes
   hemodynamique: Hémodynamique et états de choc
   cardio: Réanimation cardiaque
   arret-cardiaque: Arrêt cardiaque
@@ -46,6 +50,8 @@ domaines:
   nutrition: Nutrition et métabolisme
   hemostase: Transfusion, hémostase, thrombose
   trauma: Traumatologie grave
+  toxicologie: Intoxications
+  prehospitalier: Préhospitalier et urgences
   perioperatoire: Périopératoire et réa chirurgicale
   hepato-digestif: Hépato-digestif
   biomarqueurs: Biomarqueurs et phénotypage

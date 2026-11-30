@@ -59,8 +59,7 @@ Dans une discussion du projet « Bibliographie hebdomadaire ». Claude :
 
 ### B. Loïc modifie lui-même sur GitHub
 
-Loïc peut modifier directement un fichier Markdown, YAML ou de code sur github.com : ouvrir le
-fichier, icône crayon (« Edit this file »), modifier, bouton **Commit changes** sur `main`.
+Loïc peut modifier directement un fichier Markdown, YAML ou de code sur github.com.
 
 - Ses modifications font foi dès leur commit. Claude ne les écrase jamais : il relit le dépôt à jour
   avant chaque action et ne repart jamais d'une copie antérieure.

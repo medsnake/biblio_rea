@@ -22,6 +22,12 @@ abonnement_url: https://9d56a042.sibforms.com/serve/MUIFAFrIO6lzQBHJtn8HU97vj0EA
 goatcounter: reatheque
 
 
+# Relais « Se connecter avec Zotero » (dossier relais-zotero/ du dépôt, Cloudflare Worker gratuit).
+# Renseigné : « Ajouter à Zotero » fonctionne en un clic (autorisation sur zotero.org au premier
+# usage). Vide : le lecteur relie Zotero en collant une clé créée à la main.
+# Exemple : https://reatheque-zotero.<votre-sous-domaine>.workers.dev
+zotero_relais: ""
+
 # Hébergeur (mention légale obligatoire)
 hebergeur:
   nom: GitHub, Inc. (service GitHub Pages)

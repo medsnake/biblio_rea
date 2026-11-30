@@ -118,8 +118,10 @@ publié. Règles de l'édito : `consignes/4-publication.md`.
 - **Ma liste** : articles « à lire », articles lus, notes personnelles, stockés dans le navigateur
   du lecteur ; sauvegarde et restauration par fichier.
 - **Zotero** : « Ajouter à Zotero » enregistre l'article et le résumé en note via l'API web de
-  Zotero (clé du lecteur, gardée dans son navigateur ; fonctionne aussi sur iPhone). À défaut,
-  notice `.ris` téléchargeable. Export BibTeX par article.
+  Zotero (fonctionne aussi sur iPhone). Avec le relais (`relais-zotero/`, réglage
+  `zotero_relais` de `config/site.yml`) : autorisation sur zotero.org au premier clic, puis un
+  seul clic. Sans relais : clé collée à la main. La clé reste dans le navigateur du lecteur.
+  À défaut, notice `.ris` téléchargeable. Export BibTeX par article.
 - **Flux RSS** (`flux.xml`) : un élément par numéro ; il alimente aussi la lettre hebdomadaire.
 - **Abonnement** (`abonnement.html`) : formulaire Brevo ; Brevo lit le flux RSS et envoie chaque
   nouveau numéro.

@@ -77,12 +77,15 @@
     <div class="actions">
       <button class="bouton js-liste" type="button" data-id="{{ e.a.id }}" aria-pressed="false">☆ À lire</button>
       <button class="bouton js-lu" type="button" data-id="{{ e.a.id }}" aria-pressed="false">Marquer comme lu</button>
-      <button class="bouton js-zotero" type="button">Ajouter à Zotero</button>
+      <button class="bouton js-zotero" type="button"{% if site.zotero_relais %} data-relais="{{ site.zotero_relais }}"{% endif %}>Ajouter à Zotero</button>
       <a class="bouton" href="{{ racine }}exports/{{ e.a.id }}.bib" download>BibTeX</a>
       {% if e.lien_editeur %}<a class="bouton" href="{{ e.lien_editeur }}" rel="noopener">Article chez l'éditeur</a>{% endif %}
       {% if mode_brouillon and site.proxy_doi and f.doi %}<a class="bouton" href="{{ site.proxy_doi|replace('{doi}', f.doi) }}" rel="noopener">PDF via le proxy</a>{% endif %}
     </div>
     <p class="discret js-zotero-etat" aria-live="polite"></p>
+    {% if site.zotero_relais %}
+    <p class="discret">Au premier ajout, Zotero vous demande d'autoriser Réathèque (une fois par appareil) ; l'article est ensuite enregistré dans votre bibliothèque avec ce résumé en note. Sans compte Zotero en ligne : <a href="{{ racine }}exports/{{ e.a.id }}.ris" download>notice .ris</a> à importer.</p>
+    {% else %}
     <div class="zotero-panneau" id="zotero-panneau" hidden>
       <p><strong>Relier ce navigateur à votre compte Zotero</strong>, une seule fois par appareil. Ensuite, « Ajouter à Zotero » enregistre l'article dans votre bibliothèque, avec ce résumé en note, et Zotero le synchronise sur l'ordinateur, l'iPhone et l'iPad.</p>
       <ol>
@@ -95,6 +98,7 @@
       </form>
       <p class="discret">La clé reste enregistrée dans ce navigateur et n'est envoyée qu'à Zotero. Sans compte Zotero en ligne : <a href="{{ racine }}exports/{{ e.a.id }}.ris" download>télécharger la notice .ris</a>, puis dans Zotero <em>Fichier → Importer…</em></p>
     </div>
+    {% endif %}
     <script type="application/json" id="zotero-item">{{ zotero_json|safe }}</script>
     <label class="note-perso">
       <span>Ma note personnelle <span class="discret">(enregistrée dans ce navigateur uniquement)</span></span>

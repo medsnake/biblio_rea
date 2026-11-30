@@ -1,0 +1,14 @@
+date: 2026-11-30
+titre: Semaine du 30/11/2026
+edito: >-
+  Ce numéro réunit des articles choisis par Loïc et lus sur le texte intégral : les deux
+  volets de l'essai factoriel PITSTOP sur la prise en charge préhospitalière du sepsis
+  (ceftriaxone IM et remplissage libéral), tous deux négatifs, et le suivi cognitif à 1 an
+  de l'essai AID-ICU sur l'halopéridol. Les autres articles de la semaine s'ajouteront
+  après leur relecture.
+
+# Ordre d'affichage dans le numéro (identifiants des fichiers de contenu/articles)
+articles:
+  - 2026-pitstop-ceftriaxone-prehospitaliere
+  - 2026-pitstop-remplissage-prehospitalier
+  - 2026-aid-icu-haloperidol-cognition-1-an

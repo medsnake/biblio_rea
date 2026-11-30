@@ -49,7 +49,7 @@ Chez l'adulte suspect de sepsis, la ceftriaxone IM injectée dans l'ambulance r�
 
 ## Design & population
 
-Cet essai factoriel 2 × 2, dont le second volet (PITSTOP-Fluids) est publié séparément, a été mené de 2020 à 2025 dans 4 services ontariens. Il incluait des adultes infectés, fébriles (≥ 38,0 °C) et hypotendus (PAS < 100 mm Hg), en excluant notamment les autres causes d'hypotension, les allergies aux céphalosporines ou à la pénicilline et les patients anticoagulés. Sur 4799 patients dépistés, 2091 ont été randomisés et 2048 analysés (1026 contre 1022) [[F1]]. L'âge médian était de 75 ans, la PAS moyenne de 90,4 contre 92,1 mm Hg et le qSOFA ≥ 2 présent chez 72,5 % contre 72,8 %.
+Cet essai factoriel 2 × 2, dont le second volet (PITSTOP-Fluids) est publié séparément, a été mené de 2020 à 2025 dans 4 services ontariens. Il incluait des adultes infectés, fébriles (≥ 38,0 °C) et hypotendus (PAS < 100 mm Hg), en excluant notamment les autres causes d'hypotension, les allergies aux céphalosporines ou à la pénicilline et les patients anticoagulés. Sur 4799 patients dépistés, 2091 ont été randomisés et 2048 analysés (1026 contre 1022). L'âge médian était de 75 ans, la PAS moyenne de 90,4 contre 92,1 mm Hg et le qSOFA ≥ 2 présent chez 72,5 % contre 72,8 %.
 
 ## Intervention vs comparateur
 

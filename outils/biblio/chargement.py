@@ -15,6 +15,14 @@ import yaml
 
 SEPARATEUR = re.compile(r"^---\s*$", re.MULTILINE)
 
+# Renvois vers les pages du PDF. Ils servent à la relecture dans le doc de la semaine
+# et ne doivent pas figurer dans un article publié (consignes/4-publication.md) :
+# [[p4]] (notation du dépôt) ou (p. 4), (Tab. 2), (Fig. 1), (p. 8 ; p. 9) (notation du doc).
+RENVOI_PDF = re.compile(
+    r"[  ]?(?:\[\[(?:p|T|F|S)\s?\d+[a-z]?\]\]"
+    r"|\((?:p\.|Tab\.|Fig\.|Suppl\.)\s?\d[^()]*\))"
+)
+
 CHAMPS_OBLIGATOIRES = [
     "id", "titre_fr", "revue", "annee", "type_etude", "domaines",
     "resultat", "acces", "verdict", "take_home", "statut",
@@ -189,6 +197,15 @@ def valider_article(article: Article, vocabulaire: dict) -> tuple[list[str], lis
             erreurs.append(
                 f"{nom} : un article publié doit avoir une « date_relecture » "
                 f"valide (JJ/MM/AAAA ou AAAA-MM-JJ)."
+            )
+
+    if f.get("statut") == "publie":
+        renvois = RENVOI_PDF.findall(article.corps)
+        if renvois:
+            avert.append(
+                f"{nom} : {len(renvois)} renvoi(s) au PDF dans un article publié "
+                f"(ex. « {renvois[0].strip()} ») : à retirer du fichier ; "
+                f"ils sont masqués automatiquement sur le site."
             )
 
     if not f.get("doi") and not f.get("pmid"):

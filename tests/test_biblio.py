@@ -34,6 +34,13 @@ def test_nnt():
     assert round(d.nnt, 2) == pytest.approx(6.67, abs=0.01)
 
 
+# Les tests marqués « contenu » vérifient les articles du dépôt : ils sont ignorés dans une copie
+# vierge (contenu/ vide), comme la copie locale de Loïc.
+contenu = pytest.mark.skipif(not any((RACINE / "contenu" / "articles").glob("*.md")),
+                             reason="copie sans articles (contenu/ vide)")
+
+
+@contenu
 def test_contenu_du_depot_valide():
     articles, numeros, _ = charger_contenu(RACINE, VOCAB)
     assert articles and numeros
@@ -82,6 +89,7 @@ def test_effet_hors_ic(tmp_path):
     assert any("IC" in e for e in erreurs)
 
 
+@contenu
 def test_site_public_exclut_les_brouillons(tmp_path):
     site = charger_yaml(RACINE / "config" / "site.yml")
     articles, numeros, _ = charger_contenu(RACINE, VOCAB)
@@ -92,6 +100,7 @@ def test_site_public_exclut_les_brouillons(tmp_path):
     assert pages == publies
 
 
+@contenu
 def test_apercu_inclut_les_brouillons(tmp_path):
     site = charger_yaml(RACINE / "config" / "site.yml")
     articles, numeros, _ = charger_contenu(RACINE, VOCAB)
@@ -126,3 +135,14 @@ def test_compteur_seulement_sur_le_site_public(tmp_path):
     if site.get("goatcounter"):
         assert "goatcounter" in (pub / "index.html").read_text(encoding="utf-8")
     assert "goatcounter.com/count" not in (apercu / "index.html").read_text(encoding="utf-8")
+
+
+def test_renvois_pdf_signales_et_masques_si_publie(tmp_path):
+    from biblio.chargement import RENVOI_PDF
+    corps = "Mortalité 18,0 % (p. 6) contre 18,4 % [[T2]], RR 0,97 (Tab. 3 ; p. 7)."
+    assert RENVOI_PDF.sub("", corps) == "Mortalité 18,0 % contre 18,4 %, RR 0,97."
+    entete = ENTETE_OK.replace("statut: brouillon", "statut: publie\nrelecteur: LRC\ndate_relecture: 28/11/2026")
+    p = tmp_path / "essai.md"
+    p.write_text(f"---\n{entete}\n---\n\n{corps}\n", encoding="utf-8")
+    erreurs, avert = valider_article(lire_article(p), VOCAB)
+    assert erreurs == [] and any("renvoi" in a for a in avert)

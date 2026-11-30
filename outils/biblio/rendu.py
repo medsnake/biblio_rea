@@ -14,7 +14,7 @@ import markdown
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from . import calculs, exports
-from .chargement import Article, Numero
+from .chargement import RENVOI_PDF, Article, Numero
 
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet",
         "août", "septembre", "octobre", "novembre", "décembre"]
@@ -136,7 +136,8 @@ class Constructeur:
     # Données calculées par article
     def enrichir(self, a: Article) -> dict:
         f = a.fiche
-        corps = corps_html(a.corps)
+        # Les renvois au PDF ne servent qu'à la relecture : jamais affichés pour un article publié.
+        corps = corps_html(RENVOI_PDF.sub("", a.corps) if a.publie else a.corps)
         calc = {}
         eff = f.get("effectifs")
         if eff:

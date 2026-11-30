@@ -5,6 +5,9 @@ name: Publier le site
 on:
   push:
     branches: [main]
+    # Une modification des seules consignes ne change pas le site : pas de republication.
+    paths-ignore:
+      - "consignes/**"
   workflow_dispatch:
 
 permissions:

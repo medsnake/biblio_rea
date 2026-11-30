@@ -37,11 +37,11 @@ Quelle est la mortalité contemporaine de l'aspergillose invasive, et quels fact
 
 ## Design & population
 
-MEDLINE, Embase et Web of Science ont été interrogés pour les articles en anglais publiés de 2015 à 2024 [[p3]]. Sur 16 020 références, 209 études (15 357 patients) étaient éligibles et les IPD ont été obtenues pour 46 d'entre elles (22,0 %), soit 3880 patients [[p4]]. La cohorte « après diagnostic » (1938 patients) associait surtout immunosuppresseurs (62 %), hémopathie maligne (46 %), neutropénie (36 %) et admission en réanimation (33 %) [[p5]]. La cohorte de réanimation (1305 patients) était très différente : COVID-19 chez 47 %, ventilation mécanique chez 81 % et hémopathie chez seulement 12 % [[T2]].
+MEDLINE, Embase et Web of Science ont été interrogés pour les articles en anglais publiés de 2015 à 2024. Sur 16 020 références, 209 études (15 357 patients) étaient éligibles et les IPD ont été obtenues pour 46 d'entre elles (22,0 %), soit 3880 patients. La cohorte « après diagnostic » (1938 patients) associait surtout immunosuppresseurs (62 %), hémopathie maligne (46 %), neutropénie (36 %) et admission en réanimation (33 %). La cohorte de réanimation (1305 patients) était très différente : COVID-19 chez 47 %, ventilation mécanique chez 81 % et hémopathie chez seulement 12 %.
 
 ## Facteurs pronostiques étudiés
 
-L'âge, le sexe, la certitude diagnostique, le terrain et le site étaient choisis a priori ; les critères diagnostiques n'étaient pas harmonisés et les traitements n'ont pas été modélisés [[p10]].
+L'âge, le sexe, la certitude diagnostique, le terrain et le site étaient choisis a priori ; les critères diagnostiques n'étaient pas harmonisés et les traitements n'ont pas été modélisés.
 
 ## Critère de jugement principal
 
@@ -49,19 +49,19 @@ Le critère principal était la mortalité toutes causes de 4 semaines à 2 ans 
 
 ## Résultats clés
 
-La mortalité après diagnostic était de 26,7 % (IC95 % 21,0–38,2) à 4 semaines, 41,7 % (34,9–55,1) à 12 semaines, 53,8 % (46,8–64,0) à 1 an et 57,2 % (49,7–68,3) à 2 ans [[p7]]. La mortalité en réanimation atteignait 57,1 % (47,5–66,5) et la mortalité hospitalière 46,7 % (39,4–54,1) [[p1]], proches de la méta-analyse conventionnelle. En Cox multivariable à 4 semaines, la mortalité est plus importante chez les patients plus âgés, si le site atteint est cérébral, si le diagnostic est certain et si le patient est admis en réanimation, ce dernier facteur étant le plus fortement associé (HR 3,40 ; IC95 % 2,63–4,39). L'hétérogénéité était très élevée (I² 93,2 % à 4 semaines) et les funnel plots suggéraient un biais de publication [[p8]].
+La mortalité après diagnostic était de 26,7 % (IC95 % 21,0–38,2) à 4 semaines, 41,7 % (34,9–55,1) à 12 semaines, 53,8 % (46,8–64,0) à 1 an et 57,2 % (49,7–68,3) à 2 ans. La mortalité en réanimation atteignait 57,1 % (47,5–66,5) et la mortalité hospitalière 46,7 % (39,4–54,1), proches de la méta-analyse conventionnelle. En Cox multivariable à 4 semaines, la mortalité est plus importante chez les patients plus âgés, si le site atteint est cérébral, si le diagnostic est certain et si le patient est admis en réanimation, ce dernier facteur étant le plus fortement associé (HR 3,40 ; IC95 % 2,63–4,39). L'hétérogénéité était très élevée (I² 93,2 % à 4 semaines) et les funnel plots suggéraient un biais de publication.
 
 ## Méthodologie statistique
 
-L'analyse principale, en une étape, reposait sur un Cox, avec imputation multiple des données manquantes ; une méta-analyse conventionnelle servait d'analyse secondaire [[p4]]. Selon la grille du NHLBI, 19 % des études de mortalité après diagnostic étaient de qualité faible [[T1]].
+L'analyse principale, en une étape, reposait sur un Cox, avec imputation multiple des données manquantes ; une méta-analyse conventionnelle servait d'analyse secondaire. Selon la grille du NHLBI, 19 % des études de mortalité après diagnostic étaient de qualité faible.
 
 ## Limites & risques de biais
 
-Le biais de disponibilité domine : les études ayant fourni leurs IPD étaient plus petites et toutes issues de pays à IDH très élevé [[T1]]. Des cohortes universitaires, sans donnée d'Afrique ni d'Asie du Sud-Est, limitent la généralisabilité. Le HR de 3,40 reflète surtout une confusion par la gravité, faute de score disponible, avec 19 % de données manquantes sur l'admission en réanimation [[p5]]. L'I² de 89 à 93 % limite la portée d'une mortalité moyenne. Les définitions diagnostiques et la date index variaient selon les études [[p10]]. Le gradient inverse selon la certitude diagnostique reflète probablement les pratiques de prélèvement.
+Le biais de disponibilité domine : les études ayant fourni leurs IPD étaient plus petites et toutes issues de pays à IDH très élevé. Des cohortes universitaires, sans donnée d'Afrique ni d'Asie du Sud-Est, limitent la généralisabilité. Le HR de 3,40 reflète surtout une confusion par la gravité, faute de score disponible, avec 19 % de données manquantes sur l'admission en réanimation. L'I² de 89 à 93 % limite la portée d'une mortalité moyenne. Les définitions diagnostiques et la date index variaient selon les études. Le gradient inverse selon la certitude diagnostique reflète probablement les pratiques de prélèvement.
 
 ## Financement & liens d'intérêts
 
-L'étude a été financée par la Japan Society for the Promotion of Science ; plusieurs auteurs déclarent des liens avec l'industrie des antifongiques [[p11]].
+L'étude a été financée par la Japan Society for the Promotion of Science ; plusieurs auteurs déclarent des liens avec l'industrie des antifongiques.
 
 ## Solidité
 

@@ -53,27 +53,27 @@ Quatre services ontariens ont inclus des adultes avec infection suspectée, temp
 
 ## Intervention vs comparateur
 
-Le bras usuel n'était rempli que si la PAS était < 90 mm Hg, avec arrêt dès 100 mm Hg. La séparation s'est limitée au préhospitalier, avec une médiane de 1500 vs 500 mL et une différence moyenne de 910,1 mL (IC95 % 857,3–962,9) sur environ 45 minutes [[T2]], puis s'est effacée à l'hôpital (différence sur 24 h −76,6 mL ; IC95 % −247,7 à 94,6) [[T3]].
+Le bras usuel n'était rempli que si la PAS était < 90 mm Hg, avec arrêt dès 100 mm Hg. La séparation s'est limitée au préhospitalier, avec une médiane de 1500 vs 500 mL et une différence moyenne de 910,1 mL (IC95 % 857,3–962,9) sur environ 45 minutes, puis s'est effacée à l'hôpital (différence sur 24 h −76,6 mL ; IC95 % −247,7 à 94,6).
 
 ## Critère de jugement principal
 
-Mortalité hospitalière jusqu'à J90, obtenue par chaînage administratif [[p3]]. Les 17 secondaires comprenaient la mortalité à J90, les suppléances d'organe, l'admission en réanimation, les volumes et l'œdème pulmonaire ; l'insuffisance rénale aiguë a été ajoutée post hoc [[p3]].
+Mortalité hospitalière jusqu'à J90, obtenue par chaînage administratif. Les 17 secondaires comprenaient la mortalité à J90, les suppléances d'organe, l'admission en réanimation, les volumes et l'œdème pulmonaire ; l'insuffisance rénale aiguë a été ajoutée post hoc.
 
 ## Résultats clés
 
-La mortalité était de 149/830 (18,0 %) vs 149/816 (18,3 %), RR 0,98 (IC95 % 0,80–1,20), différence de risque −0,3 point (IC95 % −4,0 à 3,4 ; p = 0,82) [[p6]]. L'interaction avec la ceftriaxone n'était pas significative (p = 0,82) et la mortalité à J90 était similaire (26,6 % vs 26,0 %) [[T4]]. Le bras libéral restait moins souvent hypotendu avant l'arrivée hospitalière (44,9 % vs 55,9 %) [[T2]], sans différence pour les vasopresseurs à 24 h (22,0 % vs 18,2 % ; IC95 % de la différence −0,5 à 8,2) [[T3]] ni pour l'admission en réanimation (18,3 % vs 17,4 %) [[T4]]. L'œdème pulmonaire pendant le transport était plus fréquent (2,2 % vs 1,0 %) [[p6]].
+La mortalité était de 149/830 (18,0 %) vs 149/816 (18,3 %), RR 0,98 (IC95 % 0,80–1,20), différence de risque −0,3 point (IC95 % −4,0 à 3,4 ; p = 0,82). L'interaction avec la ceftriaxone n'était pas significative (p = 0,82) et la mortalité à J90 était similaire (26,6 % vs 26,0 %). Le bras libéral restait moins souvent hypotendu avant l'arrivée hospitalière (44,9 % vs 55,9 %), sans différence pour les vasopresseurs à 24 h (22,0 % vs 18,2 % ; IC95 % de la différence −0,5 à 8,2) ni pour l'admission en réanimation (18,3 % vs 17,4 %). L'œdème pulmonaire pendant le transport était plus fréquent (2,2 % vs 1,0 %).
 
 ## Méthodologie statistique
 
-L'analyse portait sur les patients éligibles, sans ITT stricte : 40 randomisés ne sont pas analysés, dont 23 sans critère principal (18 vs 5) [[F1]]. Le modèle tenait compte de la stratification, et la puissance de 80 % visait une baisse de 23 % à 16 % [[p3]].
+L'analyse portait sur les patients éligibles, sans ITT stricte : 40 randomisés ne sont pas analysés, dont 23 sans critère principal (18 vs 5). Le modèle tenait compte de la stratification, et la puissance de 80 % visait une baisse de 23 % à 16 %.
 
 ## Limites & risques de biais
 
-Le contraste, environ 910 mL en 45 minutes, est effacé à l'hôpital : l'essai teste l'avance d'un premier remplissage plus que deux stratégies. L'IC exclut l'effet visé mais pas un effet de 2 à 3 points. L'absence d'aveugle expose à un biais de performance, atténué par un critère objectif. La sélection est forte : 610 anticoagulés exclus à cause de l'essai conjoint sur l'antibiothérapie et 693 éligibles non inclus [[F1]]. La baisse de l'insuffisance rénale aiguë (31,4 % vs 39,1 %), post hoc et fondée sur des codes CIM-10, reste exploratoire [[p8]].
+Le contraste, environ 910 mL en 45 minutes, est effacé à l'hôpital : l'essai teste l'avance d'un premier remplissage plus que deux stratégies. L'IC exclut l'effet visé mais pas un effet de 2 à 3 points. L'absence d'aveugle expose à un biais de performance, atténué par un critère objectif. La sélection est forte : 610 anticoagulés exclus à cause de l'essai conjoint sur l'antibiothérapie et 693 éligibles non inclus. La baisse de l'insuffisance rénale aiguë (31,4 % vs 39,1 %), post hoc et fondée sur des codes CIM-10, reste exploratoire.
 
 ## Financement & liens d'intérêts
 
-Financement public (IRSC, ICES), sans rôle des financeurs ; plusieurs auteurs déclarent des liens avec l'industrie [[p9]].
+Financement public (IRSC, ICES), sans rôle des financeurs ; plusieurs auteurs déclarent des liens avec l'industrie.
 
 ## Solidité
 

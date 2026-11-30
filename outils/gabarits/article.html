@@ -2,7 +2,7 @@
 {% from "_macros.html" import meta %}
 {% set f = e.f %}
 {% block tete %}
-{# Métadonnées lues par le connecteur Zotero du navigateur #}
+{# Métadonnées lues par le connecteur Zotero du navigateur (bouton « Ajouter à Zotero ») #}
 <meta name="citation_title" content="{{ f.titre_original or f.titre_fr }}">
 <meta name="citation_journal_title" content="{{ f.revue }}">
 <meta name="citation_publication_date" content="{{ f.date_publication or f.annee }}">
@@ -77,29 +77,20 @@
     <div class="actions">
       <button class="bouton js-liste" type="button" data-id="{{ e.a.id }}" aria-pressed="false">☆ À lire</button>
       <button class="bouton js-lu" type="button" data-id="{{ e.a.id }}" aria-pressed="false">Marquer comme lu</button>
-      <button class="bouton js-zotero" type="button"{% if site.zotero_relais %} data-relais="{{ site.zotero_relais }}"{% endif %}>Ajouter à Zotero</button>
+      <button class="bouton js-zotero" type="button" aria-expanded="false" aria-controls="zotero-panneau">Ajouter à Zotero</button>
       <a class="bouton" href="{{ racine }}exports/{{ e.a.id }}.bib" download>BibTeX</a>
       {% if e.lien_editeur %}<a class="bouton" href="{{ e.lien_editeur }}" rel="noopener">Article chez l'éditeur</a>{% endif %}
       {% if mode_brouillon and site.proxy_doi and f.doi %}<a class="bouton" href="{{ site.proxy_doi|replace('{doi}', f.doi) }}" rel="noopener">PDF via le proxy</a>{% endif %}
     </div>
-    <p class="discret js-zotero-etat" aria-live="polite"></p>
-    {% if site.zotero_relais %}
-    <p class="discret">Au premier ajout, Zotero vous demande d'autoriser Réathèque (une fois par appareil) ; l'article est ensuite enregistré dans votre bibliothèque avec ce résumé en note. Sans compte Zotero en ligne : <a href="{{ racine }}exports/{{ e.a.id }}.ris" download>notice .ris</a> à importer.</p>
-    {% else %}
     <div class="zotero-panneau" id="zotero-panneau" hidden>
-      <p><strong>Relier ce navigateur à votre compte Zotero</strong>, une seule fois par appareil. Ensuite, « Ajouter à Zotero » enregistre l'article dans votre bibliothèque, avec ce résumé en note, et Zotero le synchronise sur l'ordinateur, l'iPhone et l'iPad.</p>
-      <ol>
-        <li>Sur <a href="https://www.zotero.org/settings/keys/new" target="_blank" rel="noopener">zotero.org/settings/keys/new</a> (connecté à votre compte), cochez <em>Allow library access</em> et <em>Allow write access</em>, puis <em>Save Key</em>.</li>
-        <li>Copiez la clé affichée et collez-la ici :</li>
-      </ol>
-      <form class="zotero-form js-zotero-form">
-        <input type="password" name="cle" autocomplete="off" spellcheck="false" placeholder="Clé Zotero" required aria-label="Clé Zotero">
-        <button class="bouton" type="submit">Relier</button>
-      </form>
-      <p class="discret">La clé reste enregistrée dans ce navigateur et n'est envoyée qu'à Zotero. Sans compte Zotero en ligne : <a href="{{ racine }}exports/{{ e.a.id }}.ris" download>télécharger la notice .ris</a>, puis dans Zotero <em>Fichier → Importer…</em></p>
+      <p><strong>Ajouter cet article à Zotero</strong></p>
+      <ul>
+        <li><strong>Sur ordinateur</strong> : cliquez sur l'icône Zotero de votre navigateur, en haut à droite. L'article est enregistré dans votre bibliothèque.</li>
+        <li><strong>Sur iPhone ou iPad</strong> : bouton Partager du navigateur, puis « Zotero » (application Zotero installée et connectée à votre compte).</li>
+        <li>Pas encore l'icône ? Installez le connecteur, gratuit, depuis <a href="https://www.zotero.org/download/" target="_blank" rel="noopener">zotero.org/download</a>.</li>
+      </ul>
+      <p class="discret">Zotero joint en général une capture de cette page : le résumé reste alors consultable depuis votre bibliothèque. Sans connecteur : <a href="{{ racine }}exports/{{ e.a.id }}.ris" download>notice .ris</a> à importer (<em>Fichier → Importer…</em>), avec le résumé en note.</p>
     </div>
-    {% endif %}
-    <script type="application/json" id="zotero-item">{{ zotero_json|safe }}</script>
     <label class="note-perso">
       <span>Ma note personnelle <span class="discret">(enregistrée dans ce navigateur uniquement)</span></span>
       <textarea class="js-note" data-id="{{ e.a.id }}" rows="3" placeholder="Ce que je retiens, à discuter en staff…"></textarea>

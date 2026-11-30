@@ -176,31 +176,6 @@ class Constructeur:
                         f"Fiche en ligne : {self.url_absolue(e['url'])}</i></p>")
         return "".join(morceaux)
 
-    def item_zotero(self, e: dict) -> dict:
-        """Article au format de l'API Zotero, plus la note (résumé) à rattacher."""
-        f = e["f"]
-        vp = exports.volume_pages(f)
-        d = f.get("date_publication")
-        item = {
-            "itemType": "journalArticle",
-            "title": f.get("titre_original") or f["titre_fr"],
-            "publicationTitle": f.get("revue") or "",
-            "date": d.isoformat() if isinstance(d, dt.date) else str(f.get("annee") or ""),
-            "creators": [{"creatorType": "author", "name": a} for a in (f.get("auteurs") or [])],
-            "tags": [{"tag": "Réathèque"}],
-        }
-        if f.get("doi"):
-            item["DOI"] = f["doi"]
-            item["url"] = f"https://doi.org/{f['doi']}"
-        else:
-            item["url"] = self.url_absolue(e["url"])
-        if vp:
-            item["volume"] = vp["volume"]
-            item["pages"] = vp["premiere"] + (f"-{vp['derniere']}" if vp["derniere"] else "")
-        if f.get("pmid"):
-            item["extra"] = f"PMID: {f['pmid']}"
-        return {"id": e["a"].id, "item": item, "note": self.note_zotero(e)}
-
     def index_bibliotheque(self, enrichis: list[dict], avec_texte: bool) -> list[dict]:
         sortie = []
         for e in enrichis:
@@ -241,8 +216,7 @@ class Constructeur:
             ris_tous.append(r)
             self.ecrire(f"exports/{e['a'].id}.ris", r)
             self.ecrire(f"exports/{e['a'].id}.bib", exports.bibtex(e["a"], url_abs))
-            self.page("article.html", e["url"], e=e, titre_page=e["f"]["titre_fr"],
-                      zotero_json=self.json_sur(self.item_zotero(e)))
+            self.page("article.html", e["url"], e=e, titre_page=e["f"]["titre_fr"])
         self.ecrire("exports/bibliotheque.ris", "".join(ris_tous))
 
         # Tableau des articles publiés (copié dans donnees/ du dépôt par l'action de publication)

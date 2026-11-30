@@ -213,3 +213,10 @@ legend { font-size: .8rem; color: var(--encre-douce); margin-bottom: .35rem; }
   display: block; width: 100%; height: 520px; border: 0;
   border-radius: 8px; background: var(--fond);
 }
+
+/* Panneau de liaison Zotero */
+.zotero-panneau { margin: .6rem 0 1rem; padding: .8rem 1rem; border: 1px solid var(--marine-14); border-radius: 6px; background: var(--marine-04); font-size: .92rem; }
+.zotero-panneau ol { margin: .4rem 0 .6rem 1.2rem; padding: 0; }
+.zotero-form { display: flex; gap: .5rem; margin: .4rem 0 .6rem; }
+.zotero-form input { flex: 1; font: inherit; color: var(--encre); background: var(--fond); border: 1px solid var(--marine-14); border-radius: 6px; padding: .5rem .7rem; min-width: 0; }
+.bouton:disabled { opacity: .6; cursor: progress; }

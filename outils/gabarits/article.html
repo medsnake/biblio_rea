@@ -77,11 +77,25 @@
     <div class="actions">
       <button class="bouton js-liste" type="button" data-id="{{ e.a.id }}" aria-pressed="false">☆ À lire</button>
       <button class="bouton js-lu" type="button" data-id="{{ e.a.id }}" aria-pressed="false">Marquer comme lu</button>
+      <button class="bouton js-zotero" type="button">Ajouter à Zotero</button>
       <a class="bouton" href="{{ racine }}exports/{{ e.a.id }}.bib" download>BibTeX</a>
       {% if e.lien_editeur %}<a class="bouton" href="{{ e.lien_editeur }}" rel="noopener">Article chez l'éditeur</a>{% endif %}
       {% if mode_brouillon and site.proxy_doi and f.doi %}<a class="bouton" href="{{ site.proxy_doi|replace('{doi}', f.doi) }}" rel="noopener">PDF via le proxy</a>{% endif %}
     </div>
-    <p class="discret"><strong>Enregistrer dans Zotero.</strong> Sur ordinateur, cliquez sur le bouton de l'extension Zotero du navigateur ; sur iPhone ou iPad, bouton Partager de Safari puis Zotero (application Zotero requise). L'article est enregistré avec ses références et une capture de cette page, qui contient le résumé.</p>
+    <p class="discret js-zotero-etat" aria-live="polite"></p>
+    <div class="zotero-panneau" id="zotero-panneau" hidden>
+      <p><strong>Relier ce navigateur à votre compte Zotero</strong>, une seule fois par appareil. Ensuite, « Ajouter à Zotero » enregistre l'article dans votre bibliothèque, avec ce résumé en note, et Zotero le synchronise sur l'ordinateur, l'iPhone et l'iPad.</p>
+      <ol>
+        <li>Sur <a href="https://www.zotero.org/settings/keys/new" target="_blank" rel="noopener">zotero.org/settings/keys/new</a> (connecté à votre compte), cochez <em>Allow library access</em> et <em>Allow write access</em>, puis <em>Save Key</em>.</li>
+        <li>Copiez la clé affichée et collez-la ici :</li>
+      </ol>
+      <form class="zotero-form js-zotero-form">
+        <input type="password" name="cle" autocomplete="off" spellcheck="false" placeholder="Clé Zotero" required aria-label="Clé Zotero">
+        <button class="bouton" type="submit">Relier</button>
+      </form>
+      <p class="discret">La clé reste enregistrée dans ce navigateur et n'est envoyée qu'à Zotero. Sans compte Zotero en ligne : <a href="{{ racine }}exports/{{ e.a.id }}.ris" download>télécharger la notice .ris</a>, puis dans Zotero <em>Fichier → Importer…</em></p>
+    </div>
+    <script type="application/json" id="zotero-item">{{ zotero_json|safe }}</script>
     <label class="note-perso">
       <span>Ma note personnelle <span class="discret">(enregistrée dans ce navigateur uniquement)</span></span>
       <textarea class="js-note" data-id="{{ e.a.id }}" rows="3" placeholder="Ce que je retiens, à discuter en staff…"></textarea>

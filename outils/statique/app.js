@@ -308,10 +308,107 @@
     rendre();
   }
 
+  // ── Bouton « Ajouter à Zotero » (API web de Zotero, clé du lecteur gardée dans son navigateur) ──
+  var CLE_ZOTERO = "biblio:zotero", CLE_AJOUTES = "biblio:zotero-ajoutes";
+  function apiZotero(cle, chemin, options) {
+    options = options || {};
+    options.headers = Object.assign({ "Zotero-API-Key": cle, "Zotero-API-Version": "3" }, options.headers || {});
+    return fetch("https://api.zotero.org" + chemin, options).then(function (r) {
+      if (!r.ok) { var err = new Error("HTTP " + r.status); err.statut = r.status; throw err; }
+      return r.json();
+    });
+  }
+  function creerZotero(compte, objets) {
+    return apiZotero(compte.cle, "/users/" + compte.id + "/items", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(objets)
+    }).then(function (rep) {
+      var ok = rep.successful && rep.successful["0"];
+      if (!ok) { var err = new Error("refus"); err.detail = rep.failed && rep.failed["0"] && rep.failed["0"].message; throw err; }
+      return ok.key;
+    });
+  }
+  function brancherZotero() {
+    var bouton = document.querySelector(".js-zotero");
+    var donneesZ = donnees("zotero-item");
+    if (!bouton || !donneesZ) return;
+    var panneau = document.getElementById("zotero-panneau");
+    var etat = document.querySelector(".js-zotero-etat");
+    var form = document.querySelector(".js-zotero-form");
+
+    function dire(texte) { etat.textContent = texte; }
+    function majEtat() {
+      var compte = lire(CLE_ZOTERO, null);
+      var deja = lire(CLE_AJOUTES, []).indexOf(donneesZ.id) >= 0;
+      bouton.textContent = deja ? "✓ Dans Zotero" : "Ajouter à Zotero";
+      bouton.setAttribute("aria-pressed", deja);
+      etat.textContent = "";
+      if (compte) {
+        etat.appendChild(document.createTextNode("Zotero relié (" + compte.nom + "). "));
+        var delier = el("a", { href: "#", texte: "Délier ce navigateur" });
+        delier.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          try { localStorage.removeItem(CLE_ZOTERO); } catch (e) {}
+          majEtat();
+        });
+        etat.appendChild(delier);
+      }
+    }
+    function ajouter(compte) {
+      bouton.disabled = true;
+      bouton.textContent = "Ajout en cours…";
+      creerZotero(compte, [donneesZ.item]).then(function (cleParent) {
+        return creerZotero(compte, [{ itemType: "note", parentItem: cleParent, note: donneesZ.note, tags: [] }]);
+      }).then(function () {
+        var l = lire(CLE_AJOUTES, []);
+        if (l.indexOf(donneesZ.id) < 0) l.push(donneesZ.id);
+        ecrire(CLE_AJOUTES, l);
+        majEtat();
+        dire("✓ Ajouté à votre bibliothèque Zotero, avec le résumé en note.");
+      }).catch(function (e) {
+        majEtat();
+        if (e.statut === 403) dire("Zotero refuse la clé : elle doit autoriser l'écriture (Allow write access). Déliez puis reliez avec une nouvelle clé.");
+        else dire("L'ajout a échoué (" + (e.detail || e.message) + "). Vérifiez la connexion puis réessayez.");
+      }).then(function () { bouton.disabled = false; });
+    }
+
+    bouton.addEventListener("click", function () {
+      var compte = lire(CLE_ZOTERO, null);
+      if (!compte) { panneau.hidden = !panneau.hidden; if (!panneau.hidden) form.cle.focus(); return; }
+      if (lire(CLE_AJOUTES, []).indexOf(donneesZ.id) >= 0) {
+        dire("Déjà ajouté depuis ce navigateur. Recliquez dans les 5 secondes pour l'ajouter une nouvelle fois.");
+        if (bouton.dataset.confirme) { delete bouton.dataset.confirme; ajouter(compte); return; }
+        bouton.dataset.confirme = "1";
+        setTimeout(function () { delete bouton.dataset.confirme; }, 5000);
+        return;
+      }
+      ajouter(compte);
+    });
+
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var cle = form.cle.value.trim();
+      if (!cle) return;
+      dire("Vérification de la clé…");
+      apiZotero(cle, "/keys/current").then(function (k) {
+        var acces = k.access && k.access.user;
+        if (!acces || !acces.write) { dire("Cette clé ne permet pas d'écrire dans votre bibliothèque : cochez Allow write access en la créant."); return; }
+        var compte = { cle: cle, id: k.userID, nom: k.username || ("utilisateur " + k.userID) };
+        if (!ecrire(CLE_ZOTERO, compte)) { dire("Ce navigateur n'autorise pas l'enregistrement local (navigation privée ?)."); return; }
+        form.reset();
+        panneau.hidden = true;
+        majEtat();
+        ajouter(compte);
+      }).catch(function () { dire("Clé non reconnue par Zotero. Vérifiez-la et réessayez."); });
+    });
+
+    majEtat();
+  }
+
   // Branchement par défaut sur toutes les pages
   document.addEventListener("DOMContentLoaded", function () {
     brancherBoutons();
     brancherNotes();
+    brancherZotero();
   });
 
   window.BiblioRea = { bibliotheque: bibliotheque, monEspace: monEspace };

@@ -104,6 +104,7 @@ Il termine chaque section, en liste à puces :
 - Distinguer ce que les données montrent de ce que les auteurs concluent. La synthèse d'une
   newsletter n'est jamais une source de résultat : seul le texte intégral fait foi.
 - Pas d'interprétation pour la pratique ni de recommandation.
+- Ne pas conclure sur les critères secondaires. 
 - Points 1 à 7 en phrases complètes et fluides, sans style télégraphique, en intégrant toutes les
   valeurs chiffrées (effectifs, IC, p, taille d'effet) : la forme rédigée ne fait perdre aucune
   information.
@@ -111,6 +112,7 @@ Il termine chaque section, en liste à puces :
   critères secondaires, composantes d'un critère composite, messages clés d'une revue.
 - Rester concis : la mise en phrases ne doit pas allonger le texte au-delà de la version
   intermédiaire.
+- Les abréviations qui ne sont pas de la pratique classique nécessite le mot entier à la première occasion
 
 ## 3.7 Message à Loïc
 

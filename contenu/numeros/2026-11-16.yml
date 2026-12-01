@@ -1,0 +1,39 @@
+date: 2026-11-16
+titre: Semaine du 16/11/2026
+edito: >-
+  Faut-il amener l'ECMO jusqu'au patient en arrêt cardiaque réfractaire ? Une étude
+  néerlandaise en stepped-wedge évalue l'ECPR héliportée, et le registre du Grand Paris
+  compare l'ECPR sur place et l'ECPR hospitalière. À lire aussi : deux émulations d'essai
+  cible sur le risque de delirium et de neurotoxicité du céfépime face à la
+  pipéracilline-tazobactam et au méropénem chez l'adulte infecté.
+
+# Ordre d'affichage dans le numéro (identifiants des fichiers de contenu/articles)
+articles:
+  - 2026-onscene-ecpr-heliportee
+  - 2026-ecpr-sur-place-grand-paris
+  - 2026-cefepime-neurotoxicite-emulation
+
+# Articles repérés dans la liste courte mais non retenus (pour ne rien perdre)
+non_retenus:
+  - titre: "Oliceridine vs remifentanil chez le patient ventilé (CO-ROAM)"
+    lien: https://doi.org/10.1007/s00134-026-08643-8
+  - titre: "DAPT-SHOCK-AMI, cangrelor vs ticagrelor écrasé dans le choc cardiogénique"
+    lien: https://doi.org/10.1016/S0140-6736(26)00976-1
+  - titre: "Community and EMS Interventions to Improve Survival in Cardiac Arrest (RACE-CARS)"
+    lien: https://doi.org/10.1056/NEJMoa2612757
+  - titre: "Telemedicine Intervention for Spontaneous Awakening and Breathing Trials"
+    lien: https://doi.org/10.1097/CCM.0000000000007445
+  - titre: "Peripheral perfusion targets in septic shock, SR & MA of RCTs"
+    lien: https://doi.org/10.1016/j.jcrc.2026.155829
+  - titre: "Guanfacine and delirium in surgical and trauma ICU patients, pilot RCT"
+    lien: https://doi.org/10.1097/CCM.0000000000007448
+  - titre: "Chlorhexidine vs saline oral care and ventilator-associated events, RCT"
+    lien: https://doi.org/10.1002/nop2.71044
+  - titre: "Procalcitonin-guided antibiotic therapy in ICU sepsis, SR & MA"
+    lien: https://pmc.ncbi.nlm.nih.gov/articles/PMC13752145/
+  - titre: "Peripheral vs central vasopressor administration in septic shock, SR & MA"
+    lien: https://pmc.ncbi.nlm.nih.gov/articles/PMC13752149/
+  - titre: "NAVA and mortality, SR & MA"
+    lien: https://doi.org/10.1177/03000605261506599
+  - titre: "Sodium bicarbonate for metabolic acidosis, Bayesian SR & MA"
+    lien: https://doi.org/10.1007/s00134-026-08602-3

@@ -1,12 +1,33 @@
-{# Ligne de métadonnées sobre : type · résultat · revue année · N #}
+{# Ligne de métadonnées sobre : type · résultat · revue année · N (fiche article) #}
 {% macro meta(f) %}{{ vocab.type_etude[f.type_etude] }} · {{ vocab.resultat[f.resultat]|lower }}{% if f.risque_biais and f.risque_biais != 'non-evalue' %} · biais {{ vocab.risque_biais[f.risque_biais]|lower }}{% endif %} · <cite>{{ f.revue }}</cite> {{ f.annee }}{% if f.n_inclus %} · N = {{ f.n_inclus }}{% endif %}{% if f.statut != 'publie' %} · <span class="marque-brouillon">brouillon</span>{% endif %}{% endmacro %}
 
+{# Étiquettes « résultat » et « risque de biais ». Les couleurs sont dans style.css,
+   section « Étiquettes » (classes res-<clé> et biais-<clé>). Le libellé du résultat
+   s'arrête avant une éventuelle parenthèse (« Descriptif (pas de test principal) »). #}
+{% macro etiquettes(f) %}
+<span class="etiquette res-{{ f.resultat }}" title="Résultat : {{ vocab.resultat[f.resultat] }}">{{ vocab.resultat[f.resultat].split(' (')[0] }}</span>
+{% if f.risque_biais and f.risque_biais != 'non-evalue' %}
+<span class="etiquette biais-{{ f.risque_biais }}">Biais {{ vocab.risque_biais[f.risque_biais]|lower }}</span>
+{% endif %}
+{% endmacro %}
+
+{# Un article dans une liste (accueil, numéro). Le même rendu existe en JavaScript
+   dans statique/app.js (fonction carte) pour la bibliothèque et « Ma liste » :
+   toute modification ici doit y être reportée. #}
 {% macro item(e, racine, rang=none) %}
 {% set f = e.f %}
+{% set courts = vocab.get('domaines_court', {}) %}
 <li class="item">
-  <p class="item-meta">{{ meta(f) }}</p>
-  <h3 class="item-titre"><a href="{{ racine }}{{ e.url }}">{% if rang %}<span class="rang">{{ rang }}</span>{% endif %}{{ f.titre_fr }}</a></h3>
-  <p class="item-verdict">{{ f.verdict }}</p>
-  <button class="etoile js-liste" type="button" data-id="{{ e.a.id }}" aria-pressed="false">☆ À lire</button>
+  {% if rang %}<span class="rang" aria-hidden="true">{{ rang }}</span>{% endif %}
+  <div class="item-corps">
+    <p class="item-domaines">{% for d in f.domaines %}{{ courts.get(d) or vocab.domaines[d] }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
+    <h3 class="item-titre"><a href="{{ racine }}{{ e.url }}">{{ f.titre_fr }}</a></h3>
+    <p class="item-verdict">{{ f.verdict }}</p>
+    <div class="item-pied">
+      {{ etiquettes(f) }}
+      <span class="item-ref">{{ vocab.type_etude[f.type_etude] }} · <cite>{{ f.revue }}</cite> {{ f.annee }}{% if f.n_inclus %} · N = {{ f.n_inclus }}{% endif %}{% if f.statut != 'publie' %} · <span class="marque-brouillon">brouillon</span>{% endif %}</span>
+      <button class="etoile js-liste" type="button" data-id="{{ e.a.id }}" aria-pressed="false">☆ À lire</button>
+    </div>
+  </div>
 </li>
 {% endmacro %}

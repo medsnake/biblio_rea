@@ -89,28 +89,38 @@
     document.body.appendChild(a); a.click(); a.remove();
   }
 
-  var LIB_RES = { positif: "positif", negatif: "négatif", "non-conclusif": "non conclusif", descriptif: "descriptif" };
+  var LIB_RES = { positif: "Positif", negatif: "Négatif", "non-conclusif": "Non conclusif", descriptif: "Descriptif" };
 
-  // Même rendu que le gabarit _macros.html (item)
+  // Même rendu que la macro item du gabarit _macros.html : toute modification
+  // de l'un doit être reportée dans l'autre. Couleurs : style.css, « Étiquettes ».
   function carte(a, racine, vocab) {
-    var meta = el("p", { classe: "item-meta" });
-    var morceaux = [
-      vocab ? vocab.type_etude[a.type] : a.type,
-      (vocab ? vocab.resultat[a.resultat] : LIB_RES[a.resultat]).toLowerCase()
-    ];
-    if (vocab && a.biais && a.biais !== "non-evalue") morceaux.push("biais " + vocab.risque_biais[a.biais].toLowerCase());
-    morceaux.push(a.revue + " " + a.annee);
-    if (a.n) morceaux.push("N = " + a.n);
-    meta.textContent = morceaux.join(" · ");
-    if (a.statut !== "publie") {
-      meta.appendChild(document.createTextNode(" · "));
-      meta.appendChild(el("span", { classe: "marque-brouillon", texte: "brouillon" }));
+    vocab = vocab || {};
+    var courts = vocab.domaines_court || {}, longs = vocab.domaines || {};
+    var resultat = (vocab.resultat || {})[a.resultat] || LIB_RES[a.resultat] || a.resultat;
+    var pied = [el("span", { classe: "etiquette res-" + a.resultat, title: "Résultat : " + resultat,
+                             texte: resultat.split(" (")[0] })];
+    if (a.biais && a.biais !== "non-evalue" && vocab.risque_biais) {
+      pied.push(el("span", { classe: "etiquette biais-" + a.biais,
+                             texte: "Biais " + vocab.risque_biais[a.biais].toLowerCase() }));
     }
+    var ref = el("span", { classe: "item-ref" });
+    ref.appendChild(document.createTextNode(((vocab.type_etude || {})[a.type] || a.type) + " · "));
+    ref.appendChild(el("cite", { texte: a.revue }));
+    ref.appendChild(document.createTextNode(" " + a.annee + (a.n ? " · N = " + a.n : "")));
+    if (a.statut !== "publie") {
+      ref.appendChild(document.createTextNode(" · "));
+      ref.appendChild(el("span", { classe: "marque-brouillon", texte: "brouillon" }));
+    }
+    pied.push(ref);
+    pied.push(el("button", { classe: "etoile js-liste", type: "button", "data-id": a.id, texte: "☆ À lire" }));
+    var domaines = (a.domaines || []).map(function (d) { return courts[d] || longs[d] || d; }).join(" · ");
     return el("li", { classe: "item" }, [
-      meta,
-      el("h3", { classe: "item-titre" }, [el("a", { href: racine + a.url, texte: a.titre })]),
-      el("p", { classe: "item-verdict", texte: a.verdict }),
-      el("button", { classe: "etoile js-liste", type: "button", "data-id": a.id, texte: "☆ À lire" })
+      el("div", { classe: "item-corps" }, [
+        el("p", { classe: "item-domaines", texte: domaines }),
+        el("h3", { classe: "item-titre" }, [el("a", { href: racine + a.url, texte: a.titre })]),
+        el("p", { classe: "item-verdict", texte: a.verdict }),
+        el("div", { classe: "item-pied" }, pied)
+      ])
     ]);
   }
 
@@ -153,8 +163,11 @@
     var annees = Array.from(new Set(articles.map(function (a) { return a.annee; }))).sort().reverse();
     annees.forEach(function (y) { document.getElementById("f-annee").appendChild(el("option", { value: y, texte: "≥ " + y })); });
 
-    // État initial depuis l'adresse (#domaine=sepsis&q=...), pour les liens partageables
-    new URLSearchParams(location.hash.slice(1)).forEach(function (v, k) {
+    // État initial depuis l'adresse (#domaine=sepsis&q=...), pour les liens partageables.
+    // ?q=... vient du champ de recherche de la page d'accueil.
+    var depart = new URLSearchParams(location.search);
+    new URLSearchParams(location.hash.slice(1)).forEach(function (v, k) { depart.set(k, v); });
+    depart.forEach(function (v, k) {
       if (Array.isArray(etat[k])) etat[k] = v.split(",").filter(Boolean);
       else if (k === "liste") etat.liste = v === "1";
       else if (k in etat) etat[k] = v;
@@ -256,6 +269,7 @@
 
   function monEspace(racine) {
     var articles = donnees("donnees") || [];
+    var vocab = donnees("vocabulaire") || {};
     var parId = {};
     articles.forEach(function (a) { parId[a.id] = a; });
 
@@ -266,7 +280,7 @@
       zl.textContent = "";
       document.getElementById("nb-liste").textContent = "(" + liste.length + ")";
       if (!liste.length) zl.appendChild(el("li", { classe: "vide", texte: "Votre liste est vide. Ajoutez des articles avec le bouton « ☆ À lire »." }));
-      liste.forEach(function (id) { zl.appendChild(carte(parId[id], racine)); });
+      liste.forEach(function (id) { zl.appendChild(carte(parId[id], racine, vocab)); });
       brancherBoutons(zl);
       zl.querySelectorAll(".js-liste").forEach(function (b) { b.addEventListener("click", rendre); });
 

@@ -59,6 +59,33 @@ domaines:
   organisation: Organisation et qualité des soins
   methodologie: Méthodologie
 
+# Libellés courts des domaines, affichés au-dessus du titre dans les listes d'articles
+# (accueil, numéros, bibliothèque, ma liste). Mêmes clés que « domaines » ci-dessus.
+# Une clé absente d'ici s'affiche avec son libellé long.
+domaines_court:
+  sepsis: Sepsis
+  infectiologie: Infectiologie
+  immunodeprime: Immunodéprimé
+  respiratoire: Respiratoire
+  voies-aeriennes: Voies aériennes
+  hemodynamique: Hémodynamique
+  cardio: Réa cardiaque
+  neuro: Neuro-réa
+  rein: Rein
+  sedation: Sédation · délirium
+  nutrition: Nutrition
+  hemostase: Hémostase
+  trauma: Trauma
+  toxicologie: Toxicologie
+  prehospitalier: Préhospitalier
+  perioperatoire: Périopératoire
+  hepato-digestif: Hépato-digestif
+  biomarqueurs: Biomarqueurs
+  ethique: Éthique
+  devenir: Devenir
+  organisation: Organisation
+  methodologie: Méthodologie
+
 resultat:
   positif: Positif
   negatif: Négatif

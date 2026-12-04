@@ -87,7 +87,19 @@ semaine et ne doivent pas figurer dans un article publié. Par sécurité, le si
 
 **Listes fermées.** Tout se passe dans `config/vocabulaire.yml` (ajouter un domaine = ajouter une
 ligne `cle: Libellé`). Les règles d'attribution de chaque liste (ce qui compte comme financement
-industriel, quelle zone choisir…) sont écrites en commentaire au-dessus de la liste.
+industriel, quelle zone choisir…) sont écrites en commentaire au-dessus de la liste. Un nouveau
+domaine peut aussi recevoir un libellé court dans `domaines_court` (affiché dans les listes
+d'articles) ; sans lui, le libellé long s'affiche.
+
+## Apparence du site
+
+| Pour changer… | Fichier |
+| --- | --- |
+| couleurs, largeurs, arrondis (mode sombre compris), couleurs des étiquettes résultat et biais | `outils/statique/style.css`, variables de `:root` en tête du fichier |
+| mise en page de l'accueil (numéro + colonne d'encarts) | `outils/gabarits/accueil.html` et section « Accueil » de `style.css` |
+| présentation d'un article dans une liste (domaines, titre, verdict, étiquettes, « À lire ») | macro `item` de `outils/gabarits/_macros.html` **et** fonction `carte` de `outils/statique/app.js` (même rendu, pour la bibliothèque et « Ma liste ») |
+| en-tête, navigation, bouton S'abonner, pied de page | `outils/gabarits/base.html` |
+| libellés courts des domaines | `domaines_court` dans `config/vocabulaire.yml` |
 
 ## Tableau des articles
 

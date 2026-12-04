@@ -1,27 +1,50 @@
 {% extends "base.html" %}
+{% block classe_page %}page-accueil{% endblock %}
 {% block contenu %}
-{% if n %}
-<p class="surtitre">Numéro du {{ n.date|date_fr }}</p>
-<h1>{{ n.titre }}</h1>
-{% include "_numero_corps.html" %}
-{% include "_abonnement.html" %}
+{# Page d'accueil : le dernier numéro à gauche, une colonne d'encarts à droite
+   (sous le numéro sur téléphone). Mise en page : style.css, section « Accueil ». #}
+<div class="accueil">
+  <div class="accueil-numero">
+  {% if n %}
+    <p class="surtitre">Numéro du {{ n.date|date_fr }} · {{ items|length }} article{% if items|length > 1 %}s{% endif %}</p>
+    <h1>{{ n.titre }}</h1>
+    {% include "_numero_corps.html" %}
+  {% else %}
+    <h1>{{ site.nom }}</h1>
+    <p class="chapo">{{ site.description }}</p>
+    <p class="vide">Aucun numéro n'est encore publié. Les premiers résumés apparaîtront ici une fois relus et validés.</p>
+  {% endif %}
+  </div>
 
-{% if autres %}
-<section class="numeros-precedents">
-  <h2>Numéros précédents</h2>
-  <ul class="liste-simple">
-  {% for m in autres %}
-    <li><a href="{{ racine }}numeros/{{ m.slug }}.html">{{ m.titre }}</a> · {{ m.articles|length }} article(s)</li>
-  {% endfor %}
-  </ul>
-  <p><a href="{{ racine }}numeros/index.html">Tous les numéros →</a></p>
-</section>
-{% endif %}
-{% else %}
-<h1>{{ site.nom }}</h1>
-<p class="edito">{{ site.description }}</p>
-<p class="vide">Aucun numéro n'est encore publié. Les premiers résumés apparaîtront ici une fois relus et validés.</p>
-{% include "_abonnement.html" %}
-{% endif %}
-<p class="compteur">{{ nb_articles }} article(s) dans la <a href="{{ racine }}bibliotheque.html">bibliothèque</a>.</p>
+  <aside class="accueil-colonne" aria-label="Autour du numéro">
+    {% if site.abonnement_url %}
+    <section class="encart encart-fort">
+      <h2>Chaque numéro par mail</h2>
+      <p>Un mail par semaine, désinscription en un clic.</p>
+      <a class="bouton bouton-plein" href="{{ racine }}abonnement.html">S'abonner</a>
+    </section>
+    {% endif %}
+
+    {% if autres %}
+    <section class="encart">
+      <h2>Numéros précédents</h2>
+      <ul class="liste-encart">
+      {% for m in autres %}
+        <li><a href="{{ racine }}numeros/{{ m.slug }}.html">{{ m.titre }}</a>
+          <span class="discret">{{ m.articles|length }} article{% if m.articles|length > 1 %}s{% endif %}</span></li>
+      {% endfor %}
+      </ul>
+      <a class="lien-suite" href="{{ racine }}numeros/index.html">Tous les numéros →</a>
+    </section>
+    {% endif %}
+
+    <section class="encart">
+      <h2>Bibliothèque</h2>
+      <form action="{{ racine }}bibliotheque.html" method="get" role="search">
+        <label class="discret" for="q-accueil">{{ nb_articles }} article{% if nb_articles > 1 %}s{% endif %} dans la bibliothèque</label>
+        <input type="search" id="q-accueil" name="q" placeholder="Essai, thème, revue…">
+      </form>
+    </section>
+  </aside>
+</div>
 {% endblock %}

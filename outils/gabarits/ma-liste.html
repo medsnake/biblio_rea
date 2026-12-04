@@ -27,5 +27,6 @@
 </section>
 
 <script type="application/json" id="donnees">{{ donnees|safe }}</script>
+<script type="application/json" id="vocabulaire">{{ vocab|tojson }}</script>
 {% endblock %}
 {% block scripts %}<script>BiblioRea.monEspace("{{ racine }}");</script>{% endblock %}

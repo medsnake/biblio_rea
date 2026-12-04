@@ -1,6 +1,11 @@
 /* Réathèque — feuille de style.
  * Sobre : fond blanc, un seul bleu marine décliné en opacités faibles,
  * une seule famille de caractères, peu de cadres. Pensée d'abord pour le téléphone.
+ *
+ * Pour changer l'apparence, commencer par les variables de :root ci-dessous
+ * (couleurs, largeurs, arrondis) : elles s'appliquent partout, mode sombre compris.
+ * Sections : En-tête · Accueil · Liste d'articles · Étiquettes · Fiche article ·
+ * Outils du lecteur · Bibliothèque · Encarts · Divers.
  */
 
 :root {
@@ -15,7 +20,20 @@
   --alerte: #8a4b14;
   --alerte-fond: rgba(138, 75, 20, .07);
   --police: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --largeur: 42rem;
+  --largeur: 42rem;          /* colonne de lecture (fiches, numéros, bibliothèque) */
+  --largeur-accueil: 70rem;  /* accueil : numéro + colonne d'encarts */
+  --arrondi: 8px;
+  --arrondi-encart: 14px;
+
+  /* Étiquettes « résultat » et « risque de biais » : fond / texte.
+   * Toujours accompagnées de leur libellé : la couleur n'est jamais seule porteuse du sens. */
+  --res-positif-fond: #e4f2e9;     --res-positif-texte: #1d5f37;
+  --res-negatif-fond: #eceff4;     --res-negatif-texte: #3d4656;
+  --res-nonconclu-fond: #fbf0e1;   --res-nonconclu-texte: #7a4210;
+  --res-descriptif-fond: #efedf7;  --res-descriptif-texte: #463a78;
+  --biais-faible-fond: #e4f2e9;    --biais-faible-texte: #1d5f37;
+  --biais-modere-fond: #fbf0e1;    --biais-modere-texte: #7a4210;
+  --biais-eleve-fond: #fbe7e4;     --biais-eleve-texte: #8f2b1f;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -24,6 +42,13 @@
     --marine-04: rgba(157, 184, 220, .05); --marine-08: rgba(157, 184, 220, .09);
     --marine-14: rgba(157, 184, 220, .16); --marine-30: rgba(157, 184, 220, .32);
     --alerte: #e0a872; --alerte-fond: rgba(224, 168, 114, .09);
+    --res-positif-fond: rgba(110, 200, 140, .14);   --res-positif-texte: #9fdcb3;
+    --res-negatif-fond: rgba(157, 184, 220, .12);   --res-negatif-texte: #c3cfdf;
+    --res-nonconclu-fond: rgba(224, 168, 114, .14); --res-nonconclu-texte: #ecc092;
+    --res-descriptif-fond: rgba(170, 150, 230, .15); --res-descriptif-texte: #c8bcf0;
+    --biais-faible-fond: rgba(110, 200, 140, .14);  --biais-faible-texte: #9fdcb3;
+    --biais-modere-fond: rgba(224, 168, 114, .14);  --biais-modere-texte: #ecc092;
+    --biais-eleve-fond: rgba(235, 120, 100, .15);   --biais-eleve-texte: #f2a99c;
   }
 }
 
@@ -48,14 +73,14 @@ p { margin: .6rem 0; }
   background: var(--alerte-fond); color: var(--alerte); text-align: center;
   font-size: .8rem; padding: .4rem 1rem;
 }
-.entete {
-  background: linear-gradient(180deg, rgba(31, 58, 95, .24), rgba(31, 58, 95, .15));
-  border-bottom: 1px solid var(--marine-14);
-}
+.entete { background: var(--fond); border-bottom: 1px solid var(--marine-14); }
 .entete-int {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-  gap: .4rem 2rem; padding: .9rem clamp(1rem, 3vw, 2rem) 0;
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: .4rem 1.6rem; padding: .7rem clamp(1rem, 3vw, 2rem) 0;
+  max-width: calc(var(--largeur-accueil) + 4rem); margin: 0 auto;
 }
+.entete .marque { margin-right: auto; }
+.entete-abonnement { margin-bottom: .5rem; }
 .marque { display: flex; align-items: center; gap: .6rem; text-decoration: none; padding-bottom: .5rem; }
 .logo { width: 32px; height: 32px; flex: none; }
 .marque-nom { font-weight: 700; font-size: 1.25rem; color: var(--marine); letter-spacing: -.015em; }
@@ -67,39 +92,74 @@ p { margin: .6rem 0; }
 .nav a:hover { opacity: 1; }
 .nav a[aria-current="page"] { color: var(--marine); border-bottom-color: var(--marine); opacity: 1; font-weight: 600; }
 @media (max-width: 40rem) {
-  .entete-int { flex-direction: column; align-items: flex-start; }
-  .nav { gap: 1rem; }
+  .nav { order: 3; width: 100%; gap: 1rem; }
+  .item { gap: .7rem; }
+  .rang { width: 1.6rem; height: 1.6rem; font-size: .8rem; }
   .nav a { font-size: .88rem; }
   .nav .nav-large { display: none; }   /* « À propos » reste dans le pied de page */
 }
 
 .contenu { max-width: var(--largeur); margin: 0 auto; padding: 1.2rem 1.1rem 4rem; }
-.surtitre { font-size: .85rem; color: var(--encre-douce); margin: .8rem 0 0; }
+.surtitre {
+  font-size: .8rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+  color: var(--marine); margin: .8rem 0 0;
+}
 .surtitre a { color: inherit; }
 .edito { color: var(--encre-douce); }
+.chapo { font-size: 1.08rem; line-height: 1.65; color: var(--encre); margin: .4rem 0 0; }
+
+/* ── Accueil ─────────────────────────────────────────────── */
+.page-accueil .contenu, .page-accueil .pied { max-width: var(--largeur-accueil); }
+.page-accueil h1 { font-size: clamp(1.6rem, 4vw, 2.1rem); }
+.accueil { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 2.5rem 3rem; }
+.accueil-numero { flex: 999 1 32rem; min-width: 0; }
+.accueil-colonne { flex: 1 1 17rem; display: flex; flex-direction: column; gap: 1.2rem; margin-top: 1.6rem; }
 .note { font-size: .88rem; color: var(--encre-douce); }
 .vide { color: var(--encre-douce); }
 .compteur { color: var(--encre-douce); font-size: .88rem; margin-top: 2rem; }
 
 /* ── Liste d'articles (numéro, bibliothèque, mon espace) ─── */
+/* Le même rendu est produit par _macros.html (item) et par app.js (carte). */
 .liste-articles { list-style: none; margin: 0; padding: 0; }
-.item { padding: 1.1rem 0; border-top: 1px solid var(--marine-08); }
-.item:last-child { border-bottom: 1px solid var(--marine-08); }
+.item { display: flex; gap: 1rem; padding: 1.3rem 0; border-top: 1px solid var(--marine-14); }
+.item:last-child { border-bottom: 1px solid var(--marine-14); }
+.item-corps { flex: 1; min-width: 0; }
+.rang {
+  flex: none; width: 2rem; height: 2rem; border-radius: 50%; margin-top: .1rem;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--marine-08); color: var(--marine); font-weight: 700; font-size: .9rem;
+}
 .item-meta { font-size: .82rem; color: var(--encre-douce); margin: 0 0 .25rem; }
-.item-titre { font-size: 1.05rem; margin: 0; font-weight: 600; }
+.item-domaines { font-size: .82rem; color: var(--encre-douce); margin: 0 0 .3rem; }
+.item-titre { font-size: 1.1rem; line-height: 1.35; margin: 0; font-weight: 600; }
 .item-titre a { color: var(--encre); text-decoration: none; }
 .item-titre a:hover { color: var(--marine); }
-.rang { color: var(--marine-30); font-weight: 700; margin-right: .45rem; }
-.item-verdict { margin: .35rem 0 .2rem; color: var(--encre); font-size: .95rem; }
+.item-verdict {
+  margin: .5rem 0 .6rem; color: var(--marine); font-weight: 600; font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+.item-pied { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .5rem; font-size: .82rem; }
+.item-ref { color: var(--encre-douce); }
 .marque-brouillon { color: var(--alerte); }
 
-/* Bouton discret « À lire » */
+/* Bouton « À lire » : à droite de la ligne du bas, assez grand pour le doigt */
 .etoile {
-  font: inherit; font-size: .82rem; color: var(--encre-douce); background: none; border: 0;
-  padding: .3rem 0; cursor: pointer;
+  font: inherit; font-size: .82rem; color: var(--encre-douce); background: var(--fond);
+  border: 1px solid var(--marine-14); border-radius: var(--arrondi);
+  min-height: 2.4rem; padding: .2rem .75rem; margin-left: auto; cursor: pointer;
 }
-.etoile[aria-pressed="true"] { color: var(--marine); font-weight: 600; }
-.etoile:hover { color: var(--marine); }
+.etoile[aria-pressed="true"] { color: var(--marine); font-weight: 600; background: var(--marine-08); border-color: var(--marine-30); }
+.etoile:hover { color: var(--marine); border-color: var(--marine-30); }
+
+/* ── Étiquettes (résultat, risque de biais) ──────────────── */
+.etiquette { display: inline-block; padding: .1rem .6rem; border-radius: 999px; font-weight: 600; white-space: nowrap; }
+.res-positif       { background: var(--res-positif-fond);    color: var(--res-positif-texte); }
+.res-negatif       { background: var(--res-negatif-fond);    color: var(--res-negatif-texte); }
+.res-non-conclusif { background: var(--res-nonconclu-fond);  color: var(--res-nonconclu-texte); }
+.res-descriptif    { background: var(--res-descriptif-fond); color: var(--res-descriptif-texte); }
+.biais-faible      { background: var(--biais-faible-fond);   color: var(--biais-faible-texte); font-weight: 500; }
+.biais-modere      { background: var(--biais-modere-fond);   color: var(--biais-modere-texte); font-weight: 500; }
+.biais-eleve       { background: var(--biais-eleve-fond);    color: var(--biais-eleve-texte); font-weight: 500; }
 
 /* ── Fiche article ───────────────────────────────────────── */
 .fiche-meta { font-size: .85rem; color: var(--encre-douce); margin: .8rem 0 .2rem; }
@@ -147,6 +207,8 @@ p { margin: .6rem 0; }
 .bouton:hover { background: var(--marine-04); }
 .bouton[aria-pressed="true"] { background: var(--marine-08); border-color: var(--marine-30); }
 .bouton.petit { min-height: 2rem; padding: .2rem .7rem; font-size: .82rem; }
+.bouton-plein { background: var(--marine); border-color: var(--marine); color: var(--fond); font-weight: 600; }
+.bouton-plein:hover { background: var(--marine); opacity: .9; }
 .note-perso { display: block; margin-top: 1.2rem; }
 .note-perso span { display: block; font-size: .88rem; margin-bottom: .35rem; }
 textarea, input[type="search"], select {
@@ -193,22 +255,27 @@ legend { font-size: .8rem; color: var(--encre-douce); margin-bottom: .35rem; }
 }
 .pied a { color: inherit; }
 
-@media (prefers-color-scheme: dark) {
-  .entete { background: linear-gradient(180deg, rgba(157, 184, 220, .16), rgba(157, 184, 220, .08)); }
-}
-
 @media print {
-  .entete, .actions, .outils, .filtres, .bandeau-brouillon, .etoile { display: none !important; }
+  .entete, .actions, .outils, .filtres, .bandeau-brouillon, .etoile, .accueil-colonne { display: none !important; }
   body { font-size: 11pt; }
   a { color: inherit; text-decoration: none; }
 }
 
-/* ── Abonnement ──────────────────────────────────────────── */
-.abonnement-encart {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem;
-  background: var(--marine-04); border-radius: 8px; padding: .9rem 1.1rem; margin-top: 2.2rem;
-}
-.abonnement-encart p { margin: 0; font-size: .95rem; }
+/* ── Encarts (colonne de l'accueil) ──────────────────────── */
+.encart { border: 1px solid var(--marine-14); border-radius: var(--arrondi-encart); padding: 1.1rem 1.2rem; }
+.encart h2 { font-size: 1rem; margin: 0 0 .5rem; }
+.encart p { margin: 0 0 .8rem; font-size: .9rem; color: var(--encre-douce); }
+.encart input[type="search"] { margin-top: .4rem; min-height: 2.75rem; font-size: .92rem; }
+.encart-fort { background: var(--marine); border-color: var(--marine); color: var(--fond); }
+.encart-fort p { color: inherit; opacity: .85; }
+.encart-fort .bouton { width: 100%; justify-content: center; min-height: 2.75rem; background: var(--fond); color: var(--marine); border-color: var(--fond); }
+.liste-encart { list-style: none; margin: 0 0 .6rem; padding: 0; }
+.liste-encart li { padding: .5rem 0; border-top: 1px solid var(--marine-08); font-size: .92rem; line-height: 1.4; }
+.liste-encart a { font-weight: 600; text-decoration: none; }
+.liste-encart .discret { display: block; }
+.lien-suite { font-size: .9rem; font-weight: 600; }
+
+/* ── Abonnement (page dédiée) ────────────────────────────── */
 .formulaire-abonnement iframe {
   display: block; width: 100%; height: 520px; border: 0;
   border-radius: 8px; background: var(--fond);

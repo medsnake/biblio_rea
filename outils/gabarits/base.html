@@ -10,7 +10,7 @@
 <link rel="icon" type="image/svg+xml" href="{{ racine }}statique/logo.svg">
 {% block tete %}{% endblock %}
 </head>
-<body>
+<body class="{% block classe_page %}{% endblock %}">
 {% if mode_brouillon %}
 <div class="bandeau-brouillon">Prévisualisation éditeur : les brouillons non relus sont visibles. Ne pas diffuser ce lien.</div>
 {% endif %}
@@ -27,6 +27,7 @@
     <a href="{{ racine }}ma-liste.html" {% if chemin == 'ma-liste.html' %}aria-current="page"{% endif %}>Ma liste</a>
     <a class="nav-large" href="{{ racine }}a-propos.html" {% if chemin == 'a-propos.html' %}aria-current="page"{% endif %}>À propos</a>
   </nav>
+  {% if site.abonnement_url %}<a class="bouton bouton-plein entete-abonnement" href="{{ racine }}abonnement.html">S'abonner</a>{% endif %}
  </div>
 </header>
 <main class="contenu">

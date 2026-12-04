@@ -81,6 +81,12 @@ def test_vocabulaire_ferme(tmp_path):
     assert any("sepsis-grave" in e for e in erreurs)
 
 
+def test_libelles_courts_des_domaines():
+    # domaines_court ne doit contenir que des clés existantes de domaines
+    inconnus = set(VOCAB.get("domaines_court") or {}) - set(VOCAB["domaines"])
+    assert not inconnus, f"Clés de domaines_court absentes de domaines : {inconnus}"
+
+
 def test_publication_exige_une_signature(tmp_path):
     a = _article(tmp_path, ENTETE_OK.replace("statut: brouillon", "statut: publie"))
     erreurs, _ = valider_article(a, VOCAB)
